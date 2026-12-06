@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Caveat'; src: url('../engine/fonts/Caveat.ttf'); font-weight: 400 700; }
+  @font-face { font-family: 'Caveat Brush'; src: url('../engine/fonts/CaveatBrush-Regular.ttf'); }
+  @font-face { font-family: 'Patrick Hand'; src: url('../engine/fonts/PatrickHand-Regular.ttf'); }
+  @font-face { font-family: 'Kalam'; src: url('../engine/fonts/Kalam-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Permanent Marker'; src: url('../engine/fonts/PermanentMarker-Regular.ttf'); }
+  @font-face { font-family: 'Fredoka'; src: url('../engine/fonts/Fredoka.ttf'); font-weight: 300 700; }
+  html, body { margin: 0; background: #fff; }
+</style>
+<div id="stage"></div>
+<script type="module">
+  import * as art from './art.js';
+  const q = new URLSearchParams(location.search), name = q.get('art');
+  for (const f of ['Caveat', 'Caveat Brush', 'Patrick Hand', 'Kalam', 'Permanent Marker', 'Fredoka']) await document.fonts.load(`700 40px "${f}"`);
+  await document.fonts.ready;
+  const { w, h, svg } = art[name]();
+  document.getElementById('stage').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${svg}</svg>`;
+  window.__ready = true;
+</script>

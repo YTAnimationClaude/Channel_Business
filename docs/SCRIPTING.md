@@ -21,7 +21,7 @@ Chain beats with "but" and "so", never "and then". No greeting, no recap, no cal
 ## Sentences
 
 - 6-12 words. Active verbs. Rounded numbers. One name per sentence.
-- Say years, names and amounts that the picture can show.
+- Say years, names and amounts; the captions show them, so the picture does not need a tag for them (`docs/STYLE.md`, Lettering).
 - Present nothing as a verbatim quote unless a source has those words.
 - Avoid present-tense claims that can go stale ("the world's most valuable company"); prefer milestones
   ("the first five-trillion-dollar company").

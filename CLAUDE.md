@@ -103,3 +103,13 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - The owner then asked for an Idea Board for this channel "just like the others", to be built in a separate
   session. That replaces the first brief's "no idea boards" line for this channel. Publishing and schedules
   are still only done when the owner asks for them.
+- Little text on screen (2026-12-06, nvidia-h20-no-backdoors: "remove extra unnecessary text like for china,
+  dates like OCT 2023, too late, etc."). No date tags, no name or place tags with arrows, no labels or stamps
+  that only repeat the caption; lettering only where the picture cannot be read without it (the key document
+  or screen, the key amount once, a chart title, the product's own name). `docs/STYLE.md`, Lettering.
+- Real political leaders in the story are drawn as recognisable loose caricatures (2026-12-06: "make the
+  American president look like Trump"), only in shots set during their term; unnamed officials stay generic.
+  `docs/STYLE.md`, Characters.
+- Hooks may name the leader whose decision drives the story (the owner's note: "Trump's rules" instead of
+  "America's rules"), but only where it is true: when the owner's exact wording would be false, use the nearest
+  true wording and say why on the idea's card.

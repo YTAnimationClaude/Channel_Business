@@ -4,7 +4,8 @@
   "board_prefix": "Sketchy Business",
   "board_tag": "sketchybusiness",
   "eleven": {
-    "voice_id": "",
+    "voice_id": "bIHbv24MWmeRgasZH58o",
+    "voice_name": "Will",
     "tap_is_consent": false,
     "model": "eleven_v4",
     "max_seconds": 53,

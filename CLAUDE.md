@@ -78,8 +78,9 @@ on the artifact). What the owner decided for it:
   Fable 5.2 (`ideas/DISPATCHER.md` says where to switch). Not yet tested on a real board build.
 - Open, the owner has not decided: (a) whether the Approve voice tap alone counts as the yes for one ElevenLabs
   take. Until the owner says so in chat, standing rule 2 holds as written and the `voice` job spends nothing
-  (`eleven.tap_is_consent` is `false` in `channel.json`; only the owner's word changes it). (b) Which
-  ElevenLabs voice the channel uses (`eleven.voice_id` is empty). (c) The YouTube channel and its keys
+  (`eleven.tap_is_consent` is `false` in `channel.json`; only the owner's word changes it). (b) Decided 2026-12-06: the
+  channel's ElevenLabs voice is **Will** (`eleven.voice_id` in `channel.json`), chosen by the owner from the
+  account's free samples. (c) The YouTube channel and its keys
   (`publish/README.md`); until then nothing can be published. (d) Posting times (`slots` in `channel.json`
   are the other channels' 03:00, 11:00, 19:00 Central European time as a placeholder).
 

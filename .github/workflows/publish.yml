@@ -11,10 +11,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos"
+        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos; golive = make the video named in slug public now"
         type: choice
-        options: [run, verify, uploads]
+        options: [run, verify, uploads, golive]
         default: run
+      slug:
+        description: "golive only: the video to make public now"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -37,4 +41,5 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           MODE: ${{ github.event.inputs.mode || 'run' }}
+          SLUG: ${{ github.event.inputs.slug }}
         run: python3 publish/publish.py "$MODE"

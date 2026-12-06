@@ -31,6 +31,9 @@ class FakeYT:
     def processed(self, vid):
         return self.ok
 
+    def go_public(self, vid, y):
+        self.public = vid
+
     def set_thumbnail(self, vid, image):
         self.thumbs.append(vid)
 
@@ -92,6 +95,14 @@ class HubTest(unittest.TestCase):
         (publish.ROOT / "videos/demo/published.json").write_text(json.dumps({"youtube": {"attempts": 3}}))
         publish.run(yt, **self.kw)
         self.assertEqual(yt.uploaded, [])
+
+    def test_golive_needs_an_uploaded_approved_video(self):
+        self.assertEqual(publish.golive("demo", FakeYT(), save=self.kw["save"]), 1)          # nothing uploaded yet
+        (publish.ROOT / "videos/demo/published.json").write_text(json.dumps({"youtube": {"done": True, "id": "v9", "url": "u"}}))
+        yt = FakeYT()
+        self.assertEqual(publish.golive("demo", yt, save=self.kw["save"]), 0)
+        self.assertEqual(yt.public, "v9")
+        self.assertIn("went_public", self.saved[-1]["youtube"])
 
     def test_thumbnail_pending_when_not_processed(self):
         yt = FakeYT(processed=False)

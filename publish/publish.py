@@ -5,6 +5,7 @@
     python3 publish/publish.py run       upload what is approved and not yet done (GitHub Actions)
     python3 publish/publish.py verify    print which YouTube channel the keys belong to
     python3 publish/publish.py uploads   list every video on the channel (read-only)
+    SLUG=<slug> python3 publish/publish.py golive   make one uploaded, approved video public now (owner's request only)
 
 A video is posted when videos/<slug>/post.json has "approved": true and the file is on branch media/<slug>
 (publish/stage_media.sh). The result is written to videos/<slug>/published.json. Keys come from the
@@ -97,6 +98,12 @@ class YouTube:
         location = next(v for k, v in headers.items() if k.lower() == "location")
         _, _, raw = self.send("PUT", location, {**self.auth, "Content-Type": "video/mp4", "Content-Length": str(size)}, Path(video_path).read_bytes(), 1800)
         return json.loads(raw)["id"]
+
+    def go_public(self, vid, y):
+        """Make a scheduled (private) video public at once; leaving publishAt out clears the schedule."""
+        body = {"id": vid, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": bool(y.get("made_for_kids", False)),
+                                      "containsSyntheticMedia": bool(y.get("synthetic_media", False))}}
+        self.send("PUT", API + "/videos?part=status", {**self.auth, "Content-Type": "application/json"}, json.dumps(body).encode())
 
     def processed(self, vid):
         items = self.get(f"/videos?part=processingDetails,status&id={vid}").get("items", [])
@@ -242,6 +249,27 @@ def verify():
     return 0
 
 
+def golive(slug=None, yt=None, save=save_state):
+    """Owner asked to post one already-uploaded video now instead of at its slot: SLUG=<slug> publish.py golive"""
+    slug = slug or os.environ.get("SLUG", "")
+    sp = ROOT / "videos" / slug / "published.json"
+    if not slug or not sp.exists():
+        print(f"ERROR no published.json for slug {slug!r}")
+        return 1
+    state, post = json.loads(sp.read_text()), json.loads((ROOT / "videos" / slug / "post.json").read_text())
+    y = state.get("youtube", {})
+    if not y.get("done") or post.get("approved") is not True:
+        print("ERROR the video is not uploaded or not approved")
+        return 1
+    yt = yt or YouTube()
+    yt.locked_me()
+    yt.go_public(y["id"], post["youtube"])
+    y["went_public"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(slug, state)
+    print(f"{slug}: now public {y['url']}")
+    return 0
+
+
 def uploads():
     try:
         yt = YouTube()
@@ -258,7 +286,7 @@ def uploads():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
-    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads}.get(cmd)
+    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads, "golive": golive}.get(cmd)
     if not fn:
         sys.exit(__doc__)
     try:

@@ -23,7 +23,7 @@ export default function (n) {
     const tJu = w('L7', 'July'), tCh = w('L7', 'changed'), tH = w('L7', 'H20'), tGo = w('L7', 'go');
     out.push({
       id: 'july', from,
-      sfx: [[tJu, 'pop', 0.7], [tCh, 'rise', 0.6], [tCh + 0.35, 'ding', 0.6], [tH, 'whoosh', 0.5]],
+      sfx: [[tCh, 'rise', 0.6], [tCh + 0.35, 'ding', 0.6], [tH, 'whoosh', 0.5]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.05, 1.0, ease.linear);
         const up = ramp(t, tCh, tCh + 0.6, ease.back);
@@ -36,9 +36,6 @@ export default function (n) {
         s += at({ x: x + 330, y: 1350, s: 1.15 }, cart(t));
         s += checkpointGate({ px: 770, floorY: 1250, down: 1 - up, len: 400 });
         if (t > tCh + 0.3) for (let i = 0; i < 3; i++) s += at({ x: 710 + i * 60 - 60, y: 560 - i * 40, s: pop(t, tCh + 0.3 + i * 0.08) }, sparkle(26, {}));
-        s += dateTag('JULY 2025', 300, 420, t, tJu, { fill: C.green, size: 66 });
-        const ok = pop(t, tCh + 0.25, 0.3);
-        if (ok > 0) s += at({ x: 700, y: 430, s: ok }, bubble('Go ahead!', 0, 0, { size: 62, tx: 160, ty: 200 }));
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },
     });
@@ -50,7 +47,7 @@ export default function (n) {
     const tTw = w('L8', 'Two'), tBj = w('L8', 'Beijing'), tSu = w('L8', 'summoned'), tNv = w('L8', 'Nvidia');
     out.push({
       id: 'summons', from,
-      sfx: [[tTw, 'tick', 0.5], [tBj, 'pop', 0.7], [tSu, 'swish'], [tNv + 0.1, 'stamp', 0.8]],
+      sfx: [[tSu, 'swish'], [tNv + 0.1, 'stamp', 0.8]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
         let s = regulatorOffice({ t, winX: 600, winY: 560, winW: 560, winH: 420, flagX: 830, clockX: 140 });
@@ -59,12 +56,9 @@ export default function (n) {
         const pose = { ...idle(t, 5), face: 0.2, lookX: 0.3, lookY: 0.4, mood: 'neutral', mouth: 'flat', legs: false, armL: 'table', armR: [lerp(90, 200, push), lerp(-190, -170, push)] };
         s += at({ x: 420, y: 1260, s: 1.75 }, person(cnOfficial, pose));
         s += at({ x: 540, y: 1180 }, execDesk(1000, 340, { top: '#6b4a34', front: '#55392a', inlay: '#3a4a3f' }));
-        s += at({ x: 180, y: 1134 }, nameplate('REGULATOR', { w: 270, size: 36 }));
         // the summons letter sliding toward the camera
         const lx = lerp(560, 700, push), ly = lerp(1080, 950, push), ls = lerp(0.5, 0.88, push);
-        s += at({ x: lx, y: ly, s: ls }, officialLetter({ w: 420, h: 540, head: 'CYBERSPACE ADMINISTRATION', title: 'SUMMONS:\nNVIDIA', date: 'JULY 31, 2025', seal: C.red, rot: lerp(-14, -4, push), stampWord: '', stampK: 0 }));
-        s += dateTag('2 WEEKS LATER', 300, 330, t, tTw, { fill: C.navy, size: 54, rot: -4 });
-        s += tag('Beijing', 800, 330, 720, 470, pop(t, tBj), { size: 72, bend: 40 });
+        s += at({ x: lx, y: ly, s: ls }, officialLetter({ w: 420, h: 540, head: 'CYBERSPACE ADMINISTRATION', title: 'SUMMONS:\nNVIDIA', seal: C.red, rot: lerp(-14, -4, push), stampWord: '', stampK: 0 }));
         return zcam({ zoom, fx: 560, fy: 900, dx: shake(t, tNv + 0.1, 6, 0.3) }, s);
       },
     });
@@ -76,7 +70,7 @@ export default function (n) {
     const tRe = w('L9', 'regulator'), tBd = w('L9', 'backdoors');
     out.push({
       id: 'backdoor', from,
-      sfx: [[0.15, 'whoosh', 0.4], [tBd, 'rise', 0.5], [tBd + 0.15, 'pop', 0.7]],
+      sfx: [[0.15, 'whoosh', 0.4], [tBd, 'rise', 0.5]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.08, ease.linear);
         // desk mat with a grid, seen from above
@@ -99,8 +93,6 @@ export default function (n) {
         // magnifier sweeping
         const mx = keys(t, [[0, 280], [tBd - 0.3, dx - 20], [ctx.dur, dx - 10]]), my = keys(t, [[0, 600], [tBd - 0.3, dy - 60], [ctx.dur, dy - 70]]);
         s += at({ x: mx, y: my }, magnifier({ r: 150 }));
-        const lk = pop(t, tBd + 0.1, 0.3);
-        if (lk > 0) s += at({ x: 540, y: 330, s: lk }, labelTag('BACKDOOR?', { size: 80, fill: C.red, rot: -4 }));
         return zcam({ zoom, fx: 540, fy: 800 }, s);
       },
     });
@@ -135,7 +127,6 @@ export default function (n) {
         }
         map += rect(-380, -250, 760, 500, { fill: '#000', stroke: 'none', op: 0.75 * off });
         s += at({ x: 560, y: 600 }, rect(-410, -280, 820, 560, { fill: C.grey6, r: 16 }) + defs + at({ clip: id }, map) + rect(-380, -250, 760, 500, { r: 8 }) + rect(-60, 280, 120, 40, { fill: C.grey5, sw: 5 }));
-        if (pk > 0) s += at({ x: 560, y: 430, s: pk }, text('TRACKING?', 0, 0, { size: 64, font: 'marker', fill: '#ffd1c9', outline: INK, ow: 10 }));
         // the regulator behind the desk, pointing at the screen, then at the switch
         const pose = { ...idle(t, 5), face: 0.6, lookX: 0.7, lookY: t > tSw ? 0.5 : -0.4, mood: 'neutral', mouth: 'flat', legs: false, armL: 'hip', armR: t > tSw ? [170, -190] : [150, -330] };
         s += at({ x: 190, y: 1270, s: 1.6 }, person(cnOfficial, pose));
@@ -146,8 +137,6 @@ export default function (n) {
         s += at({ x: 600, y: 1130, s: 0.95 }, killSwitch({ on }));
         s += at({ x: 870, y: 1050, s: 0.62 }, h20({ w: 360, glow: 1 - off, label: 'H20' }));
         if (off > 0) s += at({ x: 870, y: 1050, s: 0.62 }, rect(-180, -120, 360, 240, { fill: '#000', stroke: 'none', op: 0.45 * off, r: 16 }));
-        const ok = pop(t, tSw + 0.05, 0.3);
-        if (ok > 0) s += at({ x: 700, y: 840, s: ok }, labelTag('REMOTE OFF?', { size: 58, fill: C.red, rot: 4 }));
         s += qMarks(600, 900, t, tOff - 0.1, 2, 80);
         return zcam({ zoom, fx: 560, fy: 860 }, s);
       },
@@ -171,7 +160,6 @@ export default function (n) {
         s += at({ x: 540, y: 1180 }, execDesk(1000, 340, { top: '#d8c7a6', front: '#b8a586', inlay: '#a89676' }));
         s += at({ x: 540, y: 1130 }, laptop({ w: 380, screen: '#21324a', content: rect(-150, -80, 300, 160, { fill: '#fffdf6', r: 6, sw: 3 }) + rect(-120, -50, 60, 10, { fill: C.green, stroke: 'none' }) + [0, 1, 2].map(i => line(-120, -10 + i * 30, 120 - i * 50, -10 + i * 30, { sw: 6, stroke: C.grey2 })).join('') }));
         s += at({ x: 870, y: 1134 }, deskLamp({ on: 1 }));
-        s += tag("Nvidia's\nsecurity chief", 260, 340, 420, 600, pop(t, tAn - 0.05), { size: 66, bend: 40 });
         // the post rises out of the laptop as a big bubble
         const bk = pop(t, tBl, 0.34);
         if (bk > 0) s += at({ x: 790, y: 400, s: bk * 0.45 }, blogWindow({ w: 760, h: 480, title: typed('No Backdoors.', t, tTi, 30), by: '', body: 0 }));
@@ -203,9 +191,7 @@ export default function (n) {
           if (k > 0) win += at({ x: 0, y: -150 + i * 150, s: lerp(1.6, 1, k), op: k }, text(str, 0, 0, { size: 86, font: 'marker', fill: INK }));
           if (k >= 1) win += line(-380, -120 + i * 150, -380 + 760 * ramp(t, t0 + 0.15, t0 + 0.45), -120 + i * 150, { sw: 6, stroke: C.green, op: 0.7 });
         });
-        win += text("by Nvidia's Chief Security Officer", -400, 320, { size: 38, font: 'print', fill: C.grey4, anchor: 'start' });
         s += at({ x: 540, y: 740 + shake(t, t3 + 0.05, 6, 0.25) }, win);
-        s += dateTag('AUG 5, 2025', 790, 1110, t, 0.1, { fill: C.red, size: 56, rot: -4 });
         return zcam({ zoom, fx: 540, fy: 760 }, s);
       },
     });

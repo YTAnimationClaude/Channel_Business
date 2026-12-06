@@ -10,32 +10,40 @@ import { washingtonOffice, labSet, warehouseSet } from '../props/rooms.js';
 import { h20, crate, officialLetter, speedDial, conveyor } from '../props/sets.js';
 import { zcam, tag, dateTag, bigWord, sweatDrops, dust, speedLines } from '../props/ui.js';
 import { jensen, engineer, usOfficial } from '../cast.js';
+import { trump } from '../props/trump.js';
 
 export default function (n) {
   const out = [];
   const W_ = (from) => (id, word, nth) => n.word(id, word, nth) - from;
 
-  // 1. hook: the poster. Jensen proudly holds the gift-wrapped H20 at the export checkpoint; on "Trump's rules"
-  //    a red sign pops, on "blocked" the boom slams down.
+  // 1. hook: the poster. Jensen proudly holds the gift-wrapped H20 at the export checkpoint; on "Trump's"
+  //    Trump strides in, on "blocked" he hauls the boom down. No labels: the caption says it.
   {
     const from = 0, w = W_(from);
     const tSp = w('L1', 'special'), tTr = w('L1', "Trump's"), tBl = w('L1', 'blocked');
     out.push({
       id: 'hook', from,
-      sfx: [[tSp, 'sparkle', 0.5], [w('L1', 'China'), 'swish', 0.5], [tTr, 'pop', 0.8], [tBl, 'whoosh', 0.7], [tBl + 0.2, 'thud'], [tBl + 0.3, 'stamp', 0.8]],
+      sfx: [[tSp, 'sparkle', 0.5], [w('L1', 'China'), 'swish', 0.5], [tTr - 0.15, 'whoosh', 0.5], [tBl, 'whoosh', 0.7], [tBl + 0.2, 'thud']],
       render(t, ctx) {
         const down = ramp(t, tBl, tBl + 0.22, ease.in) - 0.06 * Math.sin(clamp((t - tBl - 0.22) / 0.3) * Math.PI);
         const after = t > tBl + 0.2;
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
         const tCn = w('L1', 'China');
-        const bowS = 1 + 0.35 * Math.sin(clamp((t - tSp) / 0.35) * Math.PI), tagWig = t > tCn && t < tCn + 0.6 ? Math.sin((t - tCn) * 30) * 8 * (1 - (t - tCn) / 0.6) : 0;
+        const bowS = 1 + 0.35 * Math.sin(clamp((t - tSp) / 0.35) * Math.PI);
         const signBob = t > tCn && t < tCn + 0.5 ? Math.sin((t - tCn) / 0.5 * Math.PI) * 30 : 0;
-        let s = checkpoint({ clock: t, down, bowS, tagWig, signBob, mood: after ? 'surprised' : 'happy', mouth: after ? 'gasp' : undefined, talkK: 0, glow: 0.8, lift: ramp(t, tSp - 0.1, tSp + 0.3, ease.out) * (1 - ramp(t, tBl, tBl + 0.3)), wide: after, lean: after ? -5 : 0, lookX: after ? 0.9 : 0.4 });
-        // "Trump's rules" sign hanging from the boom post
-        const rk = pop(t, tTr, 0.34);
-        if (rk > 0) s += at({ x: 640, y: 330, s: rk }, labelTag("TRUMP'S RULES", { size: 62, fill: C.red, rot: 5 }));
-        const sk = pop(t, tBl + 0.28, 0.3);
-        if (sk > 0) s += at({ x: 540, y: 530, s: sk * 0.92, r: -8 }, rect(-300, -78, 600, 156, { r: 18, stroke: C.red, sw: 14, fill: 'rgba(255,253,246,0.85)' }) + text('BLOCKED', 0, 38, { size: 108, font: 'marker', fill: C.red }));
+        // on "Trump's" the president strides in from the right, in front of the gate post; on "blocked" he hauls the boom down across the road
+        let extra = '';
+        const tin = ramp(t, tTr - 0.15, tTr + 0.25, ease.out);
+        if (tin > 0) {
+          const tx = lerp(1300, 845, tin), ty = 1350, ts = 1.45;
+          const a = lerp(90, 0, clamp(down, -0.1, 1.1)) * Math.PI / 180;            // boom angle, as in checkpointGate
+          const grip = [770 - 92 * Math.cos(a), 1045 - 92 * Math.sin(a)];
+          const reach = ramp(t, tTr + 0.1, tTr + 0.35, ease.out);
+          const hand = [lerp(-150, (grip[0] - tx) / ts, reach), lerp(-200, (grip[1] - ty) / ts, reach)];
+          extra = at({ x: tx, y: ty, s: ts }, trump({ ...idle(t, 6), face: -0.55, lookX: -0.9, lookY: 0.1, mood: after ? 'smug' : 'determined', stride: tin < 1 ? Math.sin(t * 16) * 0.6 : 0,
+            lean: after ? -4 : 0, armL: hand, armR: 'hip' }));
+        }
+        let s = checkpoint({ clock: t, down, bowS, signBob, front: extra, mood: after ? 'surprised' : 'happy', mouth: after ? 'gasp' : undefined, talkK: 0, glow: 0.8, lift: ramp(t, tSp - 0.1, tSp + 0.3, ease.out) * (1 - ramp(t, tBl, tBl + 0.3)), wide: after, lean: after ? -5 : 0, lookX: after ? 0.9 : (t > tTr ? 0.8 : 0.4) });
         return zcam({ zoom, fx: 480, fy: 900, dx: shake(t, tBl + 0.2, 12, 0.4) }, s);
       },
     });
@@ -47,7 +55,7 @@ export default function (n) {
     const t23 = w('L2', '2023'), tWa = w('L2', 'Washington'), tCut = w('L2', 'tightened'), tBest = w('L2', 'China');
     out.push({
       id: 'rules2023', from,
-      sfx: [[t23, 'pop', 0.7], [tWa, 'ding', 0.4], [tCut + 0.18, 'thud'], [tBest, 'pop', 0.7], [tBest + 0.3, 'tick', 0.6]],
+      sfx: [[tCut + 0.18, 'thud'], [tBest, 'pop', 0.7], [tBest + 0.3, 'tick', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
         let s = washingtonOffice({ t, winX: 760, winY: 560, winW: 420, winH: 500, flagX: 40, shelfX: null });
@@ -70,11 +78,7 @@ export default function (n) {
           cs += rect(-160, -184, 320, 18, { fill: C.grey3, r: 6 });
           cs += at({ x: 0, y: -10 }, rect(-28, -10, 56, 50, { fill: C.yellow, r: 8, sw: 5 }) + path('M-16,-10 V-30 A16,16 0 0 1 16,-30 V-10', { sw: 6 }));
           s += at({ x: 720, y: 1100, s: ck }, cs);
-          const nk = pop(t, tBest + 0.3, 0.3);
-          if (nk > 0) s += at({ x: 720, y: 800, s: nk }, labelTag('NOT FOR CHINA', { size: 54, fill: C.red, rot: -5 }));
         }
-        if (t < tBest - 0.05) s += dateTag('OCT 2023', 780, 880, t, t23, { fill: C.navy, size: 64 });
-        s += tag('Washington', 640, 340, 740, 470, pop(t, tWa), { bend: -30, size: 70 });
         return zcam({ zoom, fx: 540, fy: 860 }, s);
       },
     });
@@ -105,8 +109,6 @@ export default function (n) {
         // the chip
         const hk = pop(t, tH - 0.06, 0.34);
         if (hk > 0) s += at({ x: 540, y: 1050 - 30 * hk, s: hk }, h20({ w: 380, glow: 0.9 }));
-        const wk = pop(t, tH + 0.25, 0.3);
-        if (wk > 0) s += at({ x: 540, y: 1150, s: wk }, labelTag('WEAKER ON PURPOSE', { size: 44, fill: C.navy, rot: -3 }));
         return zcam({ zoom, fx: 540, fy: 860 }, s);
       },
     });
@@ -132,39 +134,34 @@ export default function (n) {
         for (let i = 0; i < 6; i++) { const ph = (t * 0.7 + i * 0.17) % 1; s += at({ x: 520 + i * 90 + Math.sin(i * 3 + t * 2) * 30, y: lerp(200, 1100, ph), r: Math.sin(t * 3 + i) * 40 }, bill({ w: 110, h: 54 })); }
         const jPose = { ...idle(t, 1), face: 0.5, lookX: 0.8, mood: 'happy', mouth: 'grin', armL: 'hip', armR: 'out' };
         s += at({ x: 200, y: 1400, s: 1.6 }, person(jensen, jPose));
-        s += dateTag('$ BILLIONS', 720, 600, t, tB, { fill: C.green, size: 80 });
-        s += tag('to Chinese\ntech giants', 330, 540, 470, 760, pop(t, tCh + 0.1), { size: 62, bend: -30 });
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },
     });
   }
 
-  // 5. licence: the Washington desk again; a letter about the H20, APR 2025, stamped LICENCE REQUIRED.
+  // 5. licence: Trump at a Washington desk stamps the letter about the H20: LICENCE REQUIRED.
   {
     const from = n.start('L5') - 0.08, w = W_(from);
     const tAp = w('L5', 'April'), tTr = w('L5', "Trump's"), tLi = w('L5', 'licence'), tToo = w('L5', 'too');
     out.push({
       id: 'licence', from,
-      sfx: [[tAp, 'pop', 0.7], [tTr, 'pop', 0.6], [tLi + 0.08, 'stamp'], [tToo, 'tick', 0.5]],
+      sfx: [[tLi + 0.08, 'stamp'], [tToo, 'tick', 0.5]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.08, ease.linear);
         let s = washingtonOffice({ t, winX: 840, winY: 540, winW: 360, winH: 470, flagX: null, shelfX: null });
-        s += at({ x: 190, y: 520 }, wallCalendar({ w: 230, h: 270, header: 'APR', big: '2025', color: C.red }));
         s += at({ x: 540, y: 1260 }, execChair({ top: 560 }));
         const stamping = ramp(t, tLi - 0.3, tLi + 0.08, ease.in) * (1 - ramp(t, tLi + 0.25, tLi + 0.6));
         const pose = { ...idle(t, 3), face: 0, lookY: 0.7, mood: t > tLi ? 'determined' : 'neutral', legs: false,
           armL: [-150, -160], armR: [150, -160] };
-        s += at({ x: 540, y: 1260, s: 1.75 }, person(usOfficial, pose));
+        s += at({ x: 540, y: 1260, s: 1.75 }, trump(pose));
         s += at({ x: 540, y: 1180 }, execDesk(1000, 340, {}));
-        s += at({ x: 870, y: 1134 }, nameplate('COMMERCE', { w: 280, size: 38 }));
         s += at({ x: 160, y: 1134 }, deskPhone({}));
         // the letter on the desk, facing us, tilted up
-        s += at({ x: 520, y: 950 }, officialLetter({ w: 380, h: 450, head: 'U.S. COMMERCE DEPT.', title: 'NVIDIA H20\nTO CHINA', date: 'APRIL 2025', rot: -3 }));
+        s += at({ x: 520, y: 950 }, officialLetter({ w: 380, h: 450, head: 'U.S. COMMERCE DEPT.', title: 'NVIDIA H20\nTO CHINA', rot: -3 }));
         // the rubber stamp itself (no hands: the arm line ends at the handle)
         const pin = ramp(t, tLi - 0.3, tLi + 0.08, ease.in), pout = ramp(t, tLi + 0.25, tLi + 0.6, ease.in);
         const stx = lerp(1150, 560, pin) + lerp(0, 600, pout), sty = lerp(760, 1040, pin) - lerp(0, 300, pout);
         if (t > tLi - 0.3 && t < tLi + 0.6) s += at({ x: stx, y: sty }, rect(-60, -20, 120, 30, { fill: C.red, r: 6 }) + rect(-14, -110, 28, 90, { fill: C.woodDark, r: 8 }) + circle(0, -120, 26, { fill: C.wood, sw: 6 }));
-        s += tag('Trump\nadministration', 800, 330, 660, 520, pop(t, tTr), { size: 64, bend: -40 });
                 const ik = ramp(t, tLi + 0.04, tLi + 0.14, ease.in);
         if (ik > 0) s += at({ x: 525, y: 1040, s: lerp(1.8, 1, ik), r: -12, op: ik }, rect(-200, -70, 400, 140, { r: 14, stroke: C.red, sw: 10, fill: 'rgba(255,253,246,0.6)' }) + text('LICENCE', 0, -6, { size: 66, font: 'marker', fill: C.red }) + text('REQUIRED', 0, 52, { size: 48, font: 'marker', fill: C.red }));
         return zcam({ zoom: zoom + 0.14, fx: 540, fy: 860, dx: shake(t, tLi + 0.1, 8, 0.3) }, s);
@@ -195,8 +192,6 @@ export default function (n) {
           s += at({ x: 700, y: ty, r: sw }, rect(-290, -80, 580, 200, { fill: '#fffdf6', r: 20 }) + circle(-262, -52, 12, { fill: C.grey3, sw: 5 }) + text('$4.5 BILLION', 10, 14, { size: 68, font: 'marker', fill: C.red }) +
             (t > tCh ? text('CHARGE', 10, 92, { size: 60, font: 'marker', fill: INK, op: ramp(t, tCh, tCh + 0.2) }) : ''));
         }
-        const uk = pop(t, tCs + 0.15, 0.3);
-        if (uk > 0) s += at({ x: 820, y: 1060, s: uk, r: -12 }, rect(-200, -64, 400, 128, { r: 16, stroke: C.red, sw: 12, fill: 'rgba(255,253,246,0.8)' }) + text('UNSOLD', 0, 36, { size: 96, font: 'marker', fill: C.red }));
         s += dust(820, 1330, ramp(t, tCs + 0.15, tCs + 0.9, ease.out), { r: 200, color: '#d9d2c2' });
         return zcam({ zoom, fx: 560, fy: 900 }, s);
       },

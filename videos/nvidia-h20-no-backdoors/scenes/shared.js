@@ -8,7 +8,7 @@ import { jensen } from '../cast.js';
 
 export const CP = { floorY: 1250, jx: 300, jy: 1340, js: 1.68, chipY: -196 };
 
-// st: { clock, down, mood, mouth, talkK, glow, tagK, lean, armsUp }
+// st: { clock, down, mood, mouth, talkK, glow, lean, lift, bowS, signBob, extra (svg drawn behind the gate), front (svg drawn over it) }
 export function checkpoint(st = {}) {
   const c = st.clock ?? 0, { floorY, jx, jy, js } = CP;
   const down = st.down ?? 0;
@@ -28,8 +28,8 @@ export function checkpoint(st = {}) {
   s += at({ x: cx, y: cy }, `<path d="M-150,-40 L-90,-99" stroke="${C.red}" stroke-width="22" stroke-linecap="round"/>` + at({ x: -118, y: -72, s: st.bowS ?? 1 }, `<path d="M0,0 c-50,-55 -95,-5 -30,10 Z M0,0 c50,-55 95,-5 30,10 Z" fill="${C.red}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` + `<circle cx="0" cy="0" r="12" fill="${C.redDark}" stroke="${INK}" stroke-width="5"/>`));
   // twinkles around the chip
   for (const [dx, dy, r, ph] of [[-190, -120, 26, 0], [175, -150, 20, 1.7], [205, 40, 16, 3.1]]) s += at({ x: cx + dx, y: cy + dy, s: 0.75 + 0.25 * Math.sin(c * 5 + ph) }, sparkle(r, {}));
-  const tk = st.tagK ?? 1;
-  if (tk > 0) s += `<path d="M${cx + 150},${cy + 30} Q${cx + 200},${cy + 40} ${cx + 225},${cy + 85}" fill="none" stroke="${INK}" stroke-width="5"/>` + at({ x: cx + 240, y: cy + 105, s: tk, r: st.tagWig || 0 }, labelTag('FOR CHINA', { size: 54, fill: '#fffdf6', color: INK, rot: 8 }));
+  if (st.extra) s += st.extra;
   s += checkpointGate({ px: 770, floorY, down, len: 400 });
+  if (st.front) s += st.front;
   return s;
 }

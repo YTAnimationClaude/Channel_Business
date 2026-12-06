@@ -21,8 +21,8 @@ export function checkpointSet({ t = 0, floorY = 1250, dusk = 0, signBob = 0 } = 
   s += path(`M${X0},980 C80,880 240,900 380,950 C520,860 700,870 820,930 C920,880 1100,900 ${X0 + XW},950 V${floorY} H${X0} Z`, { fill: '#a7c98a', sw: 6 });
   s += path(`M${X0},1060 C160,1010 420,1040 640,1050 C820,1020 1000,1030 ${X0 + XW},1060 V${floorY} H${X0} Z`, { fill: '#8fba6e', sw: 6 });
   for (const [x, y, r] of [[60, 1010, 50], [150, 1000, 64], [990, 1000, 56], [1080, 1012, 44]]) s += line(x, y, x, y + 60, { sw: 8, stroke: C.brownDark }) + circle(x, y, r, { fill: '#5e9a4a', sw: 6 });
-  // the far sign "CHINA ->" with a tiny flag
-  s += line(520, 1100, 520, 900 - signBob, { sw: 8 }) + at({ x: 520, y: 880 - signBob, r: signBob * 0.15 }, rect(-80, -40, 190, 70, { fill: C.greenDark, r: 8, sw: 6 }) + text('CHINA →', 15, 12, { size: 38, font: 'print', fill: '#fff' }));
+  // the far road sign: a plain arrow pointing on down the road (no lettering)
+  s += line(520, 1100, 520, 900 - signBob, { sw: 8 }) + at({ x: 520, y: 880 - signBob, r: signBob * 0.15 }, rect(-80, -40, 190, 70, { fill: C.greenDark, r: 8, sw: 6 }) + path('M-40,-5 H50 M28,-24 L54,-5 L28,14', { stroke: '#fff', sw: 9 }));
   // ground: verge + road
   s += rect(X0, floorY - 70, XW, 70, { fill: '#7fae5e', stroke: 'none' }) + line(X0, floorY - 70, X0 + XW, floorY - 70, { sw: 6 });
   s += rect(X0, floorY, XW, H - floorY + 300, { fill: '#6d6b72', stroke: 'none' }) + line(X0, floorY, X0 + XW, floorY, { sw: 7 });

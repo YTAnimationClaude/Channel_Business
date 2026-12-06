@@ -14,3 +14,7 @@ Idea Board build, branch `short-nvidia-h20-no-backdoors`.
 Shots: hook, rules2023, weaker, billions, licence, charge (`scenes/open.js`) · july, summons, backdoor, track,
 blogDesk, blogScreen (`scenes/mid.js`) · avoid, zero, neither, loop (`scenes/close.js`). The checkpoint picture
 shared by the first and last shot is in `scenes/shared.js`. Sets and props for this video are in `props/`.
+
+Revision 1 (owner's feedback at voice review, 2026-12-06): Trump is drawn as a loose caricature (`props/trump.js`) in the
+2025 shots (hook, licence, neither); the 2023 rules shot keeps a generic official (Biden era). Date tags, name and place
+tags and labels that repeated the captions were removed.

@@ -17,3 +17,4 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 
 ## 2026-12-06 (Idea Board, nvidia-h20-no-backdoors, revise from final check)
 - "Change the thumbnail to a custom one where you include trump, the chinese guy at a desk with the Nvidia chip and add the two small flags, one at each side of the table." Lesson: the thumbnail is its own composed picture (main players face to face, the key object between them, sides shown by small table flags, no text), drawn in `videos/<slug>/thumbnail.js`. In `CLAUDE.md` and `ideas/AUTOMATION.md` (build step 4).
+- "Remove from the description this text: Sources: … Not affiliated with the companies mentioned. Dialogue is dramatised." Lesson: a video description is one sentence of story plus the hashtags, with no source list and no disclaimer line; sources stay in `SOURCES.md`. In `CLAUDE.md`, `docs/CHANNEL.md` (Packaging) and `ideas/AUTOMATION.md` (build step 4).

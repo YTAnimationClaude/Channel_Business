@@ -119,3 +119,6 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   Put the story's main players together (rivals face to face) with the key object between them, big enough to read at phone
   size, and show whose side is whose with small picture signs (table flags, colours), not with text. Draw it in
   `videos/<slug>/thumbnail.js` (same props and cast as the video) and render it with `--entry thumbnail.js --stills 0`.
+- Video descriptions are short (2026-12-06, nvidia-h20-no-backdoors: the owner asked to remove the "Sources:" list and the
+  "Not affiliated with the companies mentioned. Dialogue is dramatised" line): one sentence of story, a blank line, the
+  hashtags. Sources live only in the video's `SOURCES.md`. `docs/CHANNEL.md` and `ideas/AUTOMATION.md` (build step 4).

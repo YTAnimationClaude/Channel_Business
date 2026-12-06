@@ -118,8 +118,8 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
 4. **Texts and thumbnail.**
    - Title: under 40 characters, on a pattern from `docs/CHANNEL.md`, true, not giving away the payoff; two
      alternatives.
-   - Description: one sentence of story, the source list, then "Not affiliated with the companies mentioned.
-     Dialogue is dramatised.", then one line of 3-5 hashtags (`#shorts #business` plus the company).
+   - Description: one sentence of story, a blank line, then one line of 3-5 hashtags (`#shorts #business` plus
+     the company). No source list and no disclaimer line (owner's feedback; see `CLAUDE.md`).
    - Pinned comment: one or two sentences adding a sourced fact the video did not say. No question, no call to
      action. (Nobody can pin it automatically; the owner pastes it in YouTube Studio.)
    - Thumbnail: a composed picture of its own (see "Thumbnails" in `CLAUDE.md`): the main players face to face with the

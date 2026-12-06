@@ -38,6 +38,12 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
 - A character keeps the same config for the whole video (`videos/<id>/cast.js`). Real founders are loose
   caricatures recognisable by two or three signature features (Jensen: black side-swept hair, rectangular
   glasses, black leather jacket).
+  Political leaders the narration names or whose decision drives the story are drawn the same way, as
+  recognisable loose caricatures (the owner, 2026-12-06: "make the American president look like Trump"), never
+  as a generic official, and only in shots set during their time in office; officials nobody names stay
+  generic. Features the rig has no option for go in the video's `props/` as an overlay on `person()`
+  (example, on branch `short-nvidia-h20-no-backdoors` until published: `props/trump.js` there: swept golden hair, pale patches round the eyes,
+  long red tie).
 - Characters are never frozen: spread `idle(t, seed)` into every pose (breathing, blinking), use `talk(t)`
   for the mouth while their line is being narrated, and change `mood` when the story turns.
 - Typical sizes: full figure scale 1.3-1.8, waist-up behind a desk or table 1.8-2.4, close-up 3+.
@@ -51,8 +57,12 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
 - In-picture lettering (signs, documents, labels, name tags): Patrick Hand (`font: 'print'`), capitals
   for signs. Speech bubbles: Caveat bold (`bubble()`). Stamps and big numbers: Permanent Marker (`font: 'marker'`).
 - Company names are hand-lettered in our fonts. We do not redraw trademarked logos or mascots.
-- Years, names and amounts that the narrator says should also appear in the picture (a "1993" tag, a name
-  tag with an arrow, a "$5,000,000" cheque).
+- **Little text in the picture** (the owner, 2026-12-06: "remove extra unnecessary text" such as "FOR CHINA",
+  "OCT 2023", "TOO LATE"). The captions already carry every spoken word, so the picture does not repeat them: no
+  date tags, no name or place tags with arrows, no floating labels or stamps that echo the caption. Show years,
+  names and moves with the picture itself (a recognisable caricature, the right setting, a gate slamming
+  down). Keep lettering only where the picture cannot be read without it: the story's key document or screen
+  (a blog post title, a stamped letter), the key amount once, a chart title, the name on the product itself.
 - Text on screen must be readable on a phone: nothing important under 40 px.
 
 ## Motion

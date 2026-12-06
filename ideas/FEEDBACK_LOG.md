@@ -9,3 +9,8 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 - "Characters must be higher quality and more detailed." Lesson: the detailed bean rig, version 2. In `engine/character.js` and `docs/STYLE.md`.
 - The round mitten hands "look really bad". Lesson: arms are plain black lines with no hands. In `docs/STYLE.md`.
 - "i like this look" (revised cut). Lesson: that look is the channel's approved style; do not change it without the owner asking.
+
+## 2026-12-06 (Idea Board, nvidia-h20-no-backdoors, revise from voice review)
+- Note: "change hook to: Trump's rules instead of america's rules". Lesson: a hook may name the leader behind the decision, only where true; otherwise the nearest true wording, explained on the card. In `CLAUDE.md`.
+- "Make the American president look like Trump." Lesson: named political leaders are recognisable loose caricatures, only in shots from their term. In `CLAUDE.md` and `docs/STYLE.md` (Characters).
+- "Remove extra unnecessary text like for china at 0:00, dates like OCT 2023 at 0:05, too late at 0:41, etc." Lesson: no date, name or place tags and no labels that repeat the caption; lettering only where the picture needs it. In `CLAUDE.md`, `docs/STYLE.md` (Lettering) and `docs/SCRIPTING.md`.

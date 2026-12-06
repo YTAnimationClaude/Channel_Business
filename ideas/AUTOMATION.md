@@ -122,8 +122,10 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
      Dialogue is dramatised.", then one line of 3-5 hashtags (`#shorts #business` plus the company).
    - Pinned comment: one or two sentences adding a sourced fact the video did not say. No question, no call to
      action. (Nobody can pin it automatically; the owner pastes it in YouTube Studio.)
-   - Thumbnail: the poster frame. `node tools/render.cjs videos/<slug> --stills 0`, then convert that still to
-     `videos/<slug>/thumbnail.jpg` (1080x1920, under 2 MB). Look at it at phone size.
+   - Thumbnail: a composed picture of its own (see "Thumbnails" in `CLAUDE.md`): the main players face to face with the
+     key object between them, sides shown by small picture signs such as table flags, no extra text. Draw it in
+     `videos/<slug>/thumbnail.js`, `node tools/render.cjs videos/<slug> --entry thumbnail.js --stills 0`, then convert
+     `build/stills_thumbnail/s_000.png` to `videos/<slug>/thumbnail.jpg` (1080x1920, under 2 MB). Look at it at phone size.
    - `videos/<slug>/post.json` (format in `publish/README.md`) with `"approved": false` and a provisional
      `publish_at` (the next free slot as in `publish` step 1, not reserved); `videos/<slug>/upload.md` with the
      title options and the pinned comment. Run `python3 publish/publish.py check`.

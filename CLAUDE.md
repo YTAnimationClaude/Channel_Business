@@ -114,3 +114,8 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - Hooks may name the leader whose decision drives the story (the owner's note: "Trump's rules" instead of
   "America's rules"), but only where it is true: when the owner's exact wording would be false, use the nearest
   true wording and say why on the idea's card.
+- Thumbnails (2026-12-06, nvidia-h20-no-backdoors: "a custom one where you include trump, the chinese guy at a desk with
+  the Nvidia chip and add the two small flags"): the thumbnail is its own composed picture, not just the poster frame.
+  Put the story's main players together (rivals face to face) with the key object between them, big enough to read at phone
+  size, and show whose side is whose with small picture signs (table flags, colours), not with text. Draw it in
+  `videos/<slug>/thumbnail.js` (same props and cast as the video) and render it with `--entry thumbnail.js --stills 0`.

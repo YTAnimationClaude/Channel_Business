@@ -14,3 +14,6 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 - Note: "change hook to: Trump's rules instead of america's rules". Lesson: a hook may name the leader behind the decision, only where true; otherwise the nearest true wording, explained on the card. In `CLAUDE.md`.
 - "Make the American president look like Trump." Lesson: named political leaders are recognisable loose caricatures, only in shots from their term. In `CLAUDE.md` and `docs/STYLE.md` (Characters).
 - "Remove extra unnecessary text like for china at 0:00, dates like OCT 2023 at 0:05, too late at 0:41, etc." Lesson: no date, name or place tags and no labels that repeat the caption; lettering only where the picture needs it. In `CLAUDE.md`, `docs/STYLE.md` (Lettering) and `docs/SCRIPTING.md`.
+
+## 2026-12-06 (Idea Board, nvidia-h20-no-backdoors, revise from final check)
+- "Change the thumbnail to a custom one where you include trump, the chinese guy at a desk with the Nvidia chip and add the two small flags, one at each side of the table." Lesson: the thumbnail is its own composed picture (main players face to face, the key object between them, sides shown by small table flags, no text), drawn in `videos/<slug>/thumbnail.js`. In `CLAUDE.md` and `ideas/AUTOMATION.md` (build step 4).

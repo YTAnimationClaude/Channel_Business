@@ -11,13 +11,34 @@ const boss = { skin: C.skin2, hair: 'side', hairColor: '#1c1b22', outfit: { type
 const founder = { skin: C.skin1, hair: 'curly', hairColor: '#a8763e', glasses: 'round', outfit: { type: 'hoodie', color: C.teal } };
 const YELLOW = '#f6c945';
 
+// Profile picture: a dollar sign being sketched by a pencil. Everything stays inside YouTube's circle crop.
+const S_CURVE = 'M 505 318 C 492 222 300 212 298 318 C 296 410 502 388 502 488 C 502 592 312 588 295 486';
+function pencil() { // origin = the tip, pointing down-left along -x; drawn lying on the x axis, then rotated
+  return [
+    path('M 0 0 L 62 -30 L 62 30 Z', { fill: '#f1d2a4', sw: 9 }),                       // sharpened wood
+    path('M 0 0 L 22 -11 L 22 11 Z', { fill: INK, sw: 4 }),                              // lead
+    rect(62, -30, 250, 60, { fill: '#e8893a', sw: 9 }),                                  // body
+    line(62, -10, 312, -10, { stroke: '#c96f24', sw: 5 }), line(62, 10, 312, 10, { stroke: '#c96f24', sw: 5 }),
+    rect(312, -30, 34, 60, { fill: C.grey2, sw: 9 }),                                    // ferrule
+    rect(346, -30, 46, 60, { fill: C.pink, sw: 9, r: 12 }),                              // eraser
+  ].join('');
+}
 export function avatar() {
   const w = 800, h = 800;
   const svg = [
     rect(0, 0, w, h, { fill: YELLOW, stroke: 'none' }),
-    rays(400, 430, 120, 900, 14, '#f9d970', 8, 1),
-    // the boss, close up, giving a sideways look: head centre lands near the middle of the circle crop
-    at({ x: 400, y: 1250, s: 2.3 }, person(boss, { mood: 'smug', mouth: 'smirk', lookX: 0.9, lookY: -0.1, face: 0.25, armL: 'down', armR: 'down', legs: false, shadow: false, tilt: -3 })),
+    rays(400, 400, 120, 900, 14, '#f9d970', 8, 1),
+    circle(400, 400, 290, { fill: '#fbf8f0', sw: 14 }),                                  // the sheet of paper
+    at({ x: 345, y: 425, s: 0.82 }, at({ x: -400, y: -400 },
+      // loose pencil construction lines under the final ink
+      at({ x: -16, y: 10, r: -2 }, path(S_CURVE, { stroke: C.grey2, sw: 6 })), at({ x: 16, y: -9, r: 1.5 }, path(S_CURVE, { stroke: C.grey2, sw: 6 })),
+      line(372, 150, 366, 668, { stroke: C.grey2, sw: 6 }), line(428, 146, 432, 660, { stroke: C.grey2, sw: 6 }),
+      // the dollar sign
+      line(400, 165, 400, 645, { stroke: INK, sw: 34 }), line(400, 165, 400, 645, { stroke: C.greenDark, sw: 14 }),
+      path(S_CURVE, { stroke: INK, sw: 56 }), path(S_CURVE, { stroke: C.green, sw: 34 }),
+    )),
+    // the pencil finishing the top stroke
+    at({ x: 434, y: 352, r: -42, s: 0.8 }, at({ x: 4, y: 0 }, pencil())),
   ].join('');
   return { w, h, svg };
 }
@@ -56,7 +77,6 @@ export function banner() {
     // extras outside the safe box (seen on TV and desktop only)
     at({ x: 250, y: 1150, s: 1.5 }, moneyBag({})), at({ x: 2330, y: 1160, s: 1.3 }, coinStack({ n: 7 })),
     at({ x: 2120, y: 1230, s: 1.4, r: -12 }, bill({})), at({ x: 470, y: 1250, s: 1.4, r: 9 }, bill({})),
-    text('one company · one turning point · under a minute', 1280, 1170, { font: 'hand', weight: 700, size: 60, fill: '#8a7a55' }),
   ].join('');
   return { w, h, svg };
 }

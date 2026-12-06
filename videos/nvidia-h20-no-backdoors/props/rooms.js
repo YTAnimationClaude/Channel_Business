@@ -9,7 +9,7 @@ const X0 = -260, XW = W + 520;        // overscan
 
 // ---------------------------------------------------------------------------------------------------------
 // Export checkpoint (outdoors, side view). floorY = road edge. t = time (clouds, flag).
-export function checkpointSet({ t = 0, floorY = 1250, dusk = 0 } = {}) {
+export function checkpointSet({ t = 0, floorY = 1250, dusk = 0, signBob = 0 } = {}) {
   let s = rect(X0, -300, XW, floorY + 300, { fill: '#bfe3f2', stroke: 'none' });
   s += flat(`M${X0},-300 H${X0 + XW} V420 Q${W / 2},560 ${X0},420 Z`, '#d6eef8', 0.7);
   // clouds
@@ -22,7 +22,7 @@ export function checkpointSet({ t = 0, floorY = 1250, dusk = 0 } = {}) {
   s += path(`M${X0},1060 C160,1010 420,1040 640,1050 C820,1020 1000,1030 ${X0 + XW},1060 V${floorY} H${X0} Z`, { fill: '#8fba6e', sw: 6 });
   for (const [x, y, r] of [[60, 1010, 50], [150, 1000, 64], [990, 1000, 56], [1080, 1012, 44]]) s += line(x, y, x, y + 60, { sw: 8, stroke: C.brownDark }) + circle(x, y, r, { fill: '#5e9a4a', sw: 6 });
   // the far sign "CHINA ->" with a tiny flag
-  s += line(650, 1100, 650, 900, { sw: 8 }) + at({ x: 650, y: 880 }, rect(-80, -40, 190, 70, { fill: C.greenDark, r: 8, sw: 6 }) + text('CHINA →', 15, 12, { size: 38, font: 'print', fill: '#fff' }));
+  s += line(520, 1100, 520, 900 - signBob, { sw: 8 }) + at({ x: 520, y: 880 - signBob, r: signBob * 0.15 }, rect(-80, -40, 190, 70, { fill: C.greenDark, r: 8, sw: 6 }) + text('CHINA →', 15, 12, { size: 38, font: 'print', fill: '#fff' }));
   // ground: verge + road
   s += rect(X0, floorY - 70, XW, 70, { fill: '#7fae5e', stroke: 'none' }) + line(X0, floorY - 70, X0 + XW, floorY - 70, { sw: 6 });
   s += rect(X0, floorY, XW, H - floorY + 300, { fill: '#6d6b72', stroke: 'none' }) + line(X0, floorY, X0 + XW, floorY, { sw: 7 });
@@ -30,11 +30,11 @@ export function checkpointSet({ t = 0, floorY = 1250, dusk = 0 } = {}) {
   s += rect(X0, floorY + 420, XW, 400, { fill: '#5d5b62', stroke: 'none' });
   // booth (right)
   s += at({ x: 960, y: floorY }, rect(-150, -470, 300, 470, { fill: '#e9e4d8', sw: 7 }) + rect(-170, -520, 340, 60, { fill: C.blueDark, r: 6 }) +
-    text('EXPORTS', -40, -478, { size: 42, font: 'print', fill: '#fff' }) +
+    text('EXPORTS', 0, -478, { size: 42, font: 'print', fill: '#fff' }) +
     rect(-110, -420, 200, 160, { fill: '#bfe3f2', r: 6 }) + flat('M-90,-280 L-40,-420 L-10,-420 L-60,-280 Z', '#fff', 0.4) + rect(-130, -260, 240, 20, { fill: C.grey2, r: 4 }) +
     rect(-110, -220, 200, 200, { fill: 'rgba(0,0,0,0.1)', stroke: 'none' }) + line(-150, -100, 150, -100, { sw: 4, op: 0.3 }));
   // U.S. flag on a pole behind the booth
-  s += at({ x: 780, y: floorY - 70 }, deskFlag({ kind: 'us', t, pole: 760, w: 250, h: 160 }));
+  s += at({ x: 640, y: floorY - 70 }, deskFlag({ kind: 'us', t, pole: 760, w: 250, h: 160 }));
   return s;
 }
 

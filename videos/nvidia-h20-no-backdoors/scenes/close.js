@@ -27,7 +27,7 @@ export default function (n) {
         s += at({ x: 470, y: 450 }, rect(-270, -170, 540, 310, { fill: '#c9a477', r: 10 }) + rect(-250, -150, 500, 270, { fill: '#d8b98a', stroke: 'none' }));
         const mk = pop(t, tBj, 0.32);
         if (mk > 0) s += at({ x: 470, y: 450, s: mk * 0.92, r: -3 }, rect(-220, -140, 440, 260, { fill: '#fffdf6', r: 4 }) + circle(0, -140, 14, { fill: C.red, sw: 5 }) +
-          text('NOTICE', 0, -70, { size: 54, font: 'print', fill: C.red }) + text('AVOID H20', 0, 20, { size: 84, font: 'marker', fill: INK }) + text('(as reported)', 0, 90, { size: 36, font: 'print', fill: C.grey4 }));
+          text('NOTICE', 0, -70, { size: 54, font: 'print', fill: C.red }) + text('AVOID H20', 0, 20, { size: 70, font: 'marker', fill: INK }) + text('(as reported)', 0, 92, { size: 46, font: 'print', fill: C.grey4 }));
         // buyers at their desks
         const away = ramp(t, tAv - 0.05, tAv + 0.3, ease.out);
         const bp = (i, side) => ({ ...idle(t, 10 + i), face: away > 0.5 ? -side * 0.8 : side * 0.5, lookX: away > 0.5 ? -side : side * 0.6, mood: away > 0.5 ? 'smug' : 'neutral', mouth: away > 0.5 ? 'flat' : undefined, legs: false,
@@ -68,8 +68,8 @@ export default function (n) {
         s += at({ x: 600, y: 600 }, presentationScreen({ w: 780, h: 500, content: chart, on: 1 }));
         // Jensen with sweat
         const pose = { ...idle(t, 1), face: 0.4, lookX: 0.6, lookY: -0.5, mood: t > tZ ? 'worried' : 'neutral', mouth: t > tZ ? 'wavy' : undefined, sweat: t > tZ ? t : 0, armL: 'down', armR: t > tZ ? 'head' : 'point' };
-        s += at({ x: 190, y: 1420, s: 1.7 }, person(jensen, pose));
-        if (t > tZ) s += sweatDrops(190, 1420 - 372 * 1.7, 1.7, t, 2);
+        s += at({ x: 235, y: 1420, s: 1.7 }, person(jensen, pose));
+        if (t > tZ) s += sweatDrops(235, 1420 - 372 * 1.7, 1.7, t, 2);
         const zk = pop(t, tZ + 0.05, 0.3);
         if (zk > 0) s += at({ x: 740, y: 1080, s: zk, r: -8 }, rect(-210, -80, 420, 160, { r: 18, stroke: C.red, sw: 12, fill: 'rgba(255,253,246,0.9)' }) + text('ZERO', 0, 44, { size: 120, font: 'marker', fill: C.red }));
         return zcam({ zoom, fx: 540, fy: 800, dx: shake(t, tZ + 0.05, 8, 0.3) }, s);

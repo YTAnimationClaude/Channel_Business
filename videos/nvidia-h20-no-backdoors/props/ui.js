@@ -10,7 +10,7 @@ export const zcam = (o, ...kids) => cam({ zoom: o.zoom, fx: o.fx, fy: o.fy, rot:
 export function tag(str, x, y, ax, ay, k = 1, o = {}) {
   if (k <= 0) return '';
   const size = o.size || 52, lines = String(str).split('\n');
-  const sx = o.fromX ?? x, sy = o.fromY ?? (ay > y ? y + 22 : y - size * lines.length * 0.9);
+  const sx = o.fromX ?? x, sy = o.fromY ?? (ay > y ? y + 26 + (lines.length - 1) * size * 0.95 : y - size * 0.95);
   const mx = (sx + ax) / 2 + (o.bend ?? 40), my = (sy + ay) / 2;
   const ang = Math.atan2(ay - my, ax - mx), hl = 26;
   const head = `M${ax - Math.cos(ang - 0.5) * hl},${ay - Math.sin(ang - 0.5) * hl} L${ax},${ay} L${ax - Math.cos(ang + 0.5) * hl},${ay - Math.sin(ang + 0.5) * hl}`;

@@ -3,13 +3,16 @@
 // Animated props take a time or a 0..1 progress and never read a clock themselves.
 import { C, INK, W, H, path, rect, circle, ellipse, line, poly, text, textBlock, flat, at, clipRect, lerp, rnd, clamp } from '../../../engine/core.js';
 
+// Soft green halo for a chip of width w (draw it BEHIND characters when the chip is held in front of one).
+export const chipGlow = (w, k = 1) => `<ellipse cx="0" cy="0" rx="${w * 0.62}" ry="${w * 0.48}" fill="#c8f58a" opacity="${(0.45 * k).toFixed(2)}" filter="url(#glow)"/>`;
+
 // ---------------------------------------------------------------------------------------------------------
 // The H20 accelerator module seen from above: green board, a big metal lid over the die, memory stacks,
 // small parts and gold contacts. Origin = centre. glow 0..1 = soft halo. speed 0..1 = little speed lines.
 export function h20({ w = 380, glow = 0, label = 'H20', board = '#2f8a4a', lid = '#c9c6c0', sub = '' } = {}) {
   const h = w * 0.66, x0 = -w / 2, y0 = -h / 2;
   let s = '';
-  if (glow > 0) s += `<ellipse cx="0" cy="0" rx="${w * 0.8}" ry="${h * 0.9}" fill="#c8f58a" opacity="${(0.5 * glow).toFixed(2)}" filter="url(#glow)"/>`;
+  if (glow > 0) s += chipGlow(w, glow);
   s += rect(x0 + 10, y0 + 14, w, h, { fill: 'rgba(20,18,28,0.3)', stroke: 'none', r: 16 });
   s += rect(x0, y0, w, h, { fill: board, r: 16 });
   // traces

@@ -34,8 +34,8 @@ export default function (n) {
           armL: [150, -200], armR: [170, -190] };
         s += at({ x, y: 1340, s: 1.6 }, person(jensen, pose));
         s += at({ x: x + 330, y: 1350, s: 1.15 }, cart(t));
-        s += checkpointGate({ px: 900, floorY: 1250, down: 1 - up, len: 470 });
-        if (t > tCh + 0.3) for (let i = 0; i < 3; i++) s += at({ x: 840 + i * 60 - 60, y: 560 - i * 40, s: pop(t, tCh + 0.3 + i * 0.08) }, sparkle(26, {}));
+        s += checkpointGate({ px: 770, floorY: 1250, down: 1 - up, len: 400 });
+        if (t > tCh + 0.3) for (let i = 0; i < 3; i++) s += at({ x: 710 + i * 60 - 60, y: 560 - i * 40, s: pop(t, tCh + 0.3 + i * 0.08) }, sparkle(26, {}));
         s += dateTag('JULY 2025', 300, 420, t, tJu, { fill: C.green, size: 66 });
         const ok = pop(t, tCh + 0.25, 0.3);
         if (ok > 0) s += at({ x: 700, y: 430, s: ok }, bubble('Go ahead!', 0, 0, { size: 62, tx: 160, ty: 200 }));
@@ -61,10 +61,10 @@ export default function (n) {
         s += at({ x: 540, y: 1180 }, execDesk(1000, 340, { top: '#6b4a34', front: '#55392a', inlay: '#3a4a3f' }));
         s += at({ x: 180, y: 1134 }, nameplate('REGULATOR', { w: 270, size: 36 }));
         // the summons letter sliding toward the camera
-        const lx = lerp(560, 700, push), ly = lerp(1110, 990, push), ls = lerp(0.5, 0.95, push);
+        const lx = lerp(560, 700, push), ly = lerp(1080, 950, push), ls = lerp(0.5, 0.88, push);
         s += at({ x: lx, y: ly, s: ls }, officialLetter({ w: 420, h: 540, head: 'CYBERSPACE ADMINISTRATION', title: 'SUMMONS:\nNVIDIA', date: 'JULY 31, 2025', seal: C.red, rot: lerp(-14, -4, push), stampWord: '', stampK: 0 }));
-        s += dateTag('2 WEEKS LATER', 300, 380, t, tTw, { fill: C.navy, size: 54, rot: -4 });
-        s += tag('Beijing', 760, 330, 700, 520, pop(t, tBj), { size: 58, bend: 40 });
+        s += dateTag('2 WEEKS LATER', 300, 330, t, tTw, { fill: C.navy, size: 54, rot: -4 });
+        s += tag('Beijing', 800, 330, 720, 470, pop(t, tBj), { size: 72, bend: 40 });
         return zcam({ zoom, fx: 560, fy: 900, dx: shake(t, tNv + 0.1, 6, 0.3) }, s);
       },
     });
@@ -90,16 +90,14 @@ export default function (n) {
         // the chip, big, with a door cut into its lid
         const cx = 540, cy = 820, cw = 820;
         s += at({ x: cx, y: cy }, h20({ w: cw, glow: 0.4, label: '' }));
-        const open = ramp(t, tBd - 0.05, tBd + 0.45, ease.back);
-        const dw = 100, dh = 150, dx = cx - 60, dy = cy + 90;
-        s += rect(dx - dw / 2, dy - dh, dw, dh, { fill: '#1c1b22', r: 4, sw: 5 });
-        if (open > 0.05) s += flat(`M${dx - dw / 2 + 6},${dy} L${dx + dw / 2 - 4},${dy} L${dx + dw / 2 + 60 * open},${dy + 30} L${dx - dw / 2},${dy + 30} Z`, '#ffe9a8', 0.5 * open);
-        const dsx = Math.cos(open * Math.PI * 0.45);
-        s += at({ x: dx - dw / 2, y: dy - dh }, at({ sx: Math.max(0.08, dsx) }, rect(0, 0, dw, dh, { fill: '#a8a39a', r: 4, sw: 5 }) + circle(dw - 14, dh / 2, 6, { fill: C.yellow, sw: 3 })));
-        s += text('H20', cx + 70, cy - 20, { size: 110, font: 'marker', fill: INK });
-        s += qMarks(dx, dy - 150, t, tBd + 0.2, 3, 100);
+        // a dashed outline of a door: the question, not a finding
+        const dk = pop(t, tBd - 0.05, 0.35);
+        const dw = 90, dh = 140, dx = cx - 105, dy = cy + 105;
+        s += text('H20', cx + 60, cy - 25, { size: 100, font: 'marker', fill: INK });
+        if (dk > 0) s += at({ x: dx, y: dy - dh / 2, s: dk }, rect(-dw / 2, -dh / 2, dw, dh, { stroke: C.red, sw: 7, dash: '14 10', r: 6, fill: 'rgba(217,72,59,0.08)' }) + circle(dw / 2 - 18, 6, 6, { fill: C.red, stroke: 'none' }) + text('?', 0, 30, { size: 90, font: 'marker', fill: C.red }));
+        s += qMarks(dx, dy - 190, t, tBd + 0.2, 3, 90);
         // magnifier sweeping
-        const mx = keys(t, [[0, 280], [tBd - 0.5, dx], [tBd, dx + 330], [ctx.dur, dx + 345]]), my = keys(t, [[0, 600], [tBd - 0.5, dy - 70], [tBd, dy - 340], [ctx.dur, dy - 350]]);
+        const mx = keys(t, [[0, 280], [tBd - 0.3, dx - 20], [ctx.dur, dx - 10]]), my = keys(t, [[0, 600], [tBd - 0.3, dy - 60], [ctx.dur, dy - 70]]);
         s += at({ x: mx, y: my }, magnifier({ r: 150 }));
         const lk = pop(t, tBd + 0.1, 0.3);
         if (lk > 0) s += at({ x: 540, y: 330, s: lk }, labelTag('BACKDOOR?', { size: 80, fill: C.red, rot: -4 }));
@@ -114,12 +112,12 @@ export default function (n) {
     const tAm = w('L9', 'America'), tTr = w('L9', 'track'), tSw = w('L9', 'switch'), tOff = w('L9', 'off');
     out.push({
       id: 'track', from,
-      sfx: [[tTr, 'ring', 0.4], [tTr + 0.1, 'pop', 0.6], [tSw + 0.1, 'swish', 0.6], [tOff + 0.05, 'fail', 0.7]],
+      sfx: [[tTr, 'ring', 0.4], [tTr + 0.1, 'pop', 0.6], [tSw + 0.05, 'pop', 0.6], [tOff, 'rise', 0.4]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        let s = regulatorOffice({ t, winX: 1300, winY: 560, winW: 400, winH: 420, flagX: null, clockX: null });
+        let s = regulatorOffice({ t, winX: 1700, winY: 560, winW: 400, winH: 420, flagX: null, clockX: null });
         // wall screen with a map
-        const off = ramp(t, tOff, tOff + 0.15);
+        const off = 0;
         const [defs, id] = clipRect(-380, -250, 760, 500, 8);
         let map = rect(-380, -250, 760, 500, { fill: '#1f3b52', stroke: 'none' });
         for (let x = -380; x < 380; x += 76) map += line(x, -250, x, 250, { stroke: 'rgba(255,255,255,0.08)', sw: 3 });
@@ -137,20 +135,21 @@ export default function (n) {
         }
         map += rect(-380, -250, 760, 500, { fill: '#000', stroke: 'none', op: 0.75 * off });
         s += at({ x: 560, y: 600 }, rect(-410, -280, 820, 560, { fill: C.grey6, r: 16 }) + defs + at({ clip: id }, map) + rect(-380, -250, 760, 500, { r: 8 }) + rect(-60, 280, 120, 40, { fill: C.grey5, sw: 5 }));
-        s += text('TRACKING?', 560, 430, { size: 60, font: 'marker', fill: '#ff7d6e', op: pk * (1 - off) });
+        if (pk > 0) s += at({ x: 560, y: 430, s: pk }, text('TRACKING?', 0, 0, { size: 64, font: 'marker', fill: '#ffd1c9', outline: INK, ow: 10 }));
+        // the regulator behind the desk, pointing at the screen, then at the switch
+        const pose = { ...idle(t, 5), face: 0.6, lookX: 0.7, lookY: t > tSw ? 0.5 : -0.4, mood: 'neutral', mouth: 'flat', legs: false, armL: 'hip', armR: t > tSw ? [170, -190] : [150, -330] };
+        s += at({ x: 190, y: 1270, s: 1.6 }, person(cnOfficial, pose));
         // desk with the kill switch and the chip on a cable
         s += at({ x: 540, y: 1180 }, execDesk(1100, 340, { top: '#6b4a34', front: '#55392a', inlay: '#3a4a3f' }));
-        const on = 1 - ramp(t, tSw + 0.05, tOff + 0.05, ease.back);
+        const on = 1 - 0.18 * Math.sin(clamp((t - tSw) / 0.5) * Math.PI) * (t > tSw ? 1 : 0);
         s += path(`M650,1060 C720,1150 800,1150 830,1070`, { sw: 10, stroke: C.grey5 });
         s += at({ x: 600, y: 1130, s: 0.95 }, killSwitch({ on }));
         s += at({ x: 870, y: 1050, s: 0.62 }, h20({ w: 360, glow: 1 - off, label: 'H20' }));
         if (off > 0) s += at({ x: 870, y: 1050, s: 0.62 }, rect(-180, -120, 360, 240, { fill: '#000', stroke: 'none', op: 0.45 * off, r: 16 }));
         const ok = pop(t, tSw + 0.05, 0.3);
         if (ok > 0) s += at({ x: 700, y: 840, s: ok }, labelTag('REMOTE OFF?', { size: 58, fill: C.red, rot: 4 }));
-        // the regulator, watching, hand-to-chin
-        const pose = { ...idle(t, 5), face: 0.6, lookX: 0.7, lookY: t > tSw ? 0.6 : -0.3, mood: 'neutral', mouth: t > tOff ? 'o' : 'flat', armL: 'chin', armR: 'cross' };
-        s += at({ x: 175, y: 1400, s: 1.6 }, person(cnOfficial, pose));
-        return zcam({ zoom, fx: 560, fy: 860, dx: shake(t, tOff + 0.05, 7, 0.3) }, s);
+        s += qMarks(600, 900, t, tOff - 0.1, 2, 80);
+        return zcam({ zoom, fx: 560, fy: 860 }, s);
       },
     });
   }
@@ -168,14 +167,14 @@ export default function (n) {
         s += at({ x: 540, y: 1260 }, officeChair({ color: '#2f3a3c' }));
         const tp = Math.sin(t * 22) > 0 ? 1 : 0;
         const pose = { ...idle(t, 7), face: 0, lookY: 0.8, mood: 'determined', legs: false, armL: [-70, -170 + tp * 8], armR: [70, -170 + (1 - tp) * 8] };
-        s += at({ x: 540, y: 1270, s: 1.8 }, person(secChief, pose));
+        s += at({ x: 540, y: 1290, s: 1.65 }, person(secChief, pose));
         s += at({ x: 540, y: 1180 }, execDesk(1000, 340, { top: '#d8c7a6', front: '#b8a586', inlay: '#a89676' }));
         s += at({ x: 540, y: 1130 }, laptop({ w: 380, screen: '#21324a', content: rect(-150, -80, 300, 160, { fill: '#fffdf6', r: 6, sw: 3 }) + rect(-120, -50, 60, 10, { fill: C.green, stroke: 'none' }) + [0, 1, 2].map(i => line(-120, -10 + i * 30, 120 - i * 50, -10 + i * 30, { sw: 6, stroke: C.grey2 })).join('') }));
         s += at({ x: 870, y: 1134 }, deskLamp({ on: 1 }));
-        s += tag("Nvidia's\nsecurity chief", 250, 360, 400, 560, pop(t, tAn - 0.05), { size: 54, bend: 40 });
+        s += tag("Nvidia's\nsecurity chief", 260, 340, 420, 600, pop(t, tAn - 0.05), { size: 66, bend: 40 });
         // the post rises out of the laptop as a big bubble
         const bk = pop(t, tBl, 0.34);
-        if (bk > 0) s += at({ x: 700, y: 420, s: bk * 0.45 }, blogWindow({ w: 760, h: 480, title: typed('No Backdoors.', t, tTi, 30), by: '', body: 0 }));
+        if (bk > 0) s += at({ x: 790, y: 400, s: bk * 0.45 }, blogWindow({ w: 760, h: 480, title: typed('No Backdoors.', t, tTi, 30), by: '', body: 0 }));
         return zcam({ zoom, fx: 540, fy: 820 }, s);
       },
     });

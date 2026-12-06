@@ -23,24 +23,8 @@ function pencil() { // origin = the tip, pointing down-left along -x; drawn lyin
     rect(346, -30, 46, 60, { fill: C.pink, sw: 9, r: 12 }),                              // eraser
   ].join('');
 }
-export function avatar() {
-  // Same look as the banner: graph paper, pale skyline, and the title's lettering (yellow, thick ink outline).
-  const w = 800, h = 800;
-  const svg = [
-    rect(0, 0, w, h, { fill: C.paper, stroke: 'none' }),
-    ...Array.from({ length: 11 }, (_, i) => line(i * 80, 0, i * 80, h, { stroke: '#eadfc4', sw: 3 })),
-    ...Array.from({ length: 11 }, (_, i) => line(0, i * 80, w, i * 80, { stroke: '#eadfc4', sw: 3 })),
-    at({ x: -60, y: 0, s: 1 }, skyline(640, 5)),
-    rect(-10, 640, w + 20, 200, { fill: '#d9cba6', stroke: '#cbbd9a', sw: 5 }),
-    path('M 110 560 L 250 520 L 360 545 L 480 440 L 600 465 L 720 330', { stroke: '#e8893a', sw: 12, op: 0.35 }),
-    // pencil guide lines, then the dollar sign in the title's lettering
-    text('$', 358, 586, { font: 'caption', weight: 700, size: 450, fill: 'none', outline: C.grey2, ow: 6, rot: -3 }),
-    text('$', 370, 580, { font: 'caption', weight: 700, size: 450, fill: YELLOW, outline: INK, ow: 44 }),
-    // the pencil finishing the top stroke
-    at({ x: 452, y: 318, r: -45, s: 0.62 }, at({ x: 4, y: 0 }, pencil())),
-  ].join('');
-  return { w, h, svg };
-}
+// The owner's choice (2026-12-06): option D, a gold coin with a dollar sign on navy. Drawn in avatar_d below.
+export function avatar() { return avatar_d(); }
 
 function skyline(y, seed) {
   let out = '', x = -40, i = seed;

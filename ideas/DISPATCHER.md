@@ -22,7 +22,7 @@ the model line in step C2 below (the main session judges this on the first board
 Up to 20 workers run at once across all the owner's boards (the account's limit on simultaneous sessions);
 `ideas/dispatcher_plan.py` counts every `idea-board-auto` session for that.
 
-Set up on 2026-12-06: launcher session `session_01BctgtoWfwZvPnXX31JZLbp`, scheduled task `trig_01PY6XF3wz7YRpquXQGKLFWt`
+Set up on 2026-12-06: launcher session `session_01Bctgto2kB52ydb2pRBUUhW`, scheduled task `trig_012noJnefjY5x6FU2fwr6J8a` (both replaced on 2026-12-06 when the channel moved to Channel_Business; the first launcher `session_01BctgtoWfwZvPnXX31JZLbp` and task `trig_01PY6XF3wz7YRpquXQGKLFWt` are retired)
 (every hour at minute 29). To pause all automatic work, disable that scheduled task.
 
 If the launcher is ever lost: create a new one (Haiku, no repository, first message = the launcher prompt

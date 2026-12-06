@@ -24,21 +24,20 @@ function pencil() { // origin = the tip, pointing down-left along -x; drawn lyin
   ].join('');
 }
 export function avatar() {
+  // Same look as the banner: graph paper, pale skyline, and the title's lettering (yellow, thick ink outline).
   const w = 800, h = 800;
   const svg = [
-    rect(0, 0, w, h, { fill: YELLOW, stroke: 'none' }),
-    rays(400, 400, 120, 900, 14, '#f9d970', 8, 1),
-    circle(400, 400, 290, { fill: '#fbf8f0', sw: 14 }),                                  // the sheet of paper
-    at({ x: 345, y: 425, s: 0.82 }, at({ x: -400, y: -400 },
-      // loose pencil construction lines under the final ink
-      at({ x: -16, y: 10, r: -2 }, path(S_CURVE, { stroke: C.grey2, sw: 6 })), at({ x: 16, y: -9, r: 1.5 }, path(S_CURVE, { stroke: C.grey2, sw: 6 })),
-      line(372, 150, 366, 668, { stroke: C.grey2, sw: 6 }), line(428, 146, 432, 660, { stroke: C.grey2, sw: 6 }),
-      // the dollar sign
-      line(400, 165, 400, 645, { stroke: INK, sw: 34 }), line(400, 165, 400, 645, { stroke: C.greenDark, sw: 14 }),
-      path(S_CURVE, { stroke: INK, sw: 56 }), path(S_CURVE, { stroke: C.green, sw: 34 }),
-    )),
+    rect(0, 0, w, h, { fill: C.paper, stroke: 'none' }),
+    ...Array.from({ length: 11 }, (_, i) => line(i * 80, 0, i * 80, h, { stroke: '#eadfc4', sw: 3 })),
+    ...Array.from({ length: 11 }, (_, i) => line(0, i * 80, w, i * 80, { stroke: '#eadfc4', sw: 3 })),
+    at({ x: -60, y: 0, s: 1 }, skyline(640, 5)),
+    rect(-10, 640, w + 20, 200, { fill: '#d9cba6', stroke: '#cbbd9a', sw: 5 }),
+    path('M 110 560 L 250 520 L 360 545 L 480 440 L 600 465 L 720 330', { stroke: '#e8893a', sw: 12, op: 0.35 }),
+    // pencil guide lines, then the dollar sign in the title's lettering
+    text('$', 358, 586, { font: 'caption', weight: 700, size: 450, fill: 'none', outline: C.grey2, ow: 6, rot: -3 }),
+    text('$', 370, 580, { font: 'caption', weight: 700, size: 450, fill: YELLOW, outline: INK, ow: 44 }),
     // the pencil finishing the top stroke
-    at({ x: 434, y: 352, r: -42, s: 0.8 }, at({ x: 4, y: 0 }, pencil())),
+    at({ x: 452, y: 318, r: -45, s: 0.62 }, at({ x: 4, y: 0 }, pencil())),
   ].join('');
   return { w, h, svg };
 }

@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "publish_at": "2026-12-07 03:00",
+  "youtube": {
+    "title": "Nvidia's $4.5 Billion China Chip",
+    "description": "Nvidia built a slower AI chip just for China, then Washington blocked it, Beijing accused it of spying, and Nvidia had to answer with a blog post titled \"No Backdoors. No Kill Switches. No Spyware.\"\n\nSources:\n- Nvidia 8-K on the H20 licence requirement, April 2025 (reported by TechCrunch, Apr 15, 2025)\n- Nvidia Q1 fiscal 2026 results, May 28, 2025 ($4.5 billion H20 charge)\n- Nvidia on resuming H20 sales, July 2025 (TechCrunch, Jul 14, 2025)\n- Cyberspace Administration of China summons, Jul 31, 2025 (Reuters, CNBC, People's Daily)\n- \"No Backdoors. No Kill Switches. No Spyware.\", Nvidia blog, David Reber Jr., Aug 5, 2025\n- Bloomberg, Aug 12, 2025 (Beijing urges firms to avoid the H20)\n- Nvidia Q2 fiscal 2026 results, Aug 27, 2025 (no H20 sales to China-based customers)\n\nNot affiliated with the companies mentioned. Dialogue is dramatised.\n\n#shorts #business #nvidia #ai #china",
+    "tags": [
+      "nvidia",
+      "h20",
+      "ai chips",
+      "china",
+      "export controls",
+      "business",
+      "shorts"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "synthetic_media": false,
+    "thumbnail": "thumbnail.jpg"
+  }
+}

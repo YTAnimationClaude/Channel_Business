@@ -1,17 +1,9 @@
 {
-  "channel": "Business Channel",
+  "channel": "Sketchy Business",
   "timezone": "Europe/Berlin",
   "language": "en",
   "youtube": {
     "channel_id": "UCM3EHLarim54A89t2Qwi8Nw",
     "category_id": "27"
-  },
-  "instagram": {
-    "username": "",
-    "user_id": "",
-    "api_version": "v27.0"
-  },
-  "tiktok": {
-    "open_id": ""
   }
 }

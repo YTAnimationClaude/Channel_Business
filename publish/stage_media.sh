@@ -1,27 +1,20 @@
 #!/usr/bin/env bash
-# Put a finished video on its own branch, media/<slug>, without touching main or the
-# working tree. The publish workflow downloads it from there.
-#
+# Puts a finished video on its own branch media/<slug> (one file, video.mp4) for the publishing workflow.
 #   publish/stage_media.sh <slug> <path/to/final.mp4>
-#
-# Run only after the owner has approved the video in chat.
+# Run only after the owner's Approve & publish tap (or their "publish" in chat).
 set -euo pipefail
-slug="${1:?usage: stage_media.sh <slug> <video.mp4>}"
-video="${2:?usage: stage_media.sh <slug> <video.mp4>}"
+slug="${1:?usage: stage_media.sh <slug> <video.mp4>}"; video="${2:?usage: stage_media.sh <slug> <video.mp4>}"
 [ -f "$video" ] || { echo "no such file: $video" >&2; exit 1; }
-case "$slug" in *[!a-z0-9-]*) echo "slug must be lowercase letters, digits and dashes" >&2; exit 1;; esac
+case "$slug" in *[!a-z0-9-]*) echo "slug: lowercase letters, digits and dashes only" >&2; exit 1;; esac
 size=$(stat -c %s "$video")
-[ "$size" -lt 95000000 ] || { echo "video is over 95 MB; GitHub refuses files over 100 MB" >&2; exit 1; }
-
+[ "$size" -lt 95000000 ] || { echo "over 95 MB: GitHub refuses files over 100 MB" >&2; exit 1; }
 blob=$(git hash-object -w "$video")
 tree=$(printf '100644 blob %s\tvideo.mp4\n' "$blob" | git mktree)
-commit=$(git -c user.name="${GIT_AUTHOR_NAME:-Claude}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
-  commit-tree "$tree" -m "Media for $slug ($((size / 1024 / 1024)) MB)")
-# A new branch is pushed without --force (auto mode may refuse force pushes); only an existing
-# media/<slug> (a re-staged video) is replaced with --force.
-if git ls-remote --exit-code origin "refs/heads/media/$slug" >/dev/null 2>&1; then
-  git -c push.negotiate=true push --force origin "$commit:refs/heads/media/$slug"
+commit=$(git -c user.name=Claude -c user.email=noreply@anthropic.com commit-tree "$tree" -m "Media for $slug")
+ref="refs/heads/media/$slug"
+if git ls-remote --exit-code origin "$ref" >/dev/null 2>&1; then
+  git push --force origin "$commit:$ref"     # replaces an earlier staged copy of the same video only
 else
-  git -c push.negotiate=true push origin "$commit:refs/heads/media/$slug"
+  git push origin "$commit:$ref"
 fi
-echo "media/$slug now holds $(basename "$video") ($size bytes)"
+echo "media/$slug holds video.mp4 ($size bytes)"

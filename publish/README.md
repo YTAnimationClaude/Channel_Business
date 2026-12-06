@@ -1,120 +1,71 @@
-# Publishing hub
+# Publishing hub (YouTube)
 
-Posts each approved video from this repository to **this channel's** accounts:
+Uploads each approved video of this repository to **this channel's** YouTube and schedules it. It runs on
+GitHub Actions (`.github/workflows/publish.yml`); nothing runs on the owner's computer. Written fresh for this
+repository on 2026-12-06, modelled on the hub of the owner's other channels. YouTube only for now (the other
+channels' hubs can also post to Instagram and TikTok; ask if this channel should).
 
-| Platform | What happens | When |
-|---|---|---|
-| YouTube Shorts | Uploaded and scheduled | As soon as the video is approved; YouTube releases it at `publish_at` |
-| Instagram Reels | Posted | First run at or after `publish_at` (usually within 30 minutes) |
-| TikTok | Sent to the TikTok app as a **draft**; you open TikTok and tap Post | First run at or after `publish_at` |
-
-It runs on GitHub Actions (free for private repositories: 2,000 minutes a month per GitHub account; this uses roughly 300-600). Nothing runs on your computer. Every channel repository has its own copy and its own keys, so a video can only go to that channel's accounts, and the script also refuses to post if the connected account is not the one named in `publish/config.json`.
+**Status: not connected yet.** `publish/config.json` has no `youtube.channel_id` and the repository has no
+YouTube secrets, so nothing can be posted. Until the one-time setup below is done, the board's `publish` job
+stops with "YouTube is not connected" and keeps the final video on its branch.
 
 ## Day to day
 
-1. Claude makes the video and writes `videos/<slug>/post.json` with `"approved": false`.
-2. You watch the final video. When you are happy, say **"publish"** in chat.
-3. Claude puts the video file on the branch `media/<slug>`, sets `"approved": true` and pushes.
-4. YouTube is scheduled within a minute. At the posting time Instagram goes out and the TikTok draft arrives in your TikTok app (notification). Open it, paste the caption from `post.json` (`tiktok.caption`), switch on **AI-generated content** in the post settings if you want the label, and tap Post.
-5. Results are written to `videos/<slug>/published.json`. If something fails, the run shows a red cross under the repository's **Actions** tab and GitHub emails you; it retries up to 3 times, then waits for a person.
+1. A worker makes the video and writes `videos/<slug>/post.json` with `"approved": false`.
+2. The owner watches the final video on the Idea Board and taps **Approve & publish** (or says "publish" in chat).
+3. The `publish` job puts the file on branch `media/<slug>` (`publish/stage_media.sh`), sets `"approved": true`
+   and the posting time, and pushes to `main`.
+4. The workflow uploads it as private with a release time; YouTube makes it public at `publish_at`. The
+   thumbnail is set once YouTube has processed the video (a later scheduled run sets it if that takes long).
+5. The result is in `videos/<slug>/published.json`. A failed upload is retried up to 3 times, then waits for a person.
 
-Things it cannot do: pin a comment (do it in YouTube Studio) or write the TikTok caption (TikTok drafts arrive without one). Instagram uses the frame at `thumb_offset_ms` as its cover. The YouTube thumbnail is set from `youtube.thumbnail` (below); if YouTube refuses it, set it by hand in YouTube Studio.
+It cannot pin a comment (paste it in YouTube Studio).
 
 ## `post.json`
 
 ```json
 {
   "approved": false,
-  "publish_at": "2026-11-20 19:00",
+  "publish_at": "2026-12-24 19:00",
   "youtube": {
-    "title": "The Loneliest Place on Earth: Point Nemo",
+    "title": "How Sega Saved Nvidia",
     "description": "…",
-    "tags": ["point nemo", "geography facts"],
+    "tags": ["nvidia", "business"],
     "category_id": "27",
     "made_for_kids": false,
     "synthetic_media": false,
     "thumbnail": "thumbnail.jpg"
-  },
-  "instagram": {
-    "caption": "… #geography #maps",
-    "thumb_offset_ms": 3750
-  },
-  "tiktok": {
-    "caption": "… #geography #fyp"
   }
 }
 ```
 
-- `publish_at` is Central European time (`timezone` in `config.json`; summer time is handled).
-- Leave a platform out (or set it to `null`) to skip it for that video.
-- `synthetic_media` is YouTube's "altered or synthetic content" disclosure. It is meant for realistic content that could be mistaken for real footage; an animated map with a narrator voice normally does not need it.
-- `thumbnail` is an image next to `post.json` (.jpg or .png, under 2 MB), as in the geography hub; every episode of this channel has one (CLAUDE.md, "Publishing"). The upload run waits until YouTube has finished processing the video (up to 15 minutes) and then sets it as the custom thumbnail, Shorts included, so the video does not go out with YouTube's own frame; if processing takes longer, a later run sets it (without the field, a `thumbnail.png` or `thumbnail.jpg` beside `post.json` is used). YouTube only accepts custom thumbnails from channels allowed to use them; if it refuses, the video is still posted, `published.json` records the reason under `youtube.thumbnail`, and the thumbnail can be set by hand in YouTube Studio.
-- Check a file without posting anything: `python3 publish/publish.py check`.
+`publish_at` is Central European time (summer time is handled). Check files without posting:
+`python3 publish/publish.py check`. Offline tests: `python3 -m unittest publish/test_publish.py`.
 
-## One-time setup for this channel
+## One-time setup (the owner's step)
 
-Add every value below as a secret: on GitHub open this repository → **Settings → Secrets and variables → Actions → New repository secret**. Never paste them into chat or into a file.
+Add each value as a secret on GitHub: this repository → **Settings → Secrets and variables → Actions → New
+repository secret**. Never paste them into chat or a file.
 
-### 0. GitHub token for renewing keys (`GH_SECRETS_TOKEN`)
-
-Instagram and TikTok keys are renewed automatically, and the new key has to be saved back into the secrets.
-
-1. Open https://github.com/settings/personal-access-tokens/new
-2. Name: `publish <repository name>`. Expiration: the longest offered (renew it before it runs out). Resource owner: the account that owns this repository.
-3. Repository access: **Only select repositories** → this repository.
-4. Permissions → Repository permissions → **Secrets: Read and write**. Nothing else.
-5. Generate, copy, and save it as the secret `GH_SECRETS_TOKEN`.
-
-### 1. YouTube (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`)
-
-One Google Cloud project can serve all your channels; steps a-d are needed only once.
-
-a. https://console.cloud.google.com → create a project, for example `shorts-publisher`.
-b. **APIs & Services → Library** → search **YouTube Data API v3** → **Enable**.
-c. **Google Auth Platform** (or **OAuth consent screen**) → set it up as **External**, with your email as contact. Then under **Audience**, click **Publish app** so the status is **In production**. (In "Testing" the sign-in stops working after 7 days. Google will call the app "unverified"; that is fine for your own channels.)
-d. **Clients → Create client** → type **Web application** → under *Authorized redirect URIs* add `https://developers.google.com/oauthplayground` → Create. Keep the **Client ID** and **Client secret**.
-
-For each channel:
-
-e. Open https://developers.google.com/oauthplayground → gear icon (top right) → tick **Use your own OAuth credentials** → paste the Client ID and secret.
-f. In the box under the list on the left, type exactly:
+1. Create the YouTube channel "Sketchy Business" (handle of your choice).
+2. In the Google Cloud project you already use for the other channels (APIs & Services → Credentials), take the
+   existing OAuth client's **Client ID** and **Client secret**: secrets `YT_CLIENT_ID` and `YT_CLIENT_SECRET`.
+   (No project yet: create one, enable **YouTube Data API v3**, set the consent screen to External and publish
+   it to "In production", create a **Web application** client with the redirect URI
+   `https://developers.google.com/oauthplayground`.)
+3. Open https://developers.google.com/oauthplayground → gear icon → tick **Use your own OAuth credentials** →
+   paste the Client ID and secret. In the scope box type exactly
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
-   → **Authorize APIs**.
-g. Pick the channel email, then **pick this repository's channel** in the list of channels. On "Google hasn't verified this app" choose **Advanced → Go to … (unsafe)** → Continue/Allow.
-h. **Exchange authorization code for tokens** → copy the **Refresh token**.
-i. Save the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
-
-### 2. Instagram (`IG_ACCESS_TOKEN`)
-
-a. The Instagram account must be a **professional account**: Instagram app → Settings → *Account type and tools* → switch to professional (Creator is fine).
-b. https://developers.facebook.com → **My Apps → Create app** → use case **Manage messaging & content on Instagram** → no business portfolio yet → Create. One app serves all channels. In **App settings → Basic** set the privacy policy URL `https://ytanimationclaude.github.io/privacy.html` and terms URL `https://ytanimationclaude.github.io/terms.html`.
-c. **Use cases → Manage messaging & content on Instagram → Customize → API setup with Unified login.** Attach a business portfolio when asked (free; create one if needed; skip "Verify your business", it is not needed).
-d. **Add people → Instagram Tester** → this channel's Instagram username. Accept the invite on instagram.com → Settings → *Website permissions → Apps and websites → Tester invites* (https://www.instagram.com/accounts/manage_access/).
-e. **Step 1 – configuration:** create one from the template (system-user token, never expires) and select it.
-f. **Generate access tokens → Add account** (this channel's Instagram) → **Generate token** → copy → save as `IG_ACCESS_TOKEN`. Note the number shown under the account name: it goes in `publish/config.json` as `instagram.user_id`, with the username as `instagram.username` (or tell Claude both).
-
-This token never expires and Instagram receives the video file directly. (An Instagram Login token starting with `IG` also works; it expires after 60 days and is renewed by the weekly **Refresh tokens** workflow.)
-
-### 3. TikTok drafts (`TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, then the connect workflow)
-
-This is the least tested part: TikTok's developer site changes often, and the draft upload has to be confirmed on the first real video.
-
-a. https://developers.tiktok.com → log in → **Manage apps → Connect an app**.
-b. Add the products **Login Kit** and **Content Posting API**; scopes `user.info.basic` and `video.upload`.
-c. Login Kit → Redirect URI: any https address you control or a placeholder such as `https://www.example.com/tiktok`. After signing in, TikTok sends the browser there with the code in the address bar; the page itself does not need to work.
-d. Use **Sandbox**: create a sandbox, add **this channel's TikTok account** as a target user, and use the sandbox **Client key** and **Client secret**. Save them as `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET`.
-e. Repository → **Actions → Connect TikTok → Run workflow**: fill in the redirect URI, leave the code empty, run. Open the run's log and open the sign-in link it prints, logged in to this channel's TikTok.
-f. After approving, the address bar shows `…?code=XXXX&…`. Copy the part after `code=` up to the next `&`, and within a few minutes run **Connect TikTok** again with that code. It saves `TIKTOK_REFRESH_TOKEN` and prints this account's `open_id`.
-
-### 4. Check and lock the accounts
-
-Repository → **Actions → Publish videos → Run workflow → mode: verify**. The log lists the YouTube channel id, Instagram username and TikTok open_id it is connected to. Put them in `publish/config.json` (or tell Claude to). Until they match, the script refuses to post to that platform.
+   → **Authorize APIs** → choose the account and **the Sketchy Business channel** → Allow →
+   **Exchange authorization code for tokens** → copy the **Refresh token**: secret `YT_REFRESH_TOKEN`.
+4. Repository → **Actions → Publish videos → Run workflow → mode: verify**. The log prints the connected
+   channel's id. Tell Claude (or put it in `publish/config.json` as `youtube.channel_id`). Until it matches,
+   the script refuses to post.
 
 ## Files
 
-- `publish/publish.py` — the script (Python standard library only); `publish/test_publish.py` — offline tests: `python3 -m unittest publish/test_publish.py`
-- `publish/config.json` — this channel's account ids, time zone, YouTube category
-- `publish/stage_media.sh` — puts a finished video on `media/<slug>` (a plain push for a new branch; `--force` only to replace the video on an existing one)
-- `.github/workflows/publish.yml` — runs on approval, around the posting times, or by hand (`run`, `verify`, `refresh`, `uploads`). Posting runs (`run`, `refresh`) wait for each other; the read-only `uploads` and `verify` runs never wait behind them (`ideas/youtube_uploads.sh` uses `uploads`)
-- `.github/workflows/refresh-tokens.yml` — weekly key renewal
-- `.github/workflows/tiktok-connect.yml` — one-time TikTok sign-in
+- `publish/publish.py`: the script (Python standard library only); `publish/test_publish.py`: offline tests
+- `publish/config.json`: this channel's YouTube channel id, time zone, category
+- `publish/stage_media.sh`: puts a finished video on `media/<slug>`
+- `.github/workflows/publish.yml`: runs on approval, every 6 hours, or by hand (`run`, `verify`, `uploads`)
+- `ideas/youtube_uploads.sh`: prints every video on the channel (uses the workflow's read-only `uploads` mode)

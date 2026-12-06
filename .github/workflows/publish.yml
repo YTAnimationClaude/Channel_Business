@@ -1,29 +1,24 @@
 name: Publish videos
 
-# Posts approved videos (videos/<slug>/post.json with "approved": true).
-# YouTube is uploaded at once and released by YouTube at publish_at; Instagram and the
-# TikTok draft go out on the first run at or after publish_at.
+# Uploads approved videos (videos/<slug>/post.json with "approved": true) to YouTube.
+# YouTube itself releases each video at its publish_at time.
 on:
   push:
     branches: [main]
     paths: ["videos/*/post.json"]
   schedule:
-    # Around the posting slots (18:00, 19:00, 01:00 CET/CEST), in UTC, twice an hour.
-    - cron: "3,33 16-18,23,0 * * *"
+    - cron: "23 */6 * * *"   # catches a thumbnail YouTube had not finished processing, and failed uploads
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = publish what is due; verify = show which accounts are connected; refresh = renew tokens"
+        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos"
         type: choice
-        options: [run, verify, refresh, uploads]
+        options: [run, verify, uploads]
         default: run
 
 permissions:
   contents: write
 
-# Runs that post or touch keys (run, verify, refresh, the cron) share one queue, "publish", with refresh-tokens.yml.
-# Only the read-only "uploads" lookup (ideas/youtube_uploads.sh) gets a group of its own per run, so it never waits
-# behind a long post.json run and parallel lookups never cancel each other's pending run.
 concurrency:
   group: ${{ github.event.inputs.mode == 'uploads' && format('publish-uploads-{0}', github.run_id) || 'publish' }}
   cancel-in-progress: false
@@ -36,19 +31,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Install Cloudflare tunnel (temporary public link for Instagram)
-        if: ${{ github.event.inputs.mode != 'verify' && github.event.inputs.mode != 'refresh' && github.event.inputs.mode != 'uploads' }}
-        run: |
-          curl -fsSL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
-          chmod +x /usr/local/bin/cloudflared
       - name: Publish
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
-        run: python3 publish/publish.py "${{ github.event.inputs.mode || 'run' }}"
+          MODE: ${{ github.event.inputs.mode || 'run' }}
+        run: python3 publish/publish.py "$MODE"

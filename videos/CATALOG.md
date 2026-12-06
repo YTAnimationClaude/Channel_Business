@@ -6,3 +6,4 @@ Every finished video of the channel. The `publish` job adds a row when a video i
 | Folder | Company | Story | Title | Voice | Published |
 |---|---|---|---|---|---|
 | `videos/001-nvidia-sega/` | Nvidia | Sega's $5 million kept Nvidia alive after its first chip failed (1996) | How Sega Saved Nvidia | Kokoro (draft, not finally approved) | not published |
+| `videos/nvidia-h20-no-backdoors/` | Nvidia | The H20 chip built for China: blocked by Washington ($4.5B charge), then accused of backdoors by Beijing (2023-2025) | Nvidia's $4.5 Billion China Chip | ElevenLabs Will (approved) | scheduled 2026-12-07 03:00 CET |

@@ -13,7 +13,7 @@ const SIZE = { avatar: [800, 800], banner: [2560, 1440], banner_guides: [2560, 1
   await new Promise(r => srv.on('listening', r));
   const browser = await chromium.launch();
   for (const name of (process.argv.slice(2).length ? process.argv.slice(2) : ['avatar', 'banner'])) {
-    const [w, h] = SIZE[name];
+    const [w, h] = SIZE[name] || [800, 800];
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     page.on('pageerror', e => console.error('PAGE ERROR:', e.message));
     await page.goto(`http://127.0.0.1:${srv.address().port}/channel/art.html?art=${name}`);

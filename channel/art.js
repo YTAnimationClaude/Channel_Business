@@ -85,3 +85,35 @@ export function banner_guides() {
   b.svg += rect(507, 508, 1546, 423, { stroke: '#d9483b', sw: 6, dash: '24 16' }) + rect(0, 508, 2560, 423, { stroke: '#4a7fc1', sw: 4, dash: '10 14' });
   return b;
 }
+
+// ---- profile picture options (owner is choosing; the picked one becomes avatar()) ----
+const grid = (c) => Array.from({ length: 11 }, (_, i) => line(i * 80, 0, i * 80, 800, { stroke: c, sw: 3 }) + line(0, i * 80, 800, i * 80, { stroke: c, sw: 3 })).join('');
+const face = (cfg, pose, s = 2.05, y = 1175) => at({ x: 400, y, s }, person(cfg, { legs: false, shadow: false, armL: 'down', armR: 'down', ...pose }));
+
+// A: monogram in the title lettering on solid yellow
+export const avatar_a = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: YELLOW, stroke: 'none' })
+  + text('SB', 400, 520, { font: 'caption', weight: 700, size: 380, fill: '#fbf8f0', outline: INK, ow: 56, ls: 4 }) });
+
+// B: the boss, whole head, on navy with a yellow ring
+export const avatar_b = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: C.navy, stroke: 'none' })
+  + circle(400, 400, 330, { fill: YELLOW, sw: 16 }) + face(boss, { mood: 'smug', mouth: 'smirk', lookX: 0.8, face: 0.2, tilt: -3 }) });
+
+// C: the founder with glasses, grinning, on teal
+export const avatar_c = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: '#9fd6cf', stroke: 'none' }) + rays(400, 420, 100, 900, 14, '#b5e2dc', 8, 1)
+  + face({ ...founder, outfit: { type: 'hoodie', color: C.orange } }, { mood: 'happy', mouth: 'grin', lookX: 0.3 }) });
+
+// D: a gold coin with a dollar sign on navy, sketch sparkles
+export const avatar_d = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: C.navy, stroke: 'none' }) + grid('#2c3454')
+  + circle(400, 400, 250, { fill: '#e2a92b', sw: 18 }) + circle(400, 400, 196, { fill: YELLOW, sw: 12 })
+  + text('$', 400, 505, { font: 'caption', weight: 700, size: 300, fill: '#fbf8f0', outline: INK, ow: 36 })
+  + path('M 150 170 l 0 60 M 120 200 l 60 0', { stroke: YELLOW, sw: 12 }) + path('M 640 600 l 0 50 M 615 625 l 50 0', { stroke: YELLOW, sw: 12 }) });
+
+// E: the boss holding a money bag on graph paper (banner colours), closer than the banner
+export const avatar_e = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: C.paper, stroke: 'none' }) + grid('#eadfc4')
+  + circle(400, 400, 300, { fill: YELLOW, sw: 14 })
+  + at({ x: 380, y: 1010, s: 1.55 }, person(boss, { mood: 'smug', mouth: 'smirk', lookX: -0.5, legs: false, shadow: false, armR: 'hip', armL: [-125, -240], holdL: at({ s: 0.8 }, moneyBag({})) })) });
+
+// F: speech-bubble style badge: "S" and "B" stacked like the banner title, red background
+export const avatar_f = () => ({ w: 800, h: 800, svg: rect(0, 0, 800, 800, { fill: C.red, stroke: 'none' }) + rays(400, 400, 100, 900, 16, '#e05a4c', 0, 1)
+  + text('SKETCHY', 400, 370, { font: 'caption', weight: 700, size: 132, fill: YELLOW, outline: INK, ow: 30, ls: 2 })
+  + text('BIZ', 400, 540, { font: 'caption', weight: 700, size: 190, fill: '#fbf8f0', outline: INK, ow: 34, ls: 4 }) });

@@ -34,7 +34,7 @@ Every story is researched and sourced; the sources are in each video's descripti
 Not affiliated with the companies mentioned. Dialogue is dramatised.
 ```
 
-Short version (for places with a character limit, 139 characters):
+Short version (for places with a character limit, 123 characters):
 
 ```
 The one moment a famous company almost died, got lucky, or bet everything. Told in under a minute, as a hand-drawn cartoon.

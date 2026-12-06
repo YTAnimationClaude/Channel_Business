@@ -18,3 +18,8 @@ shared by the first and last shot is in `scenes/shared.js`. Sets and props for t
 Revision 1 (owner's feedback at voice review, 2026-12-06): Trump is drawn as a loose caricature (`props/trump.js`) in the
 2025 shots (hook, licence, neither); the 2023 rules shot keeps a generic official (Biden era). Date tags, name and place
 tags and labels that repeated the captions were removed.
+
+Revision 2 (owner's feedback at final check, 2026-12-06): a custom thumbnail instead of the poster frame: Trump and the
+Beijing official at one table, both reaching for the H20 between them, a small table flag at each end (U.S. left, China
+right). Drawn in `thumbnail.js`; render with `node tools/render.cjs videos/nvidia-h20-no-backdoors --entry thumbnail.js --stills 0`
+and convert `build/stills_thumbnail/s_000.png` to `thumbnail.jpg`. The video itself did not change.

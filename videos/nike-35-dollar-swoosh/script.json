@@ -1,0 +1,86 @@
+{
+ "title": "Nike's $35 Logo",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Nike's logo was drawn by a *student*, for *$35.*",
+   "say": "Nike's logo was drawn by a student, for thirty-five dollars.",
+   "gap": 0.22
+  },
+  {
+   "id": "L2",
+   "text": "In *1971*, Phil Knight's little shoe company needed its own *logo*.",
+   "say": "In nineteen seventy-one, Phil Knight's little shoe company needed its own logo.",
+   "gap": 0.22
+  },
+  {
+   "id": "L3",
+   "text": "Years earlier, he had taught *accounting* at Portland State.",
+   "gap": 0.12
+  },
+  {
+   "id": "L4",
+   "text": "There, he overheard a design student who couldn't afford an *oil painting* class.",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "*Carolyn* *Davidson*. He offered her *two dollars* an hour.",
+   "gap": 0.16
+  },
+  {
+   "id": "L6",
+   "text": "His brief: make it look like *movement*.",
+   "gap": 0.22
+  },
+  {
+   "id": "L7",
+   "text": "She sketched idea after idea over a drawing of a *shoe*.",
+   "gap": 0.14
+  },
+  {
+   "id": "L8",
+   "text": "But Knight was out of *time*. The first shoes were already being *made*.",
+   "gap": 0.22
+  },
+  {
+   "id": "L9",
+   "text": "From her handful of sketches, he picked a curvy *checkmark*.",
+   "gap": 0.18
+  },
+  {
+   "id": "L10",
+   "text": "He said: I don't *love* it, but maybe it will *grow* on me.",
+   "gap": 0.28
+  },
+  {
+   "id": "L11",
+   "text": "Her bill: *$35*.",
+   "say": "Her bill: thirty-five dollars.",
+   "gap": 0.24
+  },
+  {
+   "id": "L12",
+   "text": "It grew. On shoes, on shirts, on *billboards* around the world.",
+   "gap": 0.24
+  },
+  {
+   "id": "L13",
+   "text": "Twelve years later, in *1983*, Knight gave her a *gold* swoosh ring with a *diamond*,",
+   "say": "Twelve years later, in nineteen eighty-three, Knight gave her a gold swoosh ring with a diamond,",
+   "gap": 0.08
+  },
+  {
+   "id": "L14",
+   "text": "and an envelope of *Nike* *stock*.",
+   "gap": 0.3
+  },
+  {
+   "id": "L15",
+   "text": "Not bad, considering...",
+   "gap": 0.0
+  }
+ ]
+}

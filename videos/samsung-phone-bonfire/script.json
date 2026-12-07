@@ -1,0 +1,91 @@
+{
+ "title": "Why Samsung Burned 150,000 Phones",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "pronounce": {
+  "Gumi": "ɡˈumi",
+  "Kun-hee": "kʌnhˈi"
+ },
+ "lines": [
+  {
+   "id": "L1",
+   "text": "In 1995, Samsung's boss ordered *150,000* of his company's own phones *burned.*",
+   "say": "In nineteen ninety-five, Samsung's boss ordered a hundred and fifty thousand of his company's own phones burned.",
+   "gap": 0.22
+  },
+  {
+   "id": "L2",
+   "text": "In late *1994,* Samsung had launched its new *Anycall* phones.",
+   "say": "In late nineteen ninety-four, Samsung had launched its new Anycall phones.",
+   "gap": 0.14
+  },
+  {
+   "id": "L3",
+   "text": "Chairman *Lee* *Kun-hee* handed them out as *New Year's* gifts.",
+   "gap": 0.16
+  },
+  {
+   "id": "L4",
+   "text": "But the phones he gave away *didn't* *work.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "More than *one in ten* Samsung phones was *faulty.*",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "So Lee ordered the faulty phones *recalled.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L7",
+   "text": "In *March,* at the *Gumi* factory, about *2,000* workers gathered outside.",
+   "say": "In March, at the Gumi factory, about two thousand workers gathered outside.",
+   "gap": 0.14
+  },
+  {
+   "id": "L8",
+   "text": "Their headbands said *Quality* *First.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L9",
+   "text": "In front of them stood a *mountain* of *150,000* phones.",
+   "say": "In front of them stood a mountain of a hundred and fifty thousand phones.",
+   "gap": 0.16
+  },
+  {
+   "id": "L10",
+   "text": "Workers smashed them with *hammers...* then set them on *fire.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L11",
+   "text": "Some of the engineers who built them were in *tears.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L12",
+   "text": "The message: make junk like this again, and it *burns* again.",
+   "gap": 0.24
+  },
+  {
+   "id": "L13",
+   "text": "By *August,* Samsung had passed *Motorola* to lead *Korea.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L14",
+   "text": "And in *2012,* it passed *Nokia* as the world's *biggest* phone maker.",
+   "say": "And in twenty twelve, it passed Nokia as the world's biggest phone maker.",
+   "gap": 0.18
+  },
+  {
+   "id": "L15",
+   "text": "All because...",
+   "gap": 0.0
+  }
+ ]
+}

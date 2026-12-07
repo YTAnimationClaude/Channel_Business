@@ -165,7 +165,7 @@ export function giftBox({ w = 200, h = 150, color = C.red, ribbon = C.yellow, op
   const lid = open * 90;
   let s = rect(-w / 2, -h, w, h, { fill: color, r: 6 }) + rect(-w * 0.07, -h, w * 0.14, h, { fill: ribbon, stroke: 'none' }) + rect(-w / 2, -h, w, h, { r: 6 });
   s += flat(`M${w * 0.26},${-h} H${w / 2 - 4} V-4 H${w * 0.26} Z`, 'rgba(0,0,0,0.15)');
-  s += at({ y: -lid, r: open * -14 }, rect(-w / 2 - 12, -h - 34, w + 24, 40, { fill: color, r: 6 }) + rect(-w * 0.07, -h - 34, w * 0.14, 40, { fill: ribbon, sw: 0, stroke: 'none' }) + rect(-w / 2 - 12, -h - 34, w + 24, 40, { r: 6 }) +
+  s += at({ x: open * w * 0.78, y: -lid * 0.2 + open * h * 0.62, r: open * 72 }, rect(-w / 2 - 12, -h - 34, w + 24, 40, { fill: color, r: 6 }) + rect(-w * 0.07, -h - 34, w * 0.14, 40, { fill: ribbon, sw: 0, stroke: 'none' }) + rect(-w / 2 - 12, -h - 34, w + 24, 40, { r: 6 }) +
     path(`M0,${-h - 34} C${-w * 0.3},${-h - 100} ${-w * 0.36},${-h - 30} 0,${-h - 34} Z`, { fill: ribbon, sw: 5 }) + path(`M0,${-h - 34} C${w * 0.3},${-h - 100} ${w * 0.36},${-h - 30} 0,${-h - 34} Z`, { fill: ribbon, sw: 5 }));
   return s;
 }
@@ -213,7 +213,7 @@ export function podium({ w = 900, h1 = 300, color = '#e9e2d2', trim = '#c8323a' 
   let s = '';
   for (const [x, h, n] of [[-sw, h2, '2'], [sw, h3, '3'], [0, h1, '1']]) {
     s += rect(x - sw / 2, -h, sw, h, { fill: color, sw: 7 }) + rect(x - sw / 2, -h, sw, 26, { fill: trim, sw: 6 });
-    s += text(n, x, -h / 2 + 46, { size: Math.min(150, h * 0.5), font: 'marker', fill: INK });
+    s += text(n, x, -h / 2 + 46, { size: Math.min(150, h * 0.5), font: 'print', weight: 700, fill: INK });
   }
   return s;
 }

@@ -17,4 +17,6 @@ caricature and the headbanded workers; `phones.js`: phones, the pile, fire, smok
 yard, the chairman's office, the ranking hall). Lee is shown only giving the order, never at the fire (`SOURCES.md`).
 The banner and headbands carry the real Korean slogans (품질은 나의 인격이요, 자존심! / 품질확보).
 
+Review: a fresh reviewer went through the first cut; all five must-fix points (podium pass, flag under the top UI, hammer hits under the captions, stray smoke and torch at the ignition, legless figures) and most nice-to-haves were fixed.
+
 Thumbnail: `thumbnail.js` (render with `--entry thumbnail.js --stills 0`, convert `build/stills_thumbnail/s_000.png` to `thumbnail.jpg`).

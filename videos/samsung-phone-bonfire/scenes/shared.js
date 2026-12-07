@@ -13,7 +13,7 @@ export const PILE = { x: 540, y: 1190, w: 1060, h: 560 };
 export function poster({ clock = 0, k = 1, zoom = 1, fy = 900, crowd = true, cheer = 0 } = {}) {
   const { x, y, w, h } = PILE;
   let s = factoryYard({ t: clock, floorY: 1120, dusk: 0.75 * k, banner: BANNER, bannerSize: 54 });
-  s += at({ x: x + 60, y: y - h * 0.9 }, smoke(clock, { k: clamp(k * 1.1), r: 95, rise: 1000, drift: 220 }));
+  s += at({ x: x + 60, y: y - h * 0.9 }, smoke(clock, { k: clamp((k - 0.35) * 1.8), r: 95, rise: 1000, drift: 220 }));
   s += at({ x, y }, fireGlow(w * 0.9, h * 1.4, k), phonePile({ w, h, seed: 3, burn: 0.2 * k, smash: 0.5, scale: 1.7, density: 0.42 }),
     fire(clock, { w: w * 0.78, h: h * 1.05, k, seed: 4, base: (px) => pileTop(px, w, h) * 0.8 }));
   // warm light over the whole yard

@@ -29,23 +29,22 @@ export default function (n) {
         s += rect(-300, 1240, W + 600, 900, { fill: '#8d9a98', stroke: 'none' }) + line(-300, 1240, W + 300, 1240);
         s += at({ x: 200, y: 330 }, pegboard(380, 260)) + at({ x: 860, y: 330 }, rect(-150, -110, 300, 220, { fill: '#fbf8f0', r: 8 }) + path('M-110,60 L-50,10 L0,30 L60,-40 L110,-70', { stroke: C.red, sw: 8 }) + line(-120, 80, 120, 80, { sw: 4 }) + line(-120, -90, -120, 80, { sw: 4 }));
         // the test rack: 10 phones standing in slots, a lamp above each
-        const bad = (i) => (i === 6 && t > tTen) || (i === 2 && t > tF && Math.sin(t * 40) > -0.3);
+        const bad = (i) => (i === 3 && t > tTen) || (i === 1 && t > tF && Math.sin(t * 40) > -0.3);
         let rack = rect(-470, -40, 940, 80, { fill: '#5b5a60', r: 10 }) + rect(-470, -330, 940, 40, { fill: '#5b5a60', r: 8 });
         for (let i = 0; i < 10; i++) {
           const x = -423 + i * 94, on = t > 0.1 + i * 0.05;
           const lamp = !on ? '#3a3942' : bad(i) ? '#ff4d3d' : '#7be36a';
           rack += circle(x, -310, 20, { fill: lamp, sw: 5 });
           if (on && bad(i)) rack += circle(x, -310, 34, { fill: '#ff4d3d', stroke: 'none', op: 0.35 });
-          rack += at({ x, y: -150 + (bad(i) ? shake(t, i === 6 ? tTen : tF, 6, 0.4) : 0), s: 0.6 }, phone95({ w: 120, label: '', broken: bad(i) ? 1 : 0, lcd: on && !bad(i) ? 'OK' : '' }));
+          rack += at({ x, y: -150 + (bad(i) ? shake(t, i === 3 ? tTen : tF, 6, 0.4) : 0), s: 0.6 }, phone95({ w: 120, label: '', broken: bad(i) ? 1 : 0, lcd: on && !bad(i) ? 'OK' : '' }));
         }
         s += at({ x: 540, y: 900 }, rack);
-        s += at({ x: 540 - 423 + 6 * 94, y: 760 }, smoke(t - tTen, { k: t > tTen ? 0.7 : 0, n: 6, r: 30, rise: 300, drift: 50, color: '#77747e' }));
-        s += at({ x: 540 - 423 + 6 * 94, y: 750 }, impact(clamp((t - tTen) / 0.4), { r0: 50, r1: 140, color: C.yellow }));
+        s += at({ x: 540 - 423 + 3 * 94, y: 760 }, smoke(t - tTen, { k: t > tTen ? 0.7 : 0, n: 6, r: 30, rise: 300, drift: 50, color: '#77747e' }));
+        s += at({ x: 540 - 423 + 3 * 94, y: 750 }, impact(clamp((t - tTen) / 0.4), { r0: 50, r1: 140, color: C.yellow }));
         // the tester behind the bench
         const worried = t > tTen;
         s += at({ x: 860, y: 1500, s: 1.6 }, person(tester, { ...idle(t, 5), face: -0.4, lookX: worried ? -0.7 : -0.3, lookY: -0.5, mood: worried ? 'worried' : 'neutral', wide: worried && t < tF + 0.3, sweat: t > tF, legs: false, armR: 'chin', armL: [-130, -250] }));
         s += at({ x: 540, y: 1240 }, workbench(1160, 300, {}));
-        s += at({ x: 250, y: 1225, r: 8 }, rect(-80, -16, 160, 16, { fill: '#fbf8f0', r: 3, sw: 5 }) + rect(-80, -30, 160, 16, { fill: '#fbf8f0', r: 3, sw: 5 }));
         return zc(tween(t, 0, ctx.dur, 1.02, 1.09, ease.linear), 540, 880, 0, 0, s);
       },
     });
@@ -62,9 +61,10 @@ export default function (n) {
         const up = ramp(t, 0.05, 0.35, ease.out), slam = t > tOrd;
         s += at({ x: 600, y: 1640, s: 2.7 }, lee({ ...idle(t, 1), face: -0.35, lookX: -0.3, lookY: 0.1, mood: 'angry', talk: t > 0.35 ? talk(t, 7) : 0, legs: false,
           armR: [70, lerp(-150, -356, up)], armL: slam ? [-150, -190 + 10 * Math.exp(-(t - tOrd) * 8)] : [-120, -200],
-          holdR: up > 0.3 ? at({ x: -8, y: 30, r: 20 }, rect(-16, -70, 32, 140, { fill: '#3a3942', r: 14 }) + rect(-24, -84, 48, 36, { fill: '#3a3942', r: 10 }) + rect(-24, 50, 48, 36, { fill: '#3a3942', r: 10 })) : '' }));
+          holdR: up > 0.3 ? at({ x: -6, y: -6, r: 28 }, rect(-16, -70, 32, 140, { fill: '#3a3942', r: 14 }) + rect(-24, -84, 48, 36, { fill: '#3a3942', r: 10 }) + rect(-24, 50, 48, 36, { fill: '#3a3942', r: 10 })) : '' }));
         s += at({ x: 540, y: 1390 }, rect(-700, 0, 1400, 600, { fill: '#5a311d', stroke: 'none' }) + rect(-700, -30, 1400, 40, { fill: '#6e3f26' }));
         s += at({ x: 180, y: 1380, s: 1.4 }, deskPhone({ lifted: up }));
+        if (up > 0.3) { const hx = 600 + 70 * 2.7, hy = 1640 - 356 * 2.7 + 140, bx = 230, by = 1330; let d = `M${bx},${by}`; for (let i = 1; i <= 24; i++) { const u = i / 24, x = lerp(bx, hx, u), y = lerp(by, hy, u) + Math.sin(u * Math.PI) * 120; d += ` L${x + Math.sin(i * 2.2) * 12},${y + Math.cos(i * 2.2) * 12}`; } s += path(d, { sw: 6 }); }
         s += at({ x: 180, y: 1300 }, impact(clamp((t - tOrd) / 0.35), { r0: 70, r1: 170 }));
         return zc(tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear), 520, 900, 0, shake(t, tOrd, 10, 0.35), s);
       },
@@ -136,10 +136,10 @@ export default function (n) {
       render(t, ctx) {
         let s = factoryYard({ t: t + 40, floorY: 1220, banner: null, smokeStack: false });
         const set = t > tQ;
-        const people = [[200, 1620, 1.75, 0, 2], [880, 1620, 1.75, 3, 3], [540, 1720, 2.2, 1, 0]];
+        const people = [[200, 1690, 1.75, 0, 2], [880, 1690, 1.75, 3, 3], [540, 1800, 2.2, 1, 0]];
         for (const [x, y, sc, wi, seed] of people) {
           const k = pop(t, (x === 540 ? tQ : tQ + 0.12) - 0.05, 0.3);
-          s += at({ x, y, s: sc }, worker(workers[wi], { ...idle(t, seed), face: (540 - x) / 900, lookX: (540 - x) / 500, mood: set ? 'determined' : 'neutral', legs: false,
+          s += at({ x, y, s: sc }, worker(workers[wi], { ...idle(t, seed), face: (540 - x) / 900, lookX: (540 - x) / 500, mood: set ? 'determined' : 'neutral',
             armL: set ? 'down' : 'head', armR: set ? (x === 540 ? 'hip' : 'down') : 'head' }, { band: k > 0 ? BAND : '', bandColor: '#fbf8f0' }));
         }
         return zc(tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear), 540, 900, 0, 0, s);

@@ -7,12 +7,15 @@ else (research, style, narration, tools, how the videos are made) is decided by 
 and written down in this repository as they go.
 
 ## The owner's standing rules (never break these)
-1. **Free voice first.** Every narration is made with the free local Kokoro voice until the owner gives
-   final approval of the video.
-2. **No ElevenLabs credits without the owner's yes in chat** for that specific use. State what would be
+1. **Free voice first.** Every narration is made with the free local Kokoro voice until the owner approves the
+   free-voice draft (Approve voice on the Idea Board, or a yes in chat).
+2. **No ElevenLabs credits without the owner's yes** for that specific use: a yes in chat, or, on the Idea Board,
+   the owner's Approve voice tap, which pays for exactly one take of that video (owner, 2026-12-07). State what would be
    generated and roughly how many credits first. Subagents never call ElevenLabs.
 3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always.
-4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh.
+4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh. The
+   one exception, approved by the owner on 2026-12-07 ("same as the others"): the board page is the owner's
+   shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
 5. Keys and tokens are never written into files, commits or chat.
 
 ## What this repository is (decided 2026-12-06)
@@ -75,7 +78,8 @@ on the artifact). What the owner decided for it:
   BOARDS key `sketchybusiness`), like the other channels. The board keeps its two reviews: Approve voice, then
   Final check. The channel's own launcher and scheduled task were retired the same day.
 - Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, the owner
-  decides whether to switch them to Fable 5.2 (the model line is in the shared dispatcher's BOARDS handling).
+  decides whether to switch them to Fable 5.2 (the shared dispatcher starts every board's workers on one fixed
+  model, so that would need a per-board rule added to its prompt in `Giuse002/Shorts_History`).
 - Decided: (a) **the owner's Approve voice tap is the yes for exactly one ElevenLabs take of that video**
   (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`); any other ElevenLabs use still needs a
   yes in chat (standing rule 2). (b) 2026-12-06: the channel's ElevenLabs voice is **Will** (`eleven.voice_id` in

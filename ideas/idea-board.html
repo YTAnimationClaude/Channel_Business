@@ -128,7 +128,7 @@ function sortIdeas(list) {
 function visible() {
   const q = query.trim().toLowerCase();
   const list = ideas.filter(i => inFilter(i) &&
-    (!q || [i.title, i.summary, i.hook, i.reveal, i.why, i.id].join(" ").toLowerCase().includes(q)));
+    (!q || [i.title, i.company, i.summary, i.hook, i.reveal, i.why, i.id].join(" ").toLowerCase().includes(q)));
   return sortIdeas(list);
 }
 
@@ -436,12 +436,12 @@ function card(i, big) {
   const L = BOARD.labels;
   for (const f of [field(L.summary, i.summary, "summary"), field(L.hook, i.hook), field(L.reveal, i.reveal, "reveal"), field(L.why, i.why), field("Careful", i.caution || i.careful), field("Company", i.company)]) if (f) c.append(f);
   const meta = el("div", "meta");
-  if (i.source_url) { const a = el("a", null, i.source || "Source"); a.href = i.source_url; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
+  if (typeof i.source_url === "string" && i.source_url.startsWith("https://")) { const a = el("a", null, i.source || "Source"); a.href = i.source_url; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
   else if (i.source) meta.append(el("span", null, i.source));
   if (i.seconds) meta.append(el("span", null, "~" + i.seconds + " s"));
   if (i.claimed_by) meta.append(el("span", null, "Session: " + i.claimed_by));
   if (i.branch) meta.append(el("span", null, "Branch: " + i.branch));
-  for (const [k, label] of [["draft_url", "Draft"], ["video_url", "Watch"]]) if (i[k]) { const a = el("a", null, label); a.href = i[k]; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
+  for (const [k, label] of [["draft_url", "Draft"], ["video_url", "Watch"]]) if (typeof i[k] === "string" && i[k].startsWith("https://")) { const a = el("a", null, label); a.href = i[k]; a.target = "_blank"; a.rel = "noopener"; meta.append(a); }
   meta.append(el("span", null, i.id));
   c.append(meta);
   if (i.error) c.append(el("div", "notice", "Needs attention: " + i.error));
@@ -496,7 +496,7 @@ function card(i, big) {
   const acts = el("div", "row");
   const B = (label, cls, fn) => { const b = el("button", "btn " + cls + (big ? " big" : ""), label); b.type = "button"; b.onclick = async () => { if (b.disabled) return; b.disabled = true; try { await act(i, fn); } finally { b.disabled = false; } }; acts.append(b); };
   if (BOARD.auto && (i.status === "voice_review" || i.status === "final_review")) {
-    const ta = el("textarea", "note"); ta.id = "fb-" + i.id; ta.placeholder = "What should change? Video, graphics, voice, thumbnail, title, description or pinned comment. Timestamps help, e.g. 0:12 the map is too small";
+    const ta = el("textarea", "note"); ta.id = "fb-" + i.id; ta.placeholder = "What should change? Video, graphics, voice, thumbnail, title, description or pinned comment. Timestamps help, e.g. 0:12 the sign is too small";
     ta.value = drafts.get(ta.id) || ""; ta.addEventListener("input", () => drafts.set(ta.id, ta.value));
     ta.setAttribute("aria-label", "Changes for " + (i.title || i.id)); c.append(ta);
     if (i.status === "voice_review") B("Approve voice", "keep", approveVoice); else B("Approve & publish", "keep", approvePublish);
@@ -574,7 +574,7 @@ function renderBody() {
   const list = $("list"); list.textContent = "";
   const v = visible();
   if (loaded && !v.length) {
-    const msg = ideas.length ? "No ideas in this view." : `No ideas yet. Ask Claude in a session on ${BOARD.repo}: "Fill the Idea Board ${BOARD.channel} with 200 ideas."`;
+    const msg = ideas.length ? "No ideas in this view." : `No ideas yet. Ask Claude in a session on ${BOARD.repo}: "Fill the Idea Board ${BOARD.channel} with 50 ideas."`;
     list.append(el("div", "notice", msg));
   }
   for (const i of v.slice(0, shown)) list.append(card(i, false));

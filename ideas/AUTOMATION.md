@@ -3,7 +3,7 @@
 The owner works on the [Idea Board](https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2): keep ideas, watch
 drafts, approve or ask for changes. Everything else is done by automatic sessions, one fresh session per job,
 with this repository checked out. The board (and the `check` job) writes each job into the `jobs` queue; the
-dispatcher (`ideas/DISPATCHER.md`) reads the queue about once an hour and starts one worker session per queued
+dispatcher (`ideas/DISPATCHER.md`) reads the queue every 30 minutes (hourly from 02:00 to 12:00 Central European time) and starts one worker session per queued
 job. This file is the complete instruction for those workers. `CLAUDE.md`, `ideas/IDEA_BOARD.md` and the `docs/`
 pages still apply in full: the look, the scripting rules and the pipeline stay exactly as documented.
 

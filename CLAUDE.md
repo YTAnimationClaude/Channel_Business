@@ -111,9 +111,13 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - Real political leaders in the story are drawn as recognisable loose caricatures (2026-12-06: "make the
   American president look like Trump"), only in shots set during their term; unnamed officials stay generic.
   `docs/STYLE.md`, Characters.
-- Hooks may name the leader whose decision drives the story (the owner's note: "Trump's rules" instead of
-  "America's rules"), but only where it is true: when the owner's exact wording would be false, use the nearest
-  true wording and say why on the idea's card.
+- Hooks name who decides and frame the decision as a tension, not a flat fact. Owner's notes: "Trump's rules"
+  instead of "America's rules" (nvidia-h20-no-backdoors); "Anthropic could have beaten ChatGPT to launch. It chose
+  not to." instead of "Anthropic finished its first chatbot months before ChatGPT existed." (2026-12-07,
+  anthropic-claude-held-back). Name the decider (the leader or the company) and the famous rival, say what was
+  within reach, then the surprising choice, without its outcome; two short sentences are fine. Only where it is
+  true: when the owner's exact wording would be false, use the nearest true wording and say why on the idea's card.
+  `ideas/IDEA_BOARD.md` (Hooks) and `docs/SCRIPTING.md`.
 - Thumbnails (2026-12-06, nvidia-h20-no-backdoors: "a custom one where you include trump, the chinese guy at a desk with
   the Nvidia chip and add the two small flags"): the thumbnail is its own composed picture, not just the poster frame.
   Put the story's main players together (rivals face to face) with the key object between them, big enough to read at phone

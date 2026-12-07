@@ -18,3 +18,8 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 ## 2026-12-06 (Idea Board, nvidia-h20-no-backdoors, revise from final check)
 - "Change the thumbnail to a custom one where you include trump, the chinese guy at a desk with the Nvidia chip and add the two small flags, one at each side of the table." Lesson: the thumbnail is its own composed picture (main players face to face, the key object between them, sides shown by small table flags, no text), drawn in `videos/<slug>/thumbnail.js`. In `CLAUDE.md` and `ideas/AUTOMATION.md` (build step 4).
 - "Remove from the description this text: Sources: … Not affiliated with the companies mentioned. Dialogue is dramatised." Lesson: a video description is one sentence of story plus the hashtags, with no source list and no disclaimer line; sources stay in `SOURCES.md`. In `CLAUDE.md`, `docs/CHANNEL.md` (Packaging) and `ideas/AUTOMATION.md` (build step 4).
+
+## 2026-12-07 (learn job: all board feedback and notes up to 2026-12-07T01:10Z)
+- Checked: the five lessons from nvidia-h20-no-backdoors (commits 09016ef, 36549b0, dbed5d4) are on `main`.
+- Note on anthropic-claude-held-back: "change hook to 'Anthropic could have beaten ChatGPT to launch. It chose not to.'" (was "Anthropic finished its first chatbot months before ChatGPT existed."). Lesson: hooks name who decides and frame the decision as a tension (what was within reach, then the surprising choice), not a flat fact; two short sentences are fine. Merged with the earlier "Trump's rules" hook lesson into one rule. In `CLAUDE.md`, `ideas/IDEA_BOARD.md` (Hooks) and `docs/SCRIPTING.md`.
+- No dropped ideas yet, so no "Ideas:" lessons.

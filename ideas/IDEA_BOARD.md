@@ -60,6 +60,10 @@ present-tense superlatives. The research step of the `build` job verifies every 
 The hook is the first spoken line and is written like a title: one concrete, surprising claim of about 5-12
 words, with the number or detail that makes it land. No vague teasers ("then this happened"), no unknown names
 before they mean something ("a student", "one brother"; famous names stay), and never the payoff itself.
+Name who decides and frame the turning point as a choice or a tension, not a flat fact: what was within reach,
+then the surprising decision ("Anthropic could have beaten ChatGPT to launch. It chose not to." beats "Anthropic
+finished its first chatbot months before ChatGPT existed."). Two short sentences are fine. Naming the leader or
+the famous rival behind the decision is good where true ("Trump's rules", not "America's rules").
 
 ## Rules for every session
 

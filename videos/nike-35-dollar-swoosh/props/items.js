@@ -119,7 +119,7 @@ export function invoice({ w = 520, h = 640, p = 1, rows = [['LOGO DESIGN', ''], 
   s += line(-w / 2 + 70, -h / 2 + 10, -w / 2 + 70, h / 2 - 10, { stroke: '#e8a0a0', sw: 3 });
   const vis = (i) => clamp(p * 4 - i);
   s += text('INVOICE', 0, -h / 2 + 100, { size: 76, font: 'print', op: vis(0) });
-  rows.forEach(([a, b], i) => { s += text(a, -w / 2 + 92, -h / 2 + 210 + i * 104, { size: 50, font: 'hand', weight: 700, anchor: 'start', fill: '#2a3a8a', op: vis(1 + i * 0.6) }); });
+  rows.forEach(([a, b], i) => { s += text(a, -w / 2 + 92, -h / 2 + 210 + i * 104, { size: 64, font: 'hand', weight: 700, anchor: 'start', fill: '#2a3a8a', op: vis(1 + i * 0.6) }); });
   s += line(-w / 2 + 92, h / 2 - 180, w / 2 - 40, h / 2 - 180, { sw: 5, op: vis(2.4) });
   s += text('TOTAL', -w / 2 + 92, h / 2 - 104, { size: 48, font: 'print', anchor: 'start', op: vis(2.6) });
   s += text(total, w / 2 - 30, h / 2 - 98, { size: 80, font: 'marker', anchor: 'end', fill: C.red, op: vis(3) });

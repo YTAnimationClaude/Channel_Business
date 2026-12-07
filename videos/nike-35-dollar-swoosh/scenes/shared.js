@@ -30,14 +30,16 @@ export function poster(st = {}) {
     path('M-34,0 L34,0 L60,40 L60,150 L-60,150 L-60,40 Z', { fill: '#f6e8c0' }) + circle(0, 22, 10, { fill: '#fbf8f0', sw: 4 }) +
     text('$35', 0, 110, { size: 64, font: 'marker', fill: C.red }));
   // Carolyn on the left, pencil raised, proud
-  const cp = { ...idle(c, 2), face: 0.45, lookX: 0.8, lookY: -0.3, mood: 'happy', armL: 'hip', armR: [150, -330], lean: 2 };
+  const fl = st.flourish || 0, fx = 150 + 40 * Math.sin(fl * Math.PI * 2) * Math.sin(fl * Math.PI), fy = -330 - 50 * Math.sin(fl * Math.PI);
+  const cp = { ...idle(c, 2), face: 0.45, lookX: 0.8, lookY: -0.3, mood: 'happy', mouth: fl > 0 && fl < 1 ? 'grin' : undefined, armL: 'hip', armR: [fx, fy], lean: 2 };
   s += at({ x: 185, y: P.tableY + 40, s: 1.5 }, carolyn(cp));
-  s += at({ x: 185 + 150 * 1.5, y: P.tableY + 40 - 330 * 1.5, r: -60, s: 0.6 }, pencil({}));
+  s += at({ x: 185 + fx * 1.5, y: P.tableY + 40 + fy * 1.5, r: -60 + 25 * Math.sin(fl * Math.PI * 3), s: 0.6 }, pencil({}));
   // Knight on the right, holding out three bills
   const bk = st.billK ?? 1;
-  const kp = { ...idle(c, 5), face: -0.4, lookX: -0.7, lookY: -0.2, mood: 'happy', mouth: 'smile', armL: [-150, -250], armR: 'hip' };
+  const rc = st.reach || 0;
+  const kp = { ...idle(c, 5), face: -0.4, lookX: -0.7, lookY: -0.2, mood: 'happy', mouth: rc > 0.3 ? 'grin' : 'smile', armL: [-150 - 50 * rc, -250 - 20 * rc], armR: 'hip', lean: -4 * rc };
   s += at({ x: 885, y: P.tableY + 40, s: 1.5 }, person(knight, kp));
-  const bx = 885 - 150 * 1.5, by = P.tableY + 40 - 250 * 1.5;
+  const bx = 885 - (150 + 50 * rc) * 1.5, by = P.tableY + 40 - (250 + 20 * rc) * 1.5;
   for (const [dx, dy, r] of [[-30, -18, -18], [-10, -6, -6], [10, 4, 8]]) s += at({ x: bx + dx * bk, y: by + dy * bk, r: r * bk, s: 0.8 + 0.2 * bk }, bill({ w: 150, h: 74 }));
   return s;
 }

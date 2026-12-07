@@ -4,13 +4,13 @@ import { person, idle, talk } from '../../../engine/character.js';
 import { confettiBurst } from '../../../engine/props/stagecraft.js';
 import { mug } from '../../../engine/props/basics.js';
 import { studioSet, trackSet, partySet } from '../props/sets.js';
-import { invoice, swooshSketch, runningShoe, ringBox, shareEnvelope, pencil } from '../props/items.js';
+import { invoice, swooshSketch, runningShoe, ringBox, goldRing, shareEnvelope, pencil } from '../props/items.js';
 import { poster } from './shared.js';
 import { zcam, twinkle, speedLines, dust } from '../props/ui.js';
 import { knight83, carolyn, carolyn83Cfg, colleague, students } from '../cast.js';
 
 // a small pencil tick on a shirt/shoe/banner: always the rough sketch, never a finished logo
-const tick = (s = 0.3, col) => at({ s }, swooshSketch({ p: 1, sw: 12, col }));
+const tick = (s = 0.3) => at({ s }, swooshSketch({ p: 1, sw: 12, wobble: 3 }));
 
 export default function (n) {
   const out = [];
@@ -35,7 +35,7 @@ export default function (n) {
         s += at({ x: 160, y: 1200, r: 170, s: 0.7 }, pencil({}));
         // the invoice held up in front of her
         const ik = 1 + 0.08 * Math.sin(clamp((t - t35) / 0.35) * Math.PI);
-        s += at({ x: 540, y: 935, s: ik, r: -2 }, invoice({ w: 500, h: 520, p, rows: [['LOGO DESIGN', ''], ['FOR B.R.S.', '']], total: '$35' }));
+        s += at({ x: 540, y: 935, s: ik, r: -2 }, invoice({ w: 500, h: 520, p, rows: [['LOGO DESIGN', '']], total: '$35' }));
         return zcam({ zoom, fx: 540, fy: 820, dx: shake(t, t35, 6, 0.25) }, s);
       },
     });
@@ -48,16 +48,16 @@ export default function (n) {
     const tGr = w('L12', 'grew'), tSho = w('L12', 'shoes'), tShi = w('L12', 'shirts'), tBb = w('L12', 'billboards'), tWo = w('L12', 'world');
     out.push({
       id: 'grew', from,
-      sfx: [[tSho, 'pop', 0.6], [tShi, 'pop', 0.6], [tBb, 'whoosh', 0.6], [tBb + 0.2, 'cheer', 0.6]],
+      sfx: [[tGr, 'pop', 0.6], [tSho + 0.22, 'swish', 0.5], [tShi, 'pop', 0.6], [tBb, 'whoosh', 0.6], [tBb + 0.2, 'cheer', 0.6]],
       render(t, ctx) {
         // three beats with hard cuts inside the shot: shoe close-up, runner, whole stadium
-        const tB = tShi - 0.12, tC = tBb - 0.1;
-        const ph = t * 12;
+        const tB = tSho + 0.22, tC = tBb - 0.12;
+        const ph = t * 8;
         const runner = (x, y, sc, shirtK) => {
-          const rp = { ...idle(t, 3), face: 0.6, lookX: 0.8, mood: 'determined', stride: Math.sin(ph) * 0.95, lean: 8, armL: [-110 - Math.sin(ph) * 60, -200 + Math.cos(ph) * 40], armR: [110 + Math.sin(ph) * 60, -200 - Math.cos(ph) * 40], bob: -Math.abs(Math.sin(ph)) * 10 };
+          const rp = { ...idle(t, 3), face: 0.6, lookX: 0.8, mood: 'happy', mouth: 'grin', stride: Math.sin(ph) * 0.8, lean: 6, armL: [-110 - Math.sin(ph) * 40, -200 + Math.cos(ph) * 26], armR: [110 + Math.sin(ph) * 40, -200 - Math.cos(ph) * 26], bob: -Math.abs(Math.sin(ph)) * 8 };
           const yy = y - Math.abs(Math.sin(ph)) * 16 * sc / 1.5;
           let r = at({ x, y: yy, s: sc }, person({ ...students[0], hair: 'short', outfit: { type: 'tee', color: '#fbf8f0', print: false } }, rp));
-          if (shirtK > 0) r += at({ x: x + 6 * sc, y: yy - 185 * sc, s: shirtK * sc / 1.5, r: 8 }, tick(0.42, C.red));
+          if (shirtK > 0) r += at({ x: x + 6 * sc, y: yy - 185 * sc, s: shirtK * sc / 1.5, r: 8 }, tick(0.42));
           return r;
         };
         if (t < tB) {
@@ -65,10 +65,10 @@ export default function (n) {
           const zoom = tween(t, 0, tB, 1.0, 1.08, ease.linear);
           let s = at({ x: 540, y: 1000, s: 1.9 }, at({ x: -540, y: -1100 }, trackSet({ t, crowd: 0 })));
           s += rect(-300, -300, W + 600, H + 600, { fill: '#fbf8f0', stroke: 'none', op: 0.12 });
-          const sk = pop(t, tSho - 0.05, 0.3);
+          const sk = ramp(t, tGr - 0.05, tGr + 0.35, ease.back);
           const hop = Math.abs(Math.sin(t * 5)) * 18;
           s += ellipse(540, 1160, 380, 40, { fill: C.shadow, stroke: 'none' });
-          s += at({ x: 540, y: 1150 - hop, s: 1.0, r: -3 }, runningShoe({ w: 820, col: '#fbf8f0', trim: C.blue, side: sk > 0 ? at({ s: sk * 1.2 }, tick(0.62, C.red)) : '' }));
+          s += at({ x: 540, y: 1150 - hop, s: 1.0, r: -3 }, runningShoe({ w: 820, col: '#fbf8f0', trim: C.blue, side: sk > 0 ? at({ s: sk * 1.2 }, tick(0.62)) : '' }));
           s += speedLines(200, 1040, 0.8, 4, 160);
           if (sk > 0) for (const [dx, dy, r, ph2] of [[-300, -330, 30, 0], [320, -360, 24, 1.4]]) s += at({ x: 540 + dx, y: 1150 + dy, s: sk * (0.7 + 0.3 * Math.sin(t * 6 + ph2)) }, twinkle(r));
           return zcam({ zoom, fx: 540, fy: 1000 }, s);
@@ -77,7 +77,7 @@ export default function (n) {
           // B: the runner, chest close, tick on the shirt on "shirts"
           const lt = t - tB, zoom = tween(lt, 0, tC - tB, 1.0, 1.06, ease.linear);
           let s = at({ x: 540, y: 960, s: 1.6 }, at({ x: -540, y: -900 }, trackSet({ t, crowd: 0.4 })));
-          s += runner(540, 1620, 2.6, pop(t, tShi, 0.3));
+          s += runner(540, 1620, 2.6, pop(t, tShi - 0.05, 0.3));
           s += speedLines(170, 900, 0.8, 4, 160);
           return zcam({ zoom, fx: 540, fy: 900 }, s);
         }
@@ -85,7 +85,7 @@ export default function (n) {
         const lt = t - tC, zoom = tween(lt, 0, ctx.dur - tC, 1.06, 1.0, ease.out);
         const bk = (i) => pop(t, tBb + Math.abs(i) * 0.07, 0.3);
         let banner = '';
-        for (let i = -3; i <= 3; i++) { const k = bk(i); if (k > 0) banner += at({ x: i * 290, y: 0, s: k }, tick(0.42, i % 2 ? C.red : INK)); }
+        for (let i = -3; i <= 3; i++) { const k = bk(i); if (k > 0) banner += at({ x: i * 290, y: 0, s: k }, tick(0.42)); }
         let s = trackSet({ t, banner, crowd: 1 });
         s += runner(540, 1470, 1.4, 1);
         s += speedLines(380, 1200, 0.8, 4, 140);
@@ -101,29 +101,42 @@ export default function (n) {
     const tTw = w('L13', 'Twelve'), t83 = w('L13', '1983'), tKn = w('L13', 'Knight'), tGo = w('L13', 'gold'), tRi = w('L13', 'ring'), tDi = w('L13', 'diamond');
     out.push({
       id: 'ring', from,
-      sfx: [[0.05, 'whoosh', 0.5], [t83, 'cheer', 0.4], [tGo, 'pop', 0.6], [tDi, 'sparkle', 0.9]],
+      sfx: [[0.05, 'whoosh', 0.5], [t83, 'cheer', 0.4], [tGo - 0.12, 'whoosh', 0.5], [tGo, 'pop', 0.6], [tRi, 'ding', 0.5], [tDi, 'sparkle', 0.9]],
       render(t, ctx) {
-        const zoom = keys(t, [[0, 1.0], [tGo, 1.05], [tDi + 0.4, 1.28], [ctx.dur, 1.3]], ease.inOut);
+        const tCut = tGo - 0.12;
+        if (t >= tCut) {
+          // close-up: the open box, the gold swoosh ring, a warm burst; sparkle on "diamond"
+          const lt = t - tCut, zoom = tween(lt, 0, ctx.dur - tCut, 1.0, 1.08, ease.linear);
+          let s = rect(-300, -300, W + 600, H + 600, { fill: '#7a2e3e', stroke: 'none' });
+          s += rays(540, 860, 80, 1400, 22, '#c8573e', t * 0.25, 0.8);
+          s += circle(540, 860, 430, { fill: '#f6c945', stroke: 'none', op: 0.18 + 0.1 * Math.sin(t * 3) });
+          const open = ramp(lt, 0, 0.35, ease.back);
+          s += ellipse(540, 1190, 420, 40, { fill: 'rgba(0,0,0,0.3)', stroke: 'none' });
+          s += at({ x: 540, y: 1180, s: 2.4 }, ringBox({ open, shine: t, ring: false }));
+          const rk = pop(lt, 0.15, 0.4);
+          if (rk > 0) s += at({ x: 540, y: 1180 - 160 * 2.4, s: 2.4 * rk }, goldRing({ shine: t }));
+          const dk = pop(t, tDi - 0.05, 0.3);
+          if (dk > 0) {
+            for (const [dx, dy, r, ph] of [[-260, -720, 50, 0], [250, -660, 38, 1.5], [200, -900, 28, 3], [-200, -480, 30, 2.2]]) s += at({ x: 540 + dx, y: 1180 + dy, s: dk * (0.7 + 0.3 * Math.sin(t * 7 + ph)) }, twinkle(r));
+            s += at({ x: 540 - 26 * 2.4, y: 1180 - 160 * 2.4 - (2 * 62 + 14) * 2.4, s: dk * 2.2, r: t * 40 }, twinkle(34, '#ffffff'));
+          }
+          return zcam({ zoom, fx: 540, fy: 860, dx: shake(t, tDi, 6, 0.3) }, s);
+        }
+        // wide: 1983, a small company celebration. Knight holds out a closed ring box between them; she reaches for it.
+        const zoom = tween(t, 0, tCut, 1.0, 1.06, ease.linear);
         let s = partySet({ t });
-        // cake table at the back right with a colleague
-        s += at({ x: 900, y: 1290, s: 1.35 }, person(colleague, { ...idle(t, 6), face: -0.4, lookX: -0.6, mood: 'happy', mouth: 'grin', armL: t > tDi ? 'cheer' : 'hip', armR: 'hip' }));
-        s += at({ x: 820, y: 1180 }, rect(-170, 0, 340, 26, { fill: '#fbf8f0', sw: 6 }) + rect(-150, 26, 300, 160, { fill: '#e9e0cc', sw: 6 }) +
+        s += at({ x: 540, y: 1180 }, rect(-170, 0, 340, 26, { fill: '#fbf8f0', sw: 6 }) + rect(-150, 26, 300, 160, { fill: '#e9e0cc', sw: 6 }) +
           rect(-90, -80, 180, 80, { fill: '#7a4a2c', r: 10, sw: 6 }) + path('M-90,-60 q22,18 45,0 t45,0 t45,0 t45,0', { stroke: '#fbf8f0', sw: 8 }) +
           [-50, 0, 50].map(x => rect(x - 5, -120, 10, 40, { fill: C.blue, sw: 3 }) + path(`M${x},-124 q-8,-14 0,-26 q8,12 0,26 Z`, { fill: C.yellow, sw: 3 })).join(''));
-        // Knight (1983) on the left holding the box out; Carolyn on the right, surprised then delighted
-        const out_ = ramp(t, tKn - 0.2, tGo - 0.1, ease.out);
-        const kp = { ...idle(t, 1), face: 0.45, lookX: 0.7, mood: 'happy', talk: t > tKn && t < tGo ? talk(t, 1) : 0, armL: 'hip', armR: [lerp(90, 200, out_), lerp(-200, -280, out_)] };
-        s += at({ x: 300, y: 1440, s: 1.7 }, person(knight83, kp));
-        const surprised = t > tGo;
-        const cp = { ...idle(t, 2), face: -0.45, lookX: -0.8, lookY: 0.2, mood: surprised ? (t > tDi ? 'happy' : 'surprised') : 'neutral', mouth: surprised && t < tDi ? 'gasp' : (t > tDi ? 'grin' : undefined), wide: surprised, blush: t > tDi,
-          armL: surprised ? 'face' : 'down', armR: surprised ? 'face' : 'down' };
-        s += at({ x: 790, y: 1440, s: 1.7 }, carolyn(cp, carolyn83Cfg));
-        const bx = 300 + lerp(90, 200, out_) * 1.7, by = 1440 + lerp(-200, -280, out_) * 1.7;
-        const open = ramp(t, tGo - 0.05, tGo + 0.3, ease.back);
-        if (t > tDi - 0.1) s += at({ x: bx + 30, y: by - 170 }, rays(0, 0, 60, 260, 14, '#fff2b0', t * 0.4, 0.6 * ramp(t, tDi - 0.1, tDi + 0.2)));
-        s += at({ x: bx + 30, y: by + 40, s: 0.62 }, ringBox({ open, shine: t, ring: open > 0.2 }));
-        if (t > tDi) for (const [dx, dy, r, ph] of [[-120, -260, 28, 0], [130, -240, 22, 1.5], [150, -60, 16, 3]]) s += at({ x: bx + 30 + dx, y: by + dy, s: pop(t, tDi, 0.3) * (0.7 + 0.3 * Math.sin(t * 7 + ph)) }, twinkle(r));
-        return zcam({ zoom, fx: 560, fy: 860 }, s);
+        const out_ = ramp(t, tKn - 0.2, tKn + 0.4, ease.out);
+        const kp = { ...idle(t, 1), face: 0.45, lookX: 0.7, mood: 'happy', talk: t > tKn - 0.1 && t < tCut ? talk(t, 1) : 0, armL: 'hip', armR: [lerp(90, 190, out_), lerp(-200, -250, out_)] };
+        s += at({ x: 270, y: 1440, s: 1.6 }, person(knight83, kp));
+        const reach = ramp(t, tKn + 0.3, tKn + 0.8, ease.out);
+        const cp = { ...idle(t, 2), face: -0.45, lookX: -0.8, lookY: 0.3, mood: t > tKn ? 'surprised' : 'happy', mouth: t > tKn ? 'o' : undefined, wide: t > tKn, armL: [lerp(-96, -140, reach), lerp(-132, -220, reach)], armR: t > tKn ? 'face' : 'down' };
+        s += at({ x: 810, y: 1440, s: 1.6 }, carolyn(cp, carolyn83Cfg));
+        const bx = 270 + lerp(90, 190, out_) * 1.6 + 60, by = 1440 + lerp(-200, -250, out_) * 1.6 + 60;
+        s += at({ x: bx, y: by, s: 0.62 }, ringBox({ open: 0, ring: false }));
+        return zcam({ zoom, fx: 540, fy: 860 }, s);
       },
     });
   }

@@ -27,18 +27,20 @@ export default function (n) {
   // 1. hook: the poster. On "student" the sketch twinkles, on "$35" the tag swings and the bills fan out.
   {
     const from = 0, w = W_(from);
-    const tSt = w('L1', 'student'), t35 = w('L1', '$35');
+    const tSt = w('L1', 'student'), t35 = w('L1', '$35'), tDr = w('L1', 'drawn');
     out.push({
       id: 'hook', from,
-      sfx: [[tSt, 'sparkle', 0.6], [t35, 'cash', 0.8], [t35 + 0.05, 'ding', 0.5]],
+      sfx: [[tDr, 'scribble', 0.6], [tSt, 'sparkle', 0.6], [t35, 'cash', 0.8], [t35 + 0.05, 'ding', 0.5]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
-        const tagK = t > t35 ? Math.exp(-(t - t35) * 3) : 0;
-        const billK = 1 + 0.25 * Math.sin(clamp((t - t35) / 0.4) * Math.PI);
-        let s = poster({ clock: t, tagK, billK });
+        const tagK = t > t35 ? Math.exp(-(t - t35) * 2.5) * 1.6 : 0;
+        const billK = 1 + 0.3 * Math.sin(clamp((t - t35) / 0.4) * Math.PI);
+        const flourish = ramp(t, tDr - 0.05, tSt + 0.1, ease.inOut);
+        const reach = ramp(t, t35 - 0.15, t35 + 0.15, ease.out) * (1 - ramp(t, ctx.dur - 0.6, ctx.dur - 0.05));
+        let s = poster({ clock: t, tagK, billK, flourish: flourish > 0 && flourish < 1 ? flourish : 0, reach });
         const sk = pop(t, tSt, 0.3) * (1 - ramp(t, tSt + 0.7, tSt + 1.0));
         if (sk > 0) s += at({ x: 610, y: 560, s: sk }, twinkle(60)) + at({ x: 380, y: 640, s: sk * 0.7 }, twinkle(40));
-        return zcam({ zoom, fx: 560, fy: 820 }, s);
+        return zcam({ zoom, fx: 560, fy: 820, dx: shake(t, t35, 8, 0.35) }, s);
       },
     });
   }
@@ -46,14 +48,14 @@ export default function (n) {
   // 2. logo71: Blue Ribbon Sports back room. Knight holds up a new shoe with an empty side; every box has a "?" spot.
   {
     const from = n.start('L2') - 0.1, w = W_(from);
-    const tShoe = w('L2', 'shoe'), tLogo = w('L2', 'logo'), tOwn = w('L2', 'own');
+    const tShoe = w('L2', 'shoe'), tLogo = w('L2', 'logo'), tOwn = w('L2', 'own'), t71 = w('L2', '1971');
     out.push({
       id: 'logo71', from,
-      sfx: [[0.05, 'whoosh', 0.4], [tShoe, 'pop'], [tLogo, 'tick'], [tLogo + 0.15, 'pop', 0.6]],
+      sfx: [[0.05, 'whoosh', 0.4], [t71, 'tick', 0.8], [t71 + 0.05, 'ding', 0.4], [tShoe, 'pop'], [tLogo, 'tick'], [tLogo + 0.15, 'pop', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
         const q = pop(t, tLogo, 0.3);
-        let s = shoeOffice({ t, boxMark: q > 0 ? at({ s: q }, blankSpot(110, 46)) : '' });
+        let s = shoeOffice({ t, boxMark: q > 0 ? at({ s: q }, blankSpot(110, 46)) : '', dark: 1 - ramp(t, t71, t71 + 0.12) });
         // desk at the right with a phone and a typewriter
         s += at({ x: 800, y: 1150 }, rect(-260, 0, 520, 30, { fill: C.wood, sw: 6 }) + rect(-240, 30, 480, 200, { fill: C.woodDark, sw: 6 }) +
           rect(-200, -90, 190, 90, { fill: '#5b6a72', r: 10, sw: 6 }) + rect(-180, -120, 150, 40, { fill: '#fbf8f0', sw: 4 }) + [0, 1, 2].map(i => line(-180, -60 + i * 18, -30, -60 + i * 18, { stroke: '#2a2932', sw: 6, dash: '6 6' })).join('') +
@@ -87,11 +89,11 @@ export default function (n) {
         // Knight writing on the board with chalk (arm line jiggles at the board), then turning to the class
         const turn = t > tPo;
         const wr = Math.sin(t * 18) * 10;
-        const kp = { ...idle(t, 3), face: turn ? -0.2 : 0.7, lookX: turn ? -0.2 : 0.9, lookY: turn ? 0.2 : -0.3, mood: turn ? 'happy' : 'determined', talk: turn ? talk(t, 3) : 0,
+        const kp = { ...idle(t, 3), face: turn ? -0.2 : 0.7, lookX: turn ? -0.2 : 0.9, lookY: turn ? 0.2 : -0.3, mood: turn ? 'happy' : 'neutral', mouth: turn ? undefined : 'smirk', talk: turn ? talk(t, 3) : 0,
           armR: turn ? 'point' : [190 + wr, -340 + wr * 0.6], armL: 'hip' };
         s += at({ x: 760, y: 1300, s: 1.6 }, person(knight, kp));
         if (!turn) s += circle(760 + (190 + wr) * 1.6, 1300 + (-340 + wr * 0.6) * 1.6, 7, { fill: '#fbf8f0', sw: 3 });
-        s += studentRow({ t, y: 1460, seed: 2, n: 4, x0: 40, dx: 330 });
+        s += studentRow({ t, y: 1610, seed: 2, n: 4, x0: 40, dx: 330 });
         return zcam({ zoom, fx: 540, fy: 860 }, s);
       },
     });
@@ -109,12 +111,12 @@ export default function (n) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
         let s = hallwaySet({ t });
         // friend (left) and Carolyn (centre-left) talking by the bulletin board
-        s += at({ x: 150, y: 1400, s: 1.55 }, person(students[1], { ...idle(t, 7), face: 0.6, lookX: 0.8, mood: t > tCl ? 'sad' : 'neutral', armL: 'hip', armR: 'chest' }));
+        s += at({ x: 195, y: 1400, s: 1.5 }, person(students[1], { ...idle(t, 7), face: 0.6, lookX: 0.8, mood: t > tCl ? 'sad' : 'neutral', armL: 'hip', armR: 'chest' }));
         const sad = t > tCo;
         const cp = { ...idle(t, 2), face: -0.4, lookX: -0.7, mood: sad ? 'sad' : 'neutral', talk: t < tCl + 0.2 ? talk(t, 2) * 0.8 : 0, armL: sad ? [-120, -230] : 'down', armR: 'down' };
-        s += at({ x: 450, y: 1400, s: 1.6 }, carolyn(cp));
+        s += at({ x: 480, y: 1400, s: 1.6 }, carolyn(cp));
         const pk = pop(t, tCo, 0.3);
-        if (pk > 0) s += at({ x: 450 - 120 * 1.6, y: 1400 - 220 * 1.6, s: pk * 0.9 }, emptyPurse(ramp(t, tCo + 0.2, tCo + 1.6, ease.out), t));
+        if (pk > 0) s += at({ x: 480 - 120 * 1.6, y: 1400 - 220 * 1.6, s: pk * 0.9 }, emptyPurse(ramp(t, tCo + 0.2, tCo + 1.6, ease.out), t));
         // thought cloud with an easel and a palette, crossed out
         const tk = pop(t, tOil - 0.05, 0.34);
         if (tk > 0) {
@@ -127,8 +129,8 @@ export default function (n) {
         }
         // Knight walks in from the right with books, stops on "overheard"
         const walkIn = ramp(t, 0, tOv, ease.out);
-        const kx = lerp(1260, 860, walkIn), walking = t < tOv;
-        const kp = { ...idle(t, 4), face: walking ? -0.2 : -0.7, lookX: -0.9, mood: t > tOil ? 'happy' : 'surprised', stride: walking ? Math.sin(t * 14) * 0.7 : 0, armL: [-40, -210], armR: 'down', lean: walking ? -3 : 2 };
+        const kx = lerp(1260, 845, walkIn), walking = t < tOv;
+        const kp = { ...idle(t, 4), face: walking ? -0.2 : -0.7, lookX: -0.9, mood: t > tOil ? 'happy' : 'surprised', mouth: t > tOil ? 'smirk' : 'flat', stride: walking ? Math.sin(t * 14) * 0.7 : 0, armL: [-40, -210], armR: 'down', lean: walking ? -3 : 2 };
         s += at({ x: kx, y: 1400, s: 1.6 }, person(knight, kp));
         s += at({ x: kx - 40 * 1.6, y: 1400 - 210 * 1.6 }, [0, 1].map(i => rect(-80 + i * 8, -36 - i * 30, 160 - i * 16, 30, { fill: [C.red, C.blueDark][i], sw: 5, r: 4 })).join(''));
         if (walking && t > 0.1) s += speedLines(kx + 150, 1400 - 300, 0.6, 3, 80).replace(/h-/g, 'h');

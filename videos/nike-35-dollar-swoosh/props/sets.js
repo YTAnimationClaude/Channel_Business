@@ -132,8 +132,8 @@ export function studioSet({ t = 0, floorY = 1270, pinned = 6, crossed = 0, kinds
 // ---------------------------------------------------------------------------------------------------------
 // Blue Ribbon Sports back office, 1971: wood panelling, towers of shoe boxes, a calendar, a telephone on the wall,
 // a running poster. boxMark = svg on every box lid (blank spot or the sketch).
-export function shoeOffice({ t = 0, floorY = 1270, boxMark = '', calendar = '' } = {}) {
-  let s = rect(X0, -300, XW, floorY + 300, { fill: '#a8774a', stroke: 'none' });
+export function shoeOffice({ t = 0, floorY = 1270, boxMark = '', calendar = '', meeting = false, dark = 0 } = {}) {
+  let s = rect(X0, -300, XW, floorY + 300, { fill: meeting ? '#8fa596' : '#a8774a', stroke: 'none' });
   for (let x = -260; x < W + 300; x += 70) s += rect(x, -300, 6, floorY + 300, { fill: 'rgba(0,0,0,0.14)', stroke: 'none' }) + rect(x + 30, -300, 3, floorY + 300, { fill: 'rgba(255,255,255,0.06)', stroke: 'none' });
   s += flat(`M${X0},-300 H${X0 + XW} V240 Q${W / 2},360 ${X0},240 Z`, 'rgba(0,0,0,0.1)');
   s += at({ x: 540, y: 60 }, hangingLamp({ drop: 160, on: 1, cone: 1100, coneW: 760, shade: '#c06a45' }));
@@ -142,14 +142,22 @@ export function shoeOffice({ t = 0, floorY = 1270, boxMark = '', calendar = '' }
     path('M-120,90 C-40,70 40,70 120,90 L120,160 L-120,160 Z', { fill: '#d9483b', sw: 4 }) + path('M-120,120 C-40,100 40,100 120,120', { stroke: '#fbf8f0', sw: 4 }) +
     circle(10, -90, 22, { fill: INK, stroke: 'none' }) + path('M10,-66 L0,0 M0,0 L40,40 L30,80 M0,0 L-40,30 L-70,20 M6,-50 L50,-30 M6,-50 L-40,-60', { sw: 10 }));
   if (calendar) s += at({ x: 840, y: 860 }, calendar);
+  if (meeting) {
+    // meeting room: rainy window on the left, a framed track photo, a coat rack
+    s += rect(X0, floorY - 330, XW, 330, { fill: '#6f8a78', stroke: 'none' }) + rect(X0, floorY - 342, XW, 16, { fill: '#5e7666', sw: 5 });
+    s += at({ x: 250, y: 520 }, rect(-190, -250, 380, 500, { fill: '#f4efe4', r: 4 }) + rainView(t, 330, 450, { seed: 13 }) + rect(-165, -225, 330, 450, { r: 2 }) + line(0, -225, 0, 225, { sw: 9, stroke: '#f4efe4' }) + rect(-205, 240, 410, 22, { fill: '#f4efe4', sw: 5 }));
+    s += at({ x: 40, y: floorY }, line(0, 0, 0, -620, { sw: 12, stroke: C.woodDark }) + path('M-50,-600 L50,-600 M-40,-560 L40,-560', { sw: 8, stroke: C.woodDark }) + path('M10,-590 C60,-560 70,-430 40,-380 L-20,-380 C-30,-450 -20,-560 10,-590 Z', { fill: '#b0573a' }));
+  } else {
   // towers of shoe boxes (left and right edges)
   const cols = ['#e8893a', '#4a7fc1', '#e8893a', '#d9483b', '#4a7fc1'];
   for (const [bx, n, seed] of [[60, 9, 1], [260, 6, 4]]) for (let i = 0; i < n; i++) {
     const dx = (rnd(seed + i) - 0.5) * 24;
     s += at({ x: bx + dx, y: floorY - i * 112 }, shoeBox({ w: 230, h: 112, col: cols[(i + seed) % 5], mark: boxMark }));
   }
+  }
   s += rect(X0, floorY, XW, H - floorY + 300, { fill: '#6f5a46', stroke: 'none' }) + line(X0, floorY, X0 + XW, floorY);
   for (let y = floorY + 60; y < H + 200; y += 90) s += line(X0, y, X0 + XW, y, { stroke: 'rgba(0,0,0,0.15)', sw: 4 });
+  if (dark > 0) s += rect(X0, -300, XW, H + 600, { fill: '#14121c', stroke: 'none', op: 0.6 * dark });
   return s;
 }
 

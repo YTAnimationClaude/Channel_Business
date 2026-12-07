@@ -184,3 +184,27 @@ The *Shoe Dog* passage as quoted secondhand adds staff reactions: "It looks like
 - **The first Swoosh shoe:** black leather soccer boot with a white Swoosh and studs.
 - **1983 scene:** a small gold ring shaped like a Swoosh with one diamond, and a plain envelope of stock certificates.
 - **Brand note:** draw the Swoosh as a generic curved tick only. Per the channel rules, no real logo lockups or the NIKE wordmark.
+
+## Script check (what the video says, against the claims above)
+
+| Line | Says | Claim |
+|---|---|---|
+| L1 | Nike's logo was drawn by a student, for $35. | 4 ($35 invoice), 1 (design student) |
+| L2 | In 1971, Phil Knight's little shoe company needed its own logo. | 3 |
+| L3 | Years earlier, he had taught accounting at Portland State. | 1 (teaching before 1971; not "in 1971") |
+| L4 | There, he overheard a design student who couldn't afford an oil painting class. | 2 |
+| L5 | Carolyn Davidson. He offered her two dollars an hour. | 2 |
+| L6 | His brief: make it look like movement. | 7 |
+| L7 | She sketched idea after idea over a drawing of a shoe. | 4, look notes (tissue over a shoe drawing; no count given) |
+| L8 | But Knight was out of time. The first shoes were already being made. | 6 (logo deadline = production; the box-printing deadline is not used) |
+| L9 | From her handful of sketches, he picked a curvy checkmark. | 4 ("a handful") |
+| L10 | He said: I don't love it, but maybe it will grow on me. | 5 (Oregonian 2011 / Shoe Dog wording, minus "Well") |
+| L11 | Her bill: $35. | 4 |
+| L12 | It grew. On shoes, on shirts, on billboards around the world. | general, no figure |
+| L13 | Twelve years later, in 1983, Knight gave her a gold swoosh ring with a diamond, | 8 |
+| L14 | and an envelope of Nike stock. | 8 (no share count, no value: Do-not-say list) |
+| L15 | Not bad, considering... | loop line |
+
+On-screen lettering: the "$35" tag (poster), the invoice ("INVOICE", "LOGO DESIGN", "TOTAL $35"), the share certificates
+("NIKE, INC.", "SHARES"). The Swoosh is drawn only as a rough grey pencil tick with hatching, never as a finished logo, and
+the NIKE wordmark is never drawn.

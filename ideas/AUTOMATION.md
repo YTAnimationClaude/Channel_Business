@@ -13,9 +13,9 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
 
 1. Free Kokoro voice for every draft. ElevenLabs credits need the owner's yes for that specific video
    (`CLAUDE.md`, standing rule 2). The `voice` job is the only place a take is made, at most one per approval,
-   never by a subagent, never for auditions. Whether the Approve voice tap alone counts as that yes is the
-   owner's decision, recorded in `channel.json` as `eleven.tap_is_consent`. It is `false` until the owner says
-   so in chat; while it is `false` the `voice` job spends nothing (see its step 1).
+   never by a subagent, never for auditions. The owner's Approve voice tap is that yes for exactly one take of that
+   video (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`). If that flag is ever `false`
+   again, the `voice` job spends nothing (see its step 1).
 2. Subagents run on Opus 5.5 at high effort (`model: "opus"`, `effort: "high"`).
 3. Nothing is published without the owner's Approve & publish tap.
 4. This repository only. Keys and tokens are never written into files, commits, the board or chat.

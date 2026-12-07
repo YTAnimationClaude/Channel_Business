@@ -69,20 +69,20 @@ on the artifact). What the owner decided for it:
 - It works like the boards of the owner's other channels, with every feature they have: review of ideas,
   automatic builds, Approve voice, Request changes, Final check, Approve & publish, learning from feedback,
   automatic new ideas.
-- For this purpose only, the owner allowed reading the Idea Board files of the other channels
-  (`Giuse002/Shorts_History`: `ideas/`, the idea-board skill, `publish/`). Nothing was copied: page, jobs,
-  tools and hub were written fresh here. Standing rule 4 is otherwise unchanged.
-- It runs on its own dispatcher for now (`ideas/DISPATCHER.md`). Joining the shared dispatcher, or changing
-  anything in another channel's repository, needs the owner's yes.
-- Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, use
-  Fable 5.2 (`ideas/DISPATCHER.md` says where to switch). Not yet tested on a real board build.
-- Open, the owner has not decided: (a) whether the Approve voice tap alone counts as the yes for one ElevenLabs
-  take. Until the owner says so in chat, standing rule 2 holds as written and the `voice` job spends nothing
-  (`eleven.tap_is_consent` is `false` in `channel.json`; only the owner's word changes it). (b) Decided 2026-12-06: the
-  channel's ElevenLabs voice is **Will** (`eleven.voice_id` in `channel.json`), chosen by the owner from the
-  account's free samples. (c) The YouTube channel and its keys
-  (`publish/README.md`); until then nothing can be published. (d) Posting times (`slots` in `channel.json`
-  are the other channels' 03:00, 11:00, 19:00 Central European time as a placeholder).
+- **Same as the other channels (owner, 2026-12-07: "same as the others"):** the board page is the owner's shared
+  Idea Board page (copied from the other channels, set up for this board in its `BOARD` line), and the board is
+  served by the owner's **shared "Idea Board dispatcher"** (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`,
+  BOARDS key `sketchybusiness`), like the other channels. The board keeps its two reviews: Approve voice, then
+  Final check. The channel's own launcher and scheduled task were retired the same day.
+- Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, the owner
+  decides whether to switch them to Fable 5.2 (the model line is in the shared dispatcher's BOARDS handling).
+- Decided: (a) **the owner's Approve voice tap is the yes for exactly one ElevenLabs take of that video**
+  (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`); any other ElevenLabs use still needs a
+  yes in chat (standing rule 2). (b) 2026-12-06: the channel's ElevenLabs voice is **Will** (`eleven.voice_id` in
+  `channel.json`), chosen by the owner from the account's free samples. (c) 2026-12-06: the YouTube channel is
+  `UCM3EHLarim54A89t2Qwi8Nw` (`publish/config.json`); its keys are this repository's GitHub secrets. Open: (d)
+  posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
+  the setup session asked the owner whether to keep them).
 
 ## Learned from the owner's feedback
 

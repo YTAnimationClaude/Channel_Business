@@ -25,7 +25,7 @@ export default function (n) {
       id: 'hook', from,
       sfx: [[w('L1', 'ChatGPT'), 'sparkle', 0.4], [tLa, 'rise', 0.5], [tCh, 'whoosh', 0.5], [tNot + 0.05, 'thud', 0.8]],
       render(t, ctx) {
-        const zoom = tween(t, 0, ctx.dur, 1.12, 1.2, ease.linear);
+        const zoom = tween(t, 0, ctx.dur, 1.06, 1.13, ease.linear);
         const reach = 1 - ramp(t, tCh - 0.05, tCh + 0.3);
         const press = ramp(t, tLa - 0.1, tLa + 0.3) * reach * 0.5;
         const cover = ramp(t, tNot - 0.15, tNot + 0.08, ease.in);
@@ -33,7 +33,7 @@ export default function (n) {
         const after = t > tCh + 0.1;
         const s = poster({ clock: t, reach, press, cover, btnGlow: 0.7 + 0.3 * ramp(t, tLa - 0.1, tLa + 0.2) - 0.6 * cover, bounce,
           face: after ? 'o' : 'happy', look: after ? -0.9 : -0.6, dMood: after ? 'determined' : 'happy', glow: 0.9 - 0.3 * cover });
-        return zcam({ zoom, fx: 500, fy: 960, dx: shake(t, tNot + 0.05, 9, 0.3) }, s);
+        return zcam({ zoom, fx: 520, fy: 960, dx: shake(t, tNot + 0.05, 9, 0.3) }, s);
       },
     });
   }
@@ -76,7 +76,7 @@ export default function (n) {
       id: 'siblings', from,
       sfx: [[tDa, 'pop', 0.5], [tDn, 'pop', 0.5], [tFo, 'scribble', 0.6], [tSa, 'ding', 0.7]],
       render(t, ctx) {
-        const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
+        const zoom = tween(t, 0, ctx.dur, 0.92, 0.97, ease.linear);
         let s = officeSet({ t, floorY: 1300, doorX: null, winX: 870, winY: 560, winW: 420, winH: 420, clock: false, board: false });
         // big whiteboard
         const BX = 540, BY = 520;
@@ -88,9 +88,9 @@ export default function (n) {
         const dTurn = ramp(t, tDa - 0.1, tDa + 0.2), nTurn = ramp(t, tDn - 0.1, tDn + 0.2);
         const both = t > tAm;
         s += at({ x: 235, y: 1470, s: 2.0 }, person(dario, { ...idle(t, 1), legs: false, face: lerp(-0.2, 0.5, dTurn), lookX: lerp(-0.2, 0.8, dTurn), lookY: t > tSa ? -0.4 : 0,
-          mood: 'happy', armR: t > tDa && t < tDn + 0.2 ? 'wave' : 'table', armL: 'table', tilt: t > tSa ? -6 : 0 }));
+          mood: 'happy', armR: t > tDa && t < tDn + 0.2 ? 'wave' : [70, -150], armL: [-70, -150], tilt: t > tSa ? -6 : 0 }));
         s += at({ x: 820, y: 1475, s: 1.95 }, person(daniela, { ...idle(t, 4), legs: false, face: lerp(0.2, -0.5, nTurn), lookX: lerp(0.2, -0.8, nTurn), lookY: t > tSa ? -0.4 : 0,
-          mood: both ? 'happy' : 'neutral', armL: t > tDn && t < tSa ? 'wave' : 'table', armR: 'table' }));
+          mood: both ? 'happy' : 'neutral', armL: t > tDn && t < tSa ? 'wave' : [-70, -150], armR: [70, -150] }));
         s += at({ x: 540, y: 1330 }, desk(820, 400, { top: '#c9a477', front: '#a0764e' }));
         s += at({ x: 540, y: 1290, s: 0.55 }, plantPot(1, t));
         return zcam({ zoom, fx: 540, fy: 880 }, s);
@@ -107,7 +107,7 @@ export default function (n) {
       id: 'finished', from,
       sfx: [[w('L4', 'summer'), 'tick', 0.5], [tFin, 'type', 0.6], [tCb, 'ding', 0.6], [tCl, 'cheer', 0.7], [tCl, 'sparkle', 0.6]],
       render(t, ctx) {
-        const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
+        const zoom = tween(t, 0, ctx.dur, 0.93, 0.99, ease.linear);
         let s = officeSet({ t, floorY: 1262, doorX: 960, winX: 400, winY: 600, winW: 560, winH: 440 });
         const flick = t < tFin ? 0 : t < tFin + 0.45 ? (Math.sin((t - tFin) * 60) > 0 ? 0.8 : 0.2) : 1;
         const cheer = t > tCl;
@@ -140,7 +140,6 @@ export default function (n) {
         s += at({ x: 900, y: 1262 }, rect(-170, -680, 340, 680, { fill: '#f6f0e4' }) + rect(-150, -660, 300, 660, { fill: '#fff3c4', stroke: 'none' }) +
           path('M-150,-200 L-150,-660 L150,-660 L150,-200 Z', { fill: '#bfe3f2', stroke: 'none' }) + rect(-150, -200, 300, 200, { fill: '#c9c2b2', stroke: 'none' }) +
           rect(-150, -660, 300, 660, {}) + path('M150,-660 L230,-630 L230,-30 L150,0 Z', { fill: '#c9a477' }));
-        s += flat('M750,1262 L1050,1262 L1200,1700 L560,1700 Z', '#fff3c4', 0.4);
         const roll = ramp(t, 0, tRe + 0.05, ease.out);
         const bx = lerp(300, 600, roll) + shake(t, tRe, 6, 0.3);
         s += at({ x: bx, y: 1300 }, chatBot({ t, face: t > tRe ? 'o' : 'happy', look: t > tRe ? 0.8 : 0.9, roll: roll * 4, glow: 0.6 }));
@@ -161,13 +160,13 @@ export default function (n) {
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.05, ease.linear);
         let s = officeSet({ t, floorY: 1262, doorX: null, winX: 780, winY: 560, winW: 460, winH: 420, clock: false, board: true });
-        s += at({ x: 330, y: 1290 }, chatBot({ t, face: 'o', look: 0.8, glow: 0.3 }));
+        s += at({ x: 230, y: 1290 }, chatBot({ t, face: 'o', look: 0.8, glow: 0.3 }));
         const peer = 0.5 + 0.5 * Math.sin(t * 3);
-        s += at({ x: 600, y: 1340, s: 1.45 }, person(team[3], { ...idle(t, 8), face: -0.6, lookX: -1, lookY: -0.2, mood: 'neutral', armL: [-150, -250 + peer * 20], armR: 'hip', lean: -6,
+        s += at({ x: 530, y: 1340, s: 1.45 }, person(team[3], { ...idle(t, 8), face: -0.6, lookX: -1, lookY: -0.2, mood: 'neutral', armL: [-150, -250 + peer * 20], armR: 'hip', lean: -6,
           holdL: at({ x: -20, y: -30, r: -30 }, magnifier(46)) }));
-        s += at({ x: 880, y: 1355, s: 1.55 }, person(daniela, { ...idle(t, 4), face: -0.3, lookX: -0.4, lookY: 0.5, mood: 'determined', armL: [-80, -200], armR: [60, -230] }));
+        s += at({ x: 850, y: 1355, s: 1.5 }, person(daniela, { ...idle(t, 4), face: -0.3, lookX: -0.4, lookY: 0.6, mood: 'determined', armL: [-90, -150], armR: [40, -160] }));
         const ticks = ramp(t, tSa - 0.05, tSa + 0.2, ease.linear) + ramp(t, tSa + 0.25, tSa + 0.45, ease.linear) + ramp(t, tTe, tTe + 0.2, ease.linear);
-        s += at({ x: 820, y: 1000, r: -8, s: 1.05 }, clipboard({ ticks }));
+        s += at({ x: 760, y: 1110, r: -8, s: 0.95 }, clipboard({ ticks }));
         return zcam({ zoom, fx: 560, fy: 900 }, s);
       },
     });
@@ -183,7 +182,6 @@ export default function (n) {
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.08, ease.linear);
         let s = officeSet({ t, floorY: 1330, doorX: null, winX: 160, winY: 560, winW: 380, winH: 440, clock: false, board: false });
-        s += at({ x: 920, y: 400 }, wallClock(t * 4, { r: 70 }));
         const ck = pop(t, 0.05, 0.35);
         const go = ramp(t, tKi - 0.1, tKi + 0.3);
         if (ck > 0) s += at({ x: 590, y: 620, s: ck }, thoughtCloud(360, 260, { tx: -250, ty: 380, seed: 4 }) + at({ y: 0, s: 1.25 }, raceToCliff(t * (0.4 + 2 * go), 1 + 3 * go)));
@@ -195,25 +193,32 @@ export default function (n) {
     });
   }
 
-  // 8. locked: Daniela throws the dust sheet over the bot, wheels it into the closet; on "locked" the door shuts
-  //    and a padlock snaps on.
+  // 8. locked: the dust sheet drops over the bot on "Claude"; Daniela walks it into the closet; on "locked" she
+  //    shuts the door and the padlock snaps on.
   {
     const from = n.start('L7') - 0.08, w = W_(from);
     const tCl = w('L7', 'Claude'), tSt = w('L7', 'stayed'), tLo = w('L7', 'locked');
     out.push({
       id: 'locked', from,
-      sfx: [[tCl - 0.05, 'swish', 0.7], [tSt, 'whoosh', 0.4], [tLo, 'thud', 0.9], [tLo + 0.18, 'tick', 0.8]],
+      sfx: [[tCl - 0.05, 'swish', 0.7], [tSt, 'whoosh', 0.4], [tLo, 'thud', 0.9], [tLo + 0.14, 'tick', 0.8]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        const doorX = 700, open = 1 - ramp(t, tLo - 0.2, tLo + 0.02, ease.in);
-        const sheet = ramp(t, tCl - 0.1, tCl + 0.25, ease.out);
-        const into = ramp(t, tSt - 0.25, tLo - 0.2);
-        const bx = lerp(330, doorX, into);
+        const doorX = 720, open = 1 - ramp(t, tLo - 0.22, tLo, ease.in);
+        const sheet = ramp(t, tCl - 0.12, tCl + 0.22, ease.out);
+        const into = ramp(t, tSt - 0.3, tLo - 0.25);
+        const bx = lerp(470, doorX, into);
         const bot = at({ x: bx - doorX, y: 0, s: 0.9 }, chatBot({ t, face: 'sleepy', glow: 0, on: 0.6, sheet, roll: into * 3 }));
         let s = officeSet({ t, floorY: 1262, doorX: null, winX: 220, winY: 600, winW: 360, winH: 440, clock: false, board: false });
-        s += at({ x: doorX, y: 1262 }, closetDoor({ open, w: 340, h: 700, inside: into > 0.5 ? bot : '', lock: pop(t, tLo + 0.12, 0.3) }));
-        if (into <= 0.5) s += at({ x: doorX, y: 1262 }, bot);
-        s += at({ x: bx - 230, y: 1350, s: 1.5 }, person(daniela, { ...idle(t, 4), face: 0.5, lookX: 0.8, mood: 'determined', armL: [120, -220], armR: [160, -230], stride: into > 0 && into < 1 ? Math.sin(t * 12) * 0.6 : 0 }));
+        s += at({ x: doorX, y: 1262 }, closetDoor({ open, w: 340, h: 700, inside: into > 0.6 ? bot : '', lock: pop(t, tLo + 0.08, 0.25) }));
+        if (into <= 0.6) s += at({ x: doorX, y: 1262 }, bot);
+        // Daniela behind the cart: her arms reach its side while she walks; at the end she swings the door shut
+        const dx = Math.min(bx - 255, 450), walking = into > 0.02 && into < 0.98;
+        const shut = ramp(t, tLo - 0.3, tLo);
+        const reach = [((bx - 140) - dx) / 1.5, -230];
+        const doorHand = [((doorX - 170) - dx) / 1.5, -240];
+        s += at({ x: dx, y: 1350, s: 1.5 }, person(daniela, { ...idle(t, 4), face: 0.5, lookX: 0.8, mood: 'determined', lean: walking ? 6 : 0,
+          armL: into < 0.95 ? [reach[0] - 20, -250] : [lerp(reach[0] - 20, doorHand[0], shut), -250], armR: into < 0.95 ? reach : [lerp(reach[0], doorHand[0], shut), lerp(-230, -240, shut)],
+          stride: walking ? Math.sin(t * 13) * 0.8 : 0, bob: walking ? -Math.abs(Math.sin(t * 13)) * 6 : 0 }));
         if (t > tLo) s += at({ x: doorX, y: 1262 - 360 }, rays(0, 0, 220, 260, 14, '#fff6c8', 0, 0.5 * (1 - ramp(t, tLo, tLo + 0.4))));
         return zcam({ zoom, fx: 560, fy: 900, dx: shake(t, tLo, 8, 0.3) }, s);
       },

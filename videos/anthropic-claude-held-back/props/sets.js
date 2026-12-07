@@ -62,7 +62,7 @@ export function chatBot({ on = 1, face = 'happy', glow = 0, sheet = 0, t = 0, lo
   for (let i = 0; i < 9; i++) s += rect(-150 + i * 34, -200, 26, 14, { fill: '#fbf8f0', sw: 3, r: 3 });
   // the dust sheet
   if (sheet > 0) {
-    const k = clamp(sheet), top = lerp(-660, -640, k), bot = lerp(-560, -20, k);
+    const k = clamp(sheet), top = lerp(-660, -640, k), bot = lerp(-560, -212, k);
     const fold = (x) => x + 14 * Math.sin(x * 0.05 + t * 0.6);
     let d = `M-60,${top} Q0,${top - 26} 60,${top} Q160,${top + 40} 190,${lerp(top + 60, -260, k)} L${fold(200)},${bot} `;
     for (let i = 0; i <= 8; i++) { const x = 200 - i * 50; d += `Q${x - 25},${bot + (i % 2 ? -14 : 14)} ${x - 50},${bot} `; }
@@ -275,20 +275,22 @@ export function chatKiosk({ p = 1, t = 0, glow = 1 } = {}) {
 // Thought-cloud content: race cars speeding left to right toward a cliff edge. Origin = centre, ~ 560 x 300.
 export function raceToCliff(t = 0, k = 1) {
   let s = '';
-  // ground and cliff
-  s += path('M-300,90 L170,90 L210,150 L-300,150 Z', { fill: '#c9b68e', sw: 5 });
-  s += path('M170,90 L200,140 L190,170', { sw: 5 });
-  // dust track lines
-  for (let i = 0; i < 6; i++) s += line(-280 + i * 60 + ((t * 300) % 60), 120, -250 + i * 60 + ((t * 300) % 60), 120, { sw: 4, stroke: 'rgba(0,0,0,0.25)' });
-  const cars = [[-200, 40, C.blue], [-60, 60, C.green], [60, 30, C.yellow]];
+  // the track: asphalt strip with a dashed centre line, ending at a cliff edge on the right
+  s += path('M-330,40 L200,40 L230,170 L-330,170 Z', { fill: '#6d6b72', sw: 6 });
+  for (let i = 0; i < 9; i++) { const x = -320 + ((i * 70 + t * 420 * k) % 560); if (x < 190) s += rect(x, 100, 36, 8, { fill: '#e8e2d0', stroke: 'none', r: 3 }); }
+  s += path('M200,40 L230,170 L210,260 L330,260', { sw: 6 }) + flat('M200,40 L230,170 L210,260 L340,260 L340,40 Z', '#9fd3ee', 0.0);
+  // chequered start line
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) s += rect(-280 + c * 16, 42 + r * 32, 16, 32, { fill: (r + c) % 2 ? '#fbf8f0' : INK, stroke: 'none' });
+  // warning sign at the edge
+  s += line(150, 40, 150, -60, { sw: 6 }) + path('M150,-130 L195,-55 L105,-55 Z', { fill: C.yellow, sw: 5 }) + text('!', 150, -64, { size: 52, font: 'marker', fill: INK });
+  const cars = [[-150, 70, C.blue], [-20, 140, C.red], [70, 90, C.green]];
   cars.forEach(([x0, y, c], i) => {
-    const x = x0 + ((t * 70 * k + i * 20) % 40) + Math.sin(t * 12 + i) * 3;
-    const bob = Math.sin(t * 20 + i * 2) * 3;
-    s += at({ x, y: y + bob }, raceCar(c));
-    s += path(`M${x - 90},${y - 10} h-50 M${x - 90},${y + 8} h-70`, { sw: 5, op: 0.5 });
+    const x = x0 + Math.min(1, k / 4) * (30 + i * 12) + Math.sin(t * 14 + i) * 4;
+    const bob = Math.sin(t * 22 + i * 2) * 3;
+    s += path(`M${x - 100},${y - 20} h-${40 + 40 * k / 4} M${x - 100},${y} h-${60 + 50 * k / 4}`, { sw: 6, op: 0.6 });
+    s += at({ x, y: y + bob - 12, s: 1.05 }, raceCar(c));
   });
-  // smoke puffs
-  for (let i = 0; i < 3; i++) s += circle(-260 + i * 30, 70 - i * 10, 14 + i * 4, { fill: '#e9e2d2', sw: 4, op: 0.8 });
+  for (let i = 0; i < 3; i++) s += circle(-300 + i * 34, 60 - i * 14, 16 + i * 5, { fill: '#e9e2d2', sw: 4, op: 0.8 });
   return s;
 }
 function raceCar(col) {

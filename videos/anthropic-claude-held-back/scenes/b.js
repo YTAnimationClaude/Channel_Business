@@ -30,7 +30,8 @@ export default function (n) {
         s += signAt(1);
         const kp = ramp(t, tLa - 0.05, tLa + 0.4, ease.back);
         if (kp > 0) s += rays(KX, FY - 460, 260, 900, 16, '#fff6c8', t * 0.3, 0.3 * kp);
-        s += at({ x: KX, y: FY + 60 }, chatKiosk({ p: kp, t, glow: kp }));
+        const [kd, kc] = clipRect(-300, -600, W + 600, FY + 62 + 600);
+        s += kd + at({ clip: kc }, at({ x: KX, y: FY + 60 }, chatKiosk({ p: kp, t, glow: kp })));
         // people rushing in from both sides
         crowd.forEach((cfg, i) => {
           const side = i % 2 ? 1 : -1, t0 = tCg - 0.15 + i * 0.07, p = ramp(t, t0, t0 + 0.9, ease.out);
@@ -54,27 +55,27 @@ export default function (n) {
       sfx: [[tMi - 0.2, 'rise', 0.5], [tMi + 0.35, 'cash', 0.8], [tFi, 'tick', 0.6], [tFi + 0.1, 'tick', 0.5], [tFi + 0.2, 'tick', 0.5], [tFi + 0.3, 'tick', 0.5], [tFi + 0.4, 'ding', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        let s = streetSet({ t, floorY: 1350, towerX: 540, shopX: 1500 });
-        s += rays(540, 800, 260, 1000, 16, '#fff6c8', t * 0.3, 0.25);
+        let s = streetSet({ t, floorY: 1120, towerX: 540, shopX: 1500 });
+        s += rays(540, 700, 240, 1000, 16, '#fff6c8', t * 0.3, 0.25);
         // the queue: three rows of people, back rows smaller
         const row = (y, sc, n0, seed) => {
           let o = '';
           for (let i = 0; i < 8; i++) {
-            const x = -120 + i * 170 + (seed % 2) * 80; if (Math.abs(x - 540) < 150 && y < 1480) continue;
+            const x = -120 + i * 170 + (seed % 2) * 80; if (Math.abs(x - 540) < 150 && y < 1300) continue;
             const cfg = crowd[(i + seed) % crowd.length];
             o += at({ x, y: y + Math.abs(Math.sin(t * 6 + i + seed)) * -8, s: sc }, person(cfg, { ...idle(t, i + seed), face: x < 540 ? 0.5 : -0.5, lookX: x < 540 ? 0.8 : -0.8, lookY: -0.5, mood: 'happy', armL: (i + seed) % 3 ? 'hip' : 'cheer', armR: (i + seed) % 2 ? 'phone' : 'down' }));
           }
           return o;
         };
-        s += at({ x: 540, y: 1420 }, chatKiosk({ p: 1, t, glow: 1 }));
-        s += row(1460, 0.62, 0, 1);
-        s += row(1650, 0.8, 0, 2);
+        s += at({ x: 540, y: 1180, s: 0.9 }, chatKiosk({ p: 1, t, glow: 1 }));
+        s += row(1215, 0.54, 0, 1);
+        s += row(1395, 0.7, 0, 2);
         // counter board
         const val = Math.round(1000000 * ease.out(ramp(t, tMi - 0.35, tMi + 0.35)));
         const str = val.toLocaleString('en-US');
-        s += at({ x: 540, y: 420 }, rect(-330, -90, 660, 180, { fill: '#2a2932', r: 20 }) + rect(-310, -70, 620, 140, { fill: '#1f3a2e', r: 12, sw: 5 }) +
+        s += at({ x: 540, y: 400 }, rect(-330, -90, 660, 180, { fill: '#2a2932', r: 20 }) + rect(-310, -70, 620, 140, { fill: '#1f3a2e', r: 12, sw: 5 }) +
           text(str, 0, 44, { size: 120, font: 'marker', fill: '#9bf0c0' }));
-        s += at({ x: 540, y: 600 }, dayIcons(t, tFi - 0.05, { dt: 0.1, gap: 110, r: 26 }));
+        s += at({ x: 540, y: 570 }, dayIcons(t, tFi - 0.05, { dt: 0.1, gap: 110, r: 26 }));
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },
     });
@@ -123,14 +124,15 @@ export default function (n) {
         let s = streetSet({ t, ...SHOP, shutter: 1 - ramp(t, 0.05, 0.6) });
         s += signAt(1);
         s += at({ x: 250, y: FY + 40 }, blossomTree(t, { bloom: 0.4 + 0.6 * ramp(t, tMa - 0.2, tMa + 0.3, ease.back), h: 640 }));
-        const out_ = ramp(t, 0.3, tRe + 0.3, ease.out);
-        const bx = lerp(SHOP.shopX + 170, SHOP.shopX - 20, out_);
-        s += at({ x: bx, y: FY + 120, s: 0.82 }, chatBot({ t, face: t > tFi ? 'happy' : 'sleepy', look: -0.6, glow: 0.7 * out_, roll: out_ * 3, bounce: t > tMa ? Math.abs(Math.sin((t - tMa) * 8)) * 10 : 0 }));
+        const off = ramp(t, 0.12, 0.55, ease.out);
+        const bx = SHOP.shopX - 60;
+        s += at({ x: bx, y: FY + 120, s: 0.82 }, chatBot({ t, face: t > tFi ? 'happy' : 'sleepy', look: -0.6, glow: 0.7 * off, sheet: 1 - off, bounce: t > tMa ? Math.abs(Math.sin((t - tMa) * 8)) * 10 : 0 }));
+        if (off > 0 && off < 1) s += at({ x: bx + 120 + off * 260, y: FY - 420 - off * 300, r: off * 40, s: 0.82 * (1 - off) }, path('M-120,-60 Q0,-100 120,-60 L140,80 Q0,40 -140,80 Z', { fill: '#e9e3d6' }));
         // first users: three people arriving from the left
         [crowd[2], crowd[5], crowd[4]].forEach((cfg, i) => {
           const t0 = tFi - 0.4 + i * 0.25, p = ramp(t, t0, t0 + 0.9, ease.out);
           if (p <= 0) return;
-          const x = lerp(-150, 300 + i * 120, p);
+          const x = lerp(-150, 260 + i * 120, p);
           s += at({ x, y: FY + 140 + (i % 2) * 30, s: 0.8 }, person(cfg, { ...idle(t, i + 9), face: 0.6, lookX: 0.9, mood: 'happy', stride: p < 1 ? Math.sin(t * 12 + i) * 0.8 : 0,
             armR: p >= 1 && i === 2 ? [170, -220] : 'down', armL: 'down' }));
         });
@@ -151,11 +153,11 @@ export default function (n) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
         let s = officeSet({ t, floorY: 1300, doorX: null, winX: 760, winY: 560, winW: 480, winH: 460, clock: false, board: true });
         // money bag on a side shelf, shrinking as bills fly away
-        const leak = ramp(t, tCo, tBi + 0.8, ease.linear);
+        const leak = ramp(t, tBi - 0.15, tBi + 1.0, ease.linear);
         s += at({ x: 760, y: 1000 }, rect(-200, 0, 400, 26, { fill: '#a0764e', r: 6 }));
         s += at({ x: 760, y: 1000, s: 1.3 - 0.55 * leak }, moneyBag({ size: 1.3, label: '$' }));
         for (let i = 0; i < 9; i++) {
-          const t0 = tCo + 0.15 + i * 0.2 - (t > tBi ? 0 : 0), p = (t - t0) / 1.4;
+          const t0 = tBi - 0.15 + i * 0.12, p = (t - t0) / 1.3;
           if (p <= 0 || p >= 1) continue;
           const x = 760 + (i % 3 - 1) * 40 + p * (180 + i * 30), y = 900 - p * (520 + (i % 4) * 60);
           s += at({ x, y, r: Math.sin(t * 5 + i) * 15 }, wingedBill(t + i, { s: 0.9 }));
@@ -191,7 +193,7 @@ export default function (n) {
         if (bk > 0) {
           const tilt = keys(t, [[tSu, 0], [tSu + 0.4, 0.5], [tSu + 0.8, -0.4], [tRi, -0.2], [tRi + 0.3, 0.8]], ease.inOut);
           const coins = at({ y: -30 }, coin({ r: 28 }) + at({ x: -30, y: 10 }, coin({ r: 24 })) + at({ x: 30, y: 12 }, coin({ r: 24 })));
-          s += at({ x: 560, y: 480, s: 0.85 * bk }, thoughtCloud(330, 240, { tx: -230, ty: 330, seed: 7 }) + at({ y: 170, s: 0.8 }, balance({ tilt: -tilt, left: coins, right: at({ y: -40, s: 0.3 }, shield(1)) })));
+          s += at({ x: 560, y: 480, s: 0.85 * bk }, thoughtCloud(330, 240, { tx: -230, ty: 330, seed: 7 }) + at({ y: 170, s: 0.8 }, balance({ tilt, left: coins, right: at({ y: -40, s: 0.3 }, shield(1)) })));
         }
         return zcam({ zoom, fx: 560, fy: 900 }, s);
       },
@@ -207,7 +209,7 @@ export default function (n) {
       sfx: [[w('L13', '2026'), 'tick', 0.5], [tVa - 0.2, 'rise', 0.7], [tNum, 'cash', 0.9], [tNum + 0.1, 'sparkle', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        const grow = ramp(t, tVa - 0.6, tNum, ease.out);
+        const grow = ramp(t, w('L13', '2026') - 0.05, tNum + 0.2, ease.out);
         let s = streetSet({ t, ...SHOP, shutter: 0, towerX: -200 });
         // the rising tower behind the shop (drawn over the far buildings, under the shop: re-draw shop region)
         const th = lerp(0, 1100, grow), tx = SHOP.shopX;
@@ -219,8 +221,8 @@ export default function (n) {
         s += signAt(1);
         const nk = pop(t, tNum - 0.05, 0.35);
         if (nk > 0) {
-          s += at({ x: 520, y: 400, s: nk }, text('$380 BILLION', 0, 0, { size: 104, font: 'marker', fill: C.yellow, outline: INK, ow: 20 }));
-          for (let i = 0; i < 10; i++) { const p = ((t - tNum) * 0.8 + rnd(i)) % 1; s += at({ x: 120 + rnd(i * 3) * 840, y: 380 + p * 900, r: p * 300 }, coin({ r: 26 })); }
+          for (let i = 0; i < 16; i++) { const p = ((t - tNum) * 0.8 + rnd(i)) % 1; s += at({ x: 120 + rnd(i * 3) * 760, y: 300 + p * 850, r: p * 300, s: nk }, coin({ r: 30 })); }
+          s += at({ x: SHOP.shopX, y: FY - 700 - 1100 * grow + 40 }, rays(0, 0, 120, 320, 14, '#fff6c8', t, 0.4 * nk));
         }
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },
@@ -261,8 +263,8 @@ export default function (n) {
         const end = (Math.ceil((from + ctx.dur) * FPS - 1e-6) - 1) / FPS - from;
         const k = clamp(t / Math.max(0.01, end));
         const reach = ramp(k, 0.15, 0.85);
-        const zoom = lerp(1.24, 1.12, ease.out(k));
-        return zcam({ zoom, fx: 500, fy: 960 }, poster({ clock: Math.min(0, t - end), reach, cover: 1 - ramp(k, 0.1, 0.6), btnGlow: 0.1 + 0.6 * ramp(k, 0.1, 0.6), glow: 0.6 + 0.3 * k, face: k > 0.6 ? 'happy' : 'wink', dMood: k > 0.5 ? 'happy' : 'neutral' }));
+        const zoom = lerp(1.17, 1.06, ease.out(k));
+        return zcam({ zoom, fx: 520, fy: 960 }, poster({ clock: Math.min(0, t - end), reach, cover: 1 - ramp(k, 0.1, 0.6), btnGlow: 0.1 + 0.6 * ramp(k, 0.1, 0.6), glow: 0.6 + 0.3 * k, face: k > 0.6 ? 'happy' : 'wink', dMood: k > 0.5 ? 'happy' : 'neutral' }));
       },
     });
   }

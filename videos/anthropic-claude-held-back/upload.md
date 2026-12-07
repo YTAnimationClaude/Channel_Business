@@ -6,3 +6,4 @@
 - **Voice:** free Kokoro draft (am_michael, speed 1.25). No ElevenLabs credits spent.
 - **Hook:** the owner's wording, kept; why it holds is in `SOURCES.md` ("Hook").
 - **publish_at** in post.json is provisional (next free slot when the draft was made); the publish job sets the real one.
+- **Review:** a fresh reviewer went through the first cut; all five must-fix points and most nice-to-haves were fixed (see the commit log).

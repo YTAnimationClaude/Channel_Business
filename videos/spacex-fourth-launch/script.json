@@ -1,0 +1,72 @@
+{
+ "title": "SpaceX Was One Launch From Dying",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "SpaceX's first *three* rockets all *failed* to reach *orbit.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L2",
+   "text": "In *2006,* Elon Musk's SpaceX launched *Falcon 1* from a tiny Pacific *island.*",
+   "say": "In two thousand six, Elon Musk's SpaceX launched Falcon One from a tiny Pacific island.",
+   "gap": 0.16
+  },
+  {
+   "id": "L3",
+   "text": "A *corroded* nut leaked fuel onto the engine. It caught *fire,* and crashed onto the *reef.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L4",
+   "text": "The second one made it to *space,* then started to *wobble.* Its engine shut down too *early.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "On the third, the spent stage *bumped* the one above it. Down went *three* satellites, and the ashes of Star Trek's *Scotty.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L6",
+   "text": "Musk said they were running on *fumes.* A fourth failure would be *game* *over.*",
+   "gap": 0.18
+  },
+  {
+   "id": "L7",
+   "text": "So the team put together a *fourth* rocket. In less than *two* *months,* it stood on the pad.",
+   "gap": 0.24
+  },
+  {
+   "id": "L8",
+   "text": "*September 28,* 2008. *Liftoff.*",
+   "say": "September twenty-eighth, two thousand eight... Liftoff.",
+   "gap": 0.3
+  },
+  {
+   "id": "L9",
+   "text": "Stage one... stage two... *orbit.*",
+   "say": "Stage one... stage two... orbit.",
+   "gap": 0.2
+  },
+  {
+   "id": "L10",
+   "text": "The first privately developed, *liquid-fuelled* rocket to get there.",
+   "say": "The first privately developed, liquid fueled rocket to get there.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "Three months later, NASA awarded SpaceX a *$1.6 billion* contract for *twelve* space station cargo flights.",
+   "say": "Three months later, NASA awarded SpaceX a one point six billion dollar contract, for twelve space station cargo flights.",
+   "gap": 0.22
+  },
+  {
+   "id": "L12",
+   "text": "Not bad, considering...",
+   "gap": 0.0
+  }
+ ]
+}

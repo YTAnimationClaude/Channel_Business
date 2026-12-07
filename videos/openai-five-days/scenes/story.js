@@ -25,12 +25,12 @@ export default function (n) {
         const L = ramp(t, tNov - 0.05, tNov + 0.15);
         let s = keynoteStage({ t, lights: L });
         // screen
-        const on = ramp(t, tGpt - 0.1, tGpt + 0.2);
-        const v = keys(t, [[tM - 0.05, 0], [tU, 100e6, ease.out]]);
-        let content = text('ChatGPT', 0, -120, { size: 84, font: 'print', fill: '#fbf8f0', weight: 700 }) +
+        const on = ramp(t, tNov - 0.1, tNov + 0.2), tMil = w('L2', 'million');
+        const v = keys(t, [[tM - 0.05, 0], [tMil + 0.05, 100e6, ease.out]]);
+        let content = (t > tGpt - 0.05 ? '' : '') + text(t > tGpt - 0.05 ? 'ChatGPT' : '', 0, -120, { size: 84, font: 'print', fill: '#fbf8f0', weight: 700 }) +
           at({ x: 0, y: -10, s: pop(t, tGpt, 0.3) }, '') ;
-        if (t > tM - 0.05) content += at({ x: 0, y: 90, s: 1 + 0.08 * Math.sin(clamp((t - tU) / 0.3) * Math.PI) }, counter(v, { size: 92, fill: t > tU ? C.yellow : '#fbf8f0' }));
-        else content += at({ y: 60, s: pop(t, tGpt + 0.1, 0.3) }, rect(-150, -70, 300, 120, { r: 40, fill: '#3d8f8a', sw: 6 }) + path('M-60,50 L-90,90 L-20,50 Z', { fill: '#3d8f8a', sw: 6 }) + [-60, 0, 60].map(x => circle(x, -10, 13, { fill: '#fbf8f0', stroke: 'none' })).join(''));
+        if (t > tM - 0.05) content += at({ x: 0, y: 90, s: 1 + 0.08 * Math.sin(clamp((t - tMil) / 0.3) * Math.PI) }, counter(v, { size: 92, fill: t > tMil ? C.yellow : '#fbf8f0' }));
+        else content += at({ y: 60, s: pop(t, tNov + 0.1, 0.3) }, rect(-150, -70, 300, 120, { r: 40, fill: '#3d8f8a', sw: 6 }) + path('M-60,50 L-90,90 L-20,50 Z', { fill: '#3d8f8a', sw: 6 }) + [-60, 0, 60].map(x => circle(x, -10, 13, { fill: '#fbf8f0', stroke: 'none' })).join(''));
         s += at({ x: 470, y: 500 }, presentationScreen({ w: 780, h: 420, on, content }));
         // spotlights
         if (L > 0) s += at({ x: 940, y: 156 }, spotBeam({ len: 1040, w0: 60, w1: 420, op: 0.22 * L })) + at({ x: 400, y: 156 }, spotBeam({ len: 1040, w0: 50, w1: 260, op: 0.12 * L, pool: false }));
@@ -61,8 +61,8 @@ export default function (n) {
         // two staff in front, reading their phones, then staring up in shock
         const shock = t > tC;
         const phone = rect(-20, -34, 40, 64, { r: 8, fill: '#2a2932', sw: 5 }) + rect(-13, -26, 26, 44, { r: 4, fill: '#9fd3ee', stroke: 'none' });
-        s += at({ x: 170, y: 1640, s: 1.7 }, person(staff[0], { ...idle(t, 2), face: 0.35, lookX: 0.5, lookY: shock ? -0.9 : 0.6, mood: shock ? 'surprised' : 'neutral', mouth: shock ? 'gasp' : undefined, wide: shock, legs: false, armL: [-30, -230], armR: 'down', holdL: phone }));
-        s += at({ x: 910, y: 1640, s: 1.7 }, person(staff[1], { ...idle(t, 5), face: -0.35, lookX: -0.5, lookY: t > tC + 0.3 ? -0.9 : 0.6, mood: t > tC + 0.3 ? 'worried' : 'neutral', mouth: t > tC + 0.3 ? 'o' : undefined, legs: false, armR: [30, -230], armL: t > tA ? 'face' : 'down', holdR: phone, sweat: t > tA ? t : 0 }));
+        s += at({ x: 230, y: 1640, s: 1.7 }, person(staff[0], { ...idle(t, 2), face: 0.35, lookX: 0.5, lookY: shock ? -0.9 : 0.6, mood: shock ? 'surprised' : 'neutral', mouth: shock ? 'gasp' : undefined, wide: shock, legs: false, armL: 'chest', armR: 'down' }));
+        s += at({ x: 850, y: 1640, s: 1.7 }, person(staff[1], { ...idle(t, 5), face: -0.35, lookX: -0.5, lookY: t > tC + 0.3 ? -0.9 : 0.6, mood: t > tC + 0.3 ? 'worried' : 'neutral', mouth: t > tC + 0.3 ? 'o' : undefined, legs: false, armR: 'chest', armL: t > tA ? 'face' : 'down', sweat: t > tA ? t : 0 }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.07), fx: 540, fy: 700 }, s);
       },
     });
@@ -88,8 +88,8 @@ export default function (n) {
           armL: lifted ? 'phone' : 'table', armR: spill ? [150, -300] : [104, -200], sweat: t > tOne ? t : 0, tilt: ring ? Math.sin(t * 40) * 2 : 0,
           holdL: lifted ? rect(-20, -60, 40, 110, { r: 14, fill: '#3a3942', sw: 5 }) : '' }));
         s += at({ x: 540, y: 1150 }, execDesk(1040, 360, { top: '#7a5a3a', front: '#5c3a26', inlay: '#3a4a5a' }));
-        s += at({ x: 330, y: 1150 }, nameplate('MICROSOFT', { w: 340, size: 46 }));
-        if (!lifted) s += at({ x: 250, y: 1124, r: ring ? Math.sin(t * 50) * 6 : 0 }, deskPhone({ lifted: 0 }));
+        s += at({ x: 420, y: 1150 }, nameplate('MICROSOFT', { w: 340, size: 46 }));
+        if (!lifted) s += at({ x: 150, y: 1124, r: ring ? Math.sin(t * 50) * 6 : 0 }, deskPhone({ lifted: 0 }));
         // the mug flies on "warning"
         const fly = ramp(t, tWa, tWa + 0.4, ease.out);
         s += at({ x: 820 + fly * 60, y: 1112 - fly * 120, r: fly * 70 }, mug({ color: '#3a6e9e', steam: t }));
@@ -117,11 +117,11 @@ export default function (n) {
         const open = 1 - ramp(t, tQ - 0.15, tQ, ease.in);
         s += at({ x: 270, y: 1240 }, execDoor({ w: 360, h: 700, open, swing: 1, leaf: '#8a9aa8', leafDark: '#6f7f8c', casing: '#5b6a78', light: '#fff2c8' }));
         // he walks from the right toward the door, box in arms, glancing back
-        const x = lerp(820, 380, ramp(t, 0, tQ - 0.1, ease.inOut));
+        const x = keys(t, [[0, 820], [tQ - 0.6, 420], [tQ - 0.12, 275]]), ps = keys(t, [[tQ - 0.6, 1.55], [tQ - 0.12, 1.3]]), pop_ = 1 - ramp(t, tQ - 0.3, tQ - 0.12);
         const walking = t < tQ - 0.15;
-        const pres = person(president, { ...idle(t, 7), face: t < tP ? -0.5 : 0.5, lookX: t < tP ? -0.6 : 0.7, mood: 'determined', mouth: 'flat', stride: walking ? Math.sin(t * 11) * 0.7 : 0, bob: walking ? Math.abs(Math.sin(t * 11)) * -8 : 0,
+        const pres = person(president, { ...idle(t, 7), face: t < tP || t > tQ - 0.6 ? -0.5 : 0.5, lookX: t < tP || t > tQ - 0.6 ? -0.6 : 0.7, mood: 'determined', mouth: 'flat', stride: walking ? Math.sin(t * 11) * 0.7 : 0, bob: walking ? Math.abs(Math.sin(t * 11)) * -8 : 0,
           armL: [-40, -170], armR: [40, -170], holdL: '' });
-        if (t < tQ - 0.02) s += at({ x, y: 1340, s: 1.55 }, pres + at({ x: 0, y: -130 }, boxOfStuff({ w: 170, h: 110, seed: 2 })));
+        if (t < tQ - 0.12) s += at({ x, y: keys(t, [[tQ - 0.6, 1340], [tQ - 0.12, 1290]]), s: ps, op: pop_ }, pres + at({ x: 0, y: -130 }, boxOfStuff({ w: 170, h: 110, seed: 2 })));
         s += lightSpill(360, 200, { open: open * 0.6 }).replace('<path', `<path transform="translate(270 1240)"`);
         // papers flutter when the door slams
         if (t > tQ) for (let k = 0; k < 4; k++) { const u = clamp((t - tQ) / 1.2); s += at({ x: 420 + k * 60 + u * (60 + k * 40), y: 1000 + u * (180 + k * 30) - Math.sin(u * 6 + k) * 30, r: u * (120 + k * 60) }, rect(-30, -38, 60, 76, { fill: '#fffdf6', sw: 4 })); }
@@ -147,7 +147,8 @@ export default function (n) {
         s += at({ x: 300, y: 1160 }, rect(-250, 0, 500, 260, { fill: '#e9e4d8' }) + rect(-270, -20, 540, 30, { fill: '#c9c2b2', r: 6 }) + line(-250, 80, 250, 80, { sw: 4, op: 0.3 }));
         // the CEO walks in from the right
         const x = lerp(1180, 780, ramp(t, 0, tOf, ease.out)), walking = t < tOf - 0.1;
-        const badge = at({ x: 46, y: -232 }, guestBadge({ w: 120, h: 92 }));
+        const flipK = t < tG - 0.12 ? 1 : Math.abs(Math.cos(ramp(t, tG - 0.12, tG + 0.12) * Math.PI));
+        const badge = at({ x: 46, y: -232, sx: Math.max(0.05, flipK), sy: 1 }, t < tG ? guestBadge({ w: 120, h: 92, label: '', color: '#e9e4d8' }) : guestBadge({ w: 120, h: 92 }));
         s += at({ x, y: 1360, s: 1.6 }, person(ceo, { ...idle(t, 1), face: -0.4, lookX: -0.4, lookY: t > tG ? 0.8 : 0, mood: t > tG ? 'smug' : 'neutral', stride: walking ? Math.sin(t * 10) * 0.7 : 0,
           bob: walking ? -Math.abs(Math.sin(t * 10)) * 8 : 0, armL: 'down', armR: 'hip' }) + line(20, -300, 46, -232, { sw: 4, stroke: C.red }) + line(-20, -300, 46, -232, { sw: 4, stroke: C.red }) + badge);
         // push in on the badge on "guest"
@@ -168,9 +169,9 @@ export default function (n) {
       id: 'three', from,
       sfx: [[tN, 'pop', 0.7], [tN + 0.4, 'pop', 0.7], [tA, 'swish'], [tT, 'stamp'], [t3, 'stamp'], [t3 + 0.1, 'ding', 0.5]],
       render(t, ctx) {
-        let s = officeRoom({ wall: '#cfd7d0', wall2: '#c1cbc3', floor: '#8a7a6a', floorY: 1240 });
+        let s = officeRoom({ wall: '#7f8c96', wall2: '#76838d', floor: '#5c4e44', floorY: 1240 }) + `<circle cx="860" cy="1000" r="260" fill="#ffe9a8" opacity="0.28" filter="url(#glow)"/>`;
         const head = (cfg, seed, mood) => at({ x: 0, y: 190, s: 0.55 }, person(cfg, { ...idle(t, seed), mood: mood || 'happy', legs: false }));
-        const P = [[200, 440, ceo, 1, 'happy', tN], [540, 420, interimA, 3, 'neutral', tN + 0.4], [880, 440, interimB, 5, 'surprised', tA]];
+        const P = [[200, 510, ceo, 1, 'happy', tN], [540, 490, interimA, 3, 'neutral', tN + 0.4], [880, 510, interimB, 5, 'surprised', tA]];
         P.forEach(([x, y, cfg, seed, mood, t0], i) => {
           const k = pop(t, t0, 0.3), stamped = [tN + 0.4 > tT ? 0 : 0, 0, 0];
           if (k > 0) s += at({ x, y, s: k, r: (i - 1) * 3 }, portrait(head(cfg, seed, mood), { w: 230, h: 250, bg: ['#c7cde0', '#e3cfc0', '#e6dcb8'][i], num: (i === 2 ? t > t3 : t > tT + (i === 0 ? -0.25 : 0)) ? String(i + 1) : '' }));
@@ -178,7 +179,7 @@ export default function (n) {
         // the chair and desk; the new interim CEO spins into the chair on "another"
         const sit = ramp(t, tA - 0.05, tA + 0.35, ease.back);
         s += at({ x: 540, y: 1240 }, execChair({ top: 520 }));
-        if (sit > 0) s += at({ x: lerp(1300, 540, clamp(sit)), y: 1260, s: 1.5 }, person(interimB, { ...idle(t, 5), face: -0.1, lookX: t > t3 ? -0.6 : 0, lookY: t > t3 ? -0.8 : 0, mood: t > tT ? 'worried' : 'surprised', legs: false, armL: 'table', armR: 'table', sweat: t > t3 ? t : 0 }));
+        if (sit > 0) s += at({ x: lerp(1300, 540, clamp(sit)), y: 1290, s: 1.4 }, person(interimB, { ...idle(t, 5), face: -0.1, lookX: t > t3 ? -0.6 : 0, lookY: t > t3 ? -0.8 : 0, mood: t > tT ? 'worried' : 'surprised', legs: false, armL: 'table', armR: 'table', sweat: t > t3 ? t : 0 }));
         s += at({ x: 540, y: 1150 }, execDesk(980, 360, { top: '#6e3f26', front: '#5a311d' }));
         s += at({ x: 540, y: 1150 }, nameplate('CEO', { w: 220, size: 52 }));
         s += at({ x: 860, y: 1104 }, deskLamp({ on: 1 }));
@@ -199,13 +200,13 @@ export default function (n) {
         for (let x = -40; x < W + 80; x += 160) s += rect(x, -100, 70, 1340, { fill: '#c5cfda', stroke: 'none' });
         s += rect(-100, 1240, W + 200, H, { fill: '#7d8a99', stroke: 'none' }) + rect(-100, 1218, W + 200, 28, { fill: '#9aa6b2' });
         const open = ramp(t, tM - 0.1, tM + 0.4, ease.out);
-        s += at({ x: 760, y: 1240 }, execDoor({ w: 380, h: 700, open, swing: -1, sign: 'MICROSOFT', leaf: '#3a6e9e', leafDark: '#2c4a78', casing: '#23395e', signFill: '#fbf8f0', signInk: '#2c4a78' }));
-        s += lightSpill(380, 260, { open }).replace('<path', `<path transform="translate(760 1240)"`);
+        s += at({ x: 650, y: 1240 }, execDoor({ w: 380, h: 700, open, swing: -1, sign: 'MICROSOFT', leaf: '#3a6e9e', leafDark: '#2c4a78', casing: '#23395e', signFill: '#fbf8f0', signInk: '#2c4a78' }));
+        s += lightSpill(380, 260, { open }).replace('<path', `<path transform="translate(650 1240)"`);
         // carpet unrolls from the door toward the CEO
         const cp = ramp(t, tH - 0.15, tH + 0.5, ease.out);
-        if (cp > 0) s += at({ x: 700, y: 1290 }, redCarpet(cp, { len: 520, w0: 300, w1: 240 }));
+        if (cp > 0) s += at({ x: 600, y: 1290 }, redCarpet(cp, { len: 420, w0: 300, w1: 240 }));
         // the executive steps out and gestures
-        if (open > 0.3) s += at({ x: 780, y: 1260, s: 1.45 }, person(msExec, { ...idle(t, 4), face: -0.5, lookX: -0.8, mood: 'happy', mouth: t > tH ? 'grin' : 'smile', armL: t > tH ? 'out' : 'wave', armR: 'hip', talk: t > tM && t < tH ? talk(t, 2) : 0 }));
+        if (open > 0.3) s += at({ x: 700, y: 1260, s: 1.45 }, person(msExec, { ...idle(t, 4), face: -0.5, lookX: -0.8, mood: 'happy', mouth: t > tH ? 'grin' : 'smile', armL: t > tH ? 'out' : 'wave', armR: 'hip', talk: t > tM && t < tH ? talk(t, 2) : 0 }));
         // the CEO on the left, still with his guest badge, looks over and smiles
         s += at({ x: 200, y: 1380, s: 1.55 }, person(ceo, { ...idle(t, 1), face: 0.4, lookX: 0.8, mood: t > tA ? 'happy' : 'surprised', mouth: t > tA ? 'grin' : undefined, armL: 'down', armR: t > tA ? 'chin' : 'down' }) + at({ x: 46, y: -232 }, guestBadge({ w: 120, h: 92 })) + line(20, -300, 46, -232, { sw: 4, stroke: C.red }) + line(-20, -300, 46, -232, { sw: 4, stroke: C.red }));
         if (t > tA) for (const [dx, dy, r, ph] of [[-120, -640, 26, 0], [120, -600, 20, 1.3]]) s += at({ x: 200 + dx, y: 1380 + dy, s: pop(t, tA + ph * 0.1) }, sparkle(r));
@@ -223,7 +224,7 @@ export default function (n) {
       id: 'letter', from,
       sfx: [[tL, 'scribble', 0.8], [tB, 'pop', 0.6], [tQ, 'thud', 0.8], [tQ + 0.1, 'cheer', 0.4]],
       render(t, ctx) {
-        let s = officeRoom({ wall: '#e9e2d0', wall2: '#ddd5c1', floor: '#9c8f7c', floorY: 1240 });
+        let s = officeRoom({ wall: '#f0d9b5', wall2: '#e8cda5', floor: '#8a7a6a', floorY: 1240 });
         s += rect(150, 230, 780, 820, { fill: '#c9a477', r: 10 }) + rect(170, 250, 740, 780, { fill: '#b98f62', stroke: 'none' });
         s += at({ x: 540, y: 640, r: -1.5 }, bigLetter({ w: 560, h: 720, p: ramp(t, tL - 0.2, tQ + 0.2, ease.linear) }));
         const boxes = t > tQ;
@@ -281,7 +282,6 @@ export default function (n) {
         s += at({ x: 840, y: 1104 }, mug({ color: '#c06a45', steam: t }));
         // thought cloud replaying the rocket chair
         const ck = pop(t, tR + 0.1, 0.35);
-        if (ck > 0) s += at({ x: 330, y: 420, s: ck }, '' + `<g>${''}</g>` + thoughtCloudSvg(t));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.07), fx: 540, fy: 800 }, s);
       },
     });
@@ -296,7 +296,7 @@ export default function (n) {
       id: 'back', from,
       sfx: [[tF, 'tick', 0.8], [tBk, 'whoosh', 0.6], [tBk + 0.1, 'cheer', 0.9], [tBk + 0.1, 'splash', 0.3]],
       render(t, ctx) {
-        let s = officeRoom({ wall: '#e9e2d0', wall2: '#ddd5c1', floor: '#9c8f7c', floorY: 1240 });
+        let s = officeRoom({ wall: '#cfe3ea', wall2: '#c2d8e0', floor: '#9aa3ad', floorY: 1240 });
         // calendar on the wall flips 1 -> 5 quickly up to "five"
         const day = Math.min(5, 1 + Math.floor(ramp(t, 0, tF, ease.linear) * 4.99));
         const fl = (ramp(t, 0, tF, ease.linear) * 4.99) % 1;
@@ -325,6 +325,6 @@ export default function (n) {
   function thoughtCloudSvg(t) {
     // a small rocket chair flying up inside a cloud
     const y = -((t * 120) % 60);
-    return thoughtCloud(170, 120, { tx: 180, ty: 330 }) + at({ x: 0, y: 20 + y, s: 0.55 }, rect(-90, -160, 180, 220, { fill: '#2c2b35', r: 40 }) + path('M-60,60 Q-40,160 -20,60 Z M20,60 Q40,160 60,60 Z', { fill: C.orange, sw: 5 }));
+    return thoughtCloud(170, 120, { tx: 180, ty: 330 }) + at({ x: 0, y: 40 + y, s: 0.7 }, rect(-90, -160, 180, 220, { fill: '#2c2b35', r: 40 }) + path('M-60,60 Q-40,160 -20,60 Z M20,60 Q40,160 60,60 Z', { fill: C.orange, sw: 5 }));
   }
 }

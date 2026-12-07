@@ -41,15 +41,15 @@ export function mainTile(st = {}) {
   const M = CALL.main, { w, h } = M, t = st.t ?? 0;
   const [d, id] = clipRect(0, 0, w, h, 18);
   // hotel room at night: dusky wall, a window onto city lights, a floor lamp, a framed print
-  let r = rect(0, 0, w, h, { fill: '#6d6a86', stroke: 'none' }) + flat(`M0,${h * 0.84} H${w} V${h} H0 Z`, '#57546e');
+  let r = rect(0, 0, w, h, { fill: '#b9a98f', stroke: 'none' }) + flat(`M0,${h * 0.84} H${w} V${h} H0 Z`, '#9c8b72');
   const [dw, idw] = clipRect(560, 60, 300, 380, 6);
-  r += rect(548, 48, 324, 404, { fill: '#cfc8b4', r: 8, sw: 6 }) + dw + at({ clip: idw }, rect(560, 60, 300, 380, { fill: '#232a48', stroke: 'none' }) +
-    circle(800, 120, 26, { fill: '#f4ecd8', sw: 4 }) + circle(812, 112, 22, { fill: '#232a48', stroke: 'none' }) + at({ x: 540, y: 440 }, skyline(360, 300, { seed: 9, far: '#3a4268', near: '#2c3354', lit: '#ffd98a', unlit: 'rgba(0,0,0,0.25)', tower: false, litShare: 0.5 })));
+  r += rect(548, 48, 324, 404, { fill: '#cfc8b4', r: 8, sw: 6 }) + dw + at({ clip: idw }, rect(560, 60, 300, 380, { fill: '#a9d6ee', stroke: 'none' }) +
+    circle(800, 120, 30, { fill: '#ffe08a', sw: 4 }) + at({ x: 540, y: 440 }, skyline(360, 300, { seed: 9, far: '#b9c3d6', near: '#8f9ab3', lit: '#e9eef5', unlit: 'rgba(28,27,34,0.2)', tower: false, litShare: 0.3 })));
   r += rect(554, 54, 312, 392, { r: 6, sw: 6 }) + line(710, 60, 710, 440, { sw: 8, stroke: '#cfc8b4' }) + line(710, 60, 710, 440, { sw: 3 });
   r += rect(530, 30, 40, 450, { fill: '#8a3a4a', r: 6, sw: 5 }) + rect(850, 30, 40, 450, { fill: '#8a3a4a', r: 6, sw: 5 });
   r += rect(60, 70, 150, 120, { fill: '#e9e2d2', r: 4, sw: 6 }) + rect(76, 86, 118, 88, { fill: '#7fb0c9', sw: 4 }) + path('M76,160 L110,120 L136,146 L156,128 L194,170 L194,174 L76,174 Z', { fill: '#4f8a3a', sw: 4 });
   // floor lamp glow
-  r += `<circle cx="120" cy="300" r="140" fill="#ffd98a" opacity="0.28" filter="url(#glow)"/>` + line(120, 330, 120, h, { sw: 8 }) + path('M70,330 L170,330 L150,262 L90,262 Z', { fill: '#f4e3b0', sw: 6 });
+  r += line(120, 330, 120, h, { sw: 8 }) + path('M70,330 L170,330 L150,262 L90,262 Z', { fill: '#f4e3b0', sw: 6 });
   const lift = st.lift || 0, pres = st.present ?? 1;
   if (pres > 0) {
     const cx = w / 2 - 20, fy = h + 215 - lift;

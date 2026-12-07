@@ -23,3 +23,7 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 - Checked: the five lessons from nvidia-h20-no-backdoors (commits 09016ef, 36549b0, dbed5d4) are on `main`.
 - Note on anthropic-claude-held-back: "change hook to 'Anthropic could have beaten ChatGPT to launch. It chose not to.'" (was "Anthropic finished its first chatbot months before ChatGPT existed."). Lesson: hooks name who decides and frame the decision as a tension (what was within reach, then the surprising choice), not a flat fact; two short sentences are fine. Merged with the earlier "Trump's rules" hook lesson into one rule. In `CLAUDE.md`, `ideas/IDEA_BOARD.md` (Hooks) and `docs/SCRIPTING.md`.
 - No dropped ideas yet, so no "Ideas:" lessons.
+
+## 2026-12-07 (chat, about the board's ideas)
+- "The ideas in the board have weak hooks and I don't like the ideas. Include more recent things that happened and put more shocking hooks." Lesson: refills are mostly events of the last two or three years, mostly AI, chips and big tech with power, money and politics; hooks open on the most extreme true fact as a clash or reversal. Written in `CLAUDE.md` ("Ideas:" line), `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill step 3). A new batch of recent ideas was researched the same day and ranked above the older ones.
+

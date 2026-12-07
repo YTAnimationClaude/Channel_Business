@@ -130,3 +130,12 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - Video descriptions are short (2026-12-06, nvidia-h20-no-backdoors: the owner asked to remove the "Sources:" list and the
   "Not affiliated with the companies mentioned. Dialogue is dramatised" line): one sentence of story, a blank line, the
   hashtags. Sources live only in the video's `SOURCES.md`. `docs/CHANNEL.md` and `ideas/AUTOMATION.md` (build step 4).
+- Ideas: the owner wants recent stories and shocking hooks (2026-12-07, chat: "The ideas in the board have weak hooks
+  and I don't like the ideas. Include more recent things that happened and put more shocking hooks"). What the owner
+  has kept and made so far is mostly AI, chips and big tech (Nvidia, OpenAI, Anthropic, SpaceX), with power, money and
+  politics in the story. So a refill is mostly events of the last two or three years (firings, bans, lawsuits,
+  collapses, record deals, government fights), with at most a quarter older classics, and never a gentle origin
+  story ("X started as a Y") unless the hook is truly startling. Every hook must make a stranger stop: the
+  biggest true number or the most extreme true act, the famous name first, stated as a clash or a reversal
+  ("X fired its founder. Eleven days later it begged him back."). True wording always; shock comes from the
+  fact, never from exaggeration. `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill).

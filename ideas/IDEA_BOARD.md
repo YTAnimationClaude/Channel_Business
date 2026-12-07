@@ -66,6 +66,12 @@ then the surprising decision ("Anthropic could have beaten ChatGPT to launch. It
 finished its first chatbot months before ChatGPT existed."). Two short sentences are fine. Naming the leader or
 the famous rival behind the decision is good where true ("Trump's rules", not "America's rules").
 
+**Shocking, and true (owner, 2026-12-07).** A hook has to make a stranger stop scrolling. Open on the most extreme
+true fact of the story: the biggest number, the firing, the ban, the collapse, the betrayal. Put the famous name
+first and state it as a clash or a reversal ("OpenAI fired its CEO. Five days later, 700 employees threatened to
+quit."). No gentle scene-setting ("In 1993, three engineers..."), no flat facts without tension. The shock comes
+from the fact itself, never from exaggeration, and an accusation stays an accusation.
+
 ## Rules for every session
 
 - **Writes need the version.** Read an idea first and pass its `version` as `if_version` on every `update`.

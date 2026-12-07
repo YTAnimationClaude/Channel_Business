@@ -278,6 +278,9 @@ Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run i
    finance; older industrial giants and international brands), about 20 candidates each. Give each the taste
    notes, the full list of what exists, `docs/CHANNEL.md`, `docs/SCRIPTING.md` and "What makes an idea fit this
    channel" and "Hooks" from `ideas/IDEA_BOARD.md`. Each returns every field of `IDEA_BOARD.md`.
+   Owner, 2026-12-07: at least three quarters of every refill are events of the last two or three years
+   (search the news for them: firings, bans, lawsuits, collapses, record deals, fights with governments), mostly
+   AI, chips and big tech; hooks follow "Shocking, and true" in `ideas/IDEA_BOARD.md`.
 4. **Pick and check**: merge, remove repeats, check each finalist's key fact against its source, keep the best
    `count` (default 50), ranked.
 5. Write them with `batch` (`op: "set"`, `status: "new"`, `added`, `added_by: "Sketchy Business · new ideas

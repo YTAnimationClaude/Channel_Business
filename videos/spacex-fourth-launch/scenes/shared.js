@@ -4,7 +4,7 @@
 import { C, INK, at, path, line, rect, circle, ellipse, flat, clamp, lerp, wob } from '../../../engine/core.js';
 import { person, idle } from '../../../engine/character.js';
 import { islandSet, beachFront } from '../props/sets.js';
-import { falcon, launchStand, launchTower, smoke, burst } from '../props/rocket.js';
+import { falcon, stage1, stage2, launchStand, launchTower, smoke, burst, flame } from '../props/rocket.js';
 import { orbitArc, redX } from '../props/extras.js';
 import { musk, crew } from '../cast.js';
 
@@ -26,10 +26,21 @@ export function sample(pts, n) {
 
 // three failed flight paths (frame coords): points with an age for puff size; end = where it failed
 export const TRAILS = [
-  { pts: [[700, 990], [692, 900], [676, 830], [646, 786], [606, 784], [578, 812]], end: [568, 824] },                         // fell back
-  { pts: [[700, 990], [650, 890], [590, 780], [520, 690], [452, 620], [400, 586], [366, 588]], end: [352, 590] },            // wobbled out
-  { pts: [[700, 990], [742, 880], [790, 760], [836, 650], [870, 560], [892, 490]], end: [900, 470] },                         // stages bumped
+  { pts: [[700, 990], [692, 900], [676, 830], [646, 786], [606, 784], [578, 812]], end: [560, 800], rot: 150, xo: [-70, -40] },                         // fell back
+  { pts: [[700, 990], [650, 890], [590, 780], [520, 690], [452, 620], [400, 586], [366, 588]], end: [340, 590], rot: 240, xo: [-10, -85] },            // wobbled out
+  { pts: [[700, 990], [742, 880], [790, 760], [836, 650], [870, 560], [892, 490]], end: [900, 460], rot: 160, xo: [-80, -10] },                         // stages bumped
 ];
+
+// a small failed rocket at the end of a trail: tumbling, nose down, with a dark puff behind it
+export function brokenRocket(x, y, rot, k = 1, c = 0, i = 0) {
+  // two halves of a rocket bent apart at the break, a dark puff and a little fire at the break
+  const r = rot + Math.sin(c * 2 + i) * 4, sc = 0.24 * k;
+  let body = at({ x: 0, y: 0, r: 12 }, at({ y: 260 }, stage1({ t: c, label: false })));          // lower half hangs below the break
+  body += at({ x: 0, y: -40, r: -14 }, stage2({ t: c, nozzleShow: false }));                      // upper half above it
+  let s = at({ x, y, s: sc, r }, body);
+  s += at({ x, y }, circle(0, 0, 30 * k, { fill: '#5b5a60', sw: 6 }) + circle(-20 * k, -12 * k, 18 * k, { fill: '#6d6b72', sw: 5 }) + at({ s: 0.5 * k }, flame(0.8, c + i, { w: 90, len: -150 })));
+  return s;
+}
 
 // st: { clock, xs: [k1,k2,k3] scale of each cross (default 1), orbitP, orbitGlow, mood, look, puff (extra pulse per trail) }
 export function poster(st = {}) {
@@ -43,10 +54,12 @@ export function poster(st = {}) {
   TRAILS.forEach((tr, i) => {
     const sp = sample(tr.pts, 16), n = sp.length;
     s += smoke(sp.map(([x, y], j) => [x, y, 1 - j / (n - 1)]), { r0: 14, r1: 36, color: '#fbf1e0', shade: 'rgba(120,70,60,0.18)', seed: 3 + i * 9, t: c });
+  });
+  TRAILS.forEach((tr, i) => {
     const pk = (st.puff && st.puff[i]) || 0;
-    s += at({ x: tr.end[0], y: tr.end[1], s: 1 + 0.25 * pk }, circle(0, 0, 44, { fill: '#5b5a60', sw: 6 }) + circle(-26, -18, 26, { fill: '#6d6b72', sw: 5 }) + circle(24, 14, 22, { fill: '#4b4a52', sw: 5 }));
+    s += brokenRocket(tr.end[0], tr.end[1], tr.rot, 1.2 + 0.25 * pk, c, i);
     const xk = st.xs ? st.xs[i] : 1;
-    if (xk > 0) s += at({ x: tr.end[0] + 6, y: tr.end[1] + 4, s: xk, r: -6 + i * 5 }, redX(74, 1, { sw: 16 }));
+    if (xk > 0) s += at({ x: tr.end[0] + tr.xo[0], y: tr.end[1] + tr.xo[1], s: xk, r: -6 + i * 5 }, redX(58, 1, { sw: 14 }));
   });
   // the fourth rocket on the pad
   s += at({ x: padX, y: padY - 6, s: rs }, launchTower({ h: 1120, x: 150 }) + launchStand());
@@ -89,7 +102,7 @@ export function controlShot(st = {}) {
   s += at({ x: 420, y: 1216 }, deskMonitor({ w: 170, h: 120, content: circle(0, 0, 30, { stroke: '#7be36a', sw: 5 }) }));
   // Musk standing on the right, three-quarter view, watching the screen
   const mk = { ...idle(t, 1), face: -0.4, lookX: -0.6, lookY: -0.5, mood: 'worried', armL: 'chin', armR: 'hip', ...(st.mk || {}) };
-  s += at({ x: 900, y: 1430 + (r === 'cheer' ? bob : 0), s: 1.4 }, person(musk, mk));
+  s += at({ x: 840, y: 1400 + (r === 'cheer' ? bob : 0), s: 1.4 }, person(musk, mk));
   if (r === 'cheer' && st.cheerT !== undefined) s += at({ x: 540, y: 500 }, confettiBurst(st.cheerT, { n: 50, seed: 3, speed: 1300 }));
   return s;
 }

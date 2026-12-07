@@ -9,7 +9,7 @@ import { islandSet, beachFront } from './props/sets.js';
 import { falcon, smoke, launchStand, launchTower } from './props/rocket.js';
 import { orbitArc, redX, contractDoc } from './props/extras.js';
 import { sparkle } from '../../engine/props/stagecraft.js';
-import { TRAILS, sample, PO } from './scenes/shared.js';
+import { TRAILS, sample, PO, brokenRocket } from './scenes/shared.js';
 import { musk, nasaMan } from './cast.js';
 
 export function thumbnail() {
@@ -20,8 +20,8 @@ export function thumbnail() {
   TRAILS.forEach((tr, i) => {
     const sp = sample(tr.pts, 16), n = sp.length;
     s += smoke(sp.map(([x, y], j) => [x, y, 1 - j / (n - 1)]), { r0: 14, r1: 36, color: '#fbf1e0', shade: 'rgba(120,70,60,0.18)', seed: 3 + i * 9 });
-    s += at({ x: tr.end[0], y: tr.end[1] }, circle(0, 0, 44, { fill: '#5b5a60', sw: 6 }) + circle(-26, -18, 26, { fill: '#6d6b72', sw: 5 }));
-    s += at({ x: tr.end[0] + 6, y: tr.end[1] + 4, s: 1.25, r: -6 + i * 5 }, redX(74, 1, { sw: 16 }));
+    s += brokenRocket(tr.end[0], tr.end[1], tr.rot, 1.3, 0.5, i);
+    s += at({ x: tr.end[0] + tr.xo[0], y: tr.end[1] + tr.xo[1], s: 1.2, r: -6 + i * 5 }, redX(58, 1, { sw: 14 }));
   });
   // the fourth rocket climbing on its flame, big, in the middle
   s += at({ x: padX, y: padY - 6, s: PO.rs }, launchTower({ h: 1120, x: 150, arms: 0 }) + launchStand());

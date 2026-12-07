@@ -60,15 +60,15 @@ export default function (n) {
         s += orbitArc(ocx, ocy, orr, -Math.PI * 0.72, -Math.PI * 0.28, { sw: 10 + 4 * og, color: og > 0 ? '#ffd84a' : '#fff2b0', dash: og > 0 ? '1 0' : '6 30' });
         // the stack rises from below; the first stage drops away on "one"
         const rise = ramp(t, 0, tO, ease.out);
-        const tip = lerp(1500, 600, rise);                       // where the top of stage 2 is heading (the orbit line)
+        const tip = lerp(1150, 600, rise), bx = lerp(820, 560, ramp(t, 0, tO, ease.inOut));                       // where the top of stage 2 is heading (the orbit line)
         const sc = 0.62;
         const s2y = tip + (ROCKET.s2 + ROCKET.nose) * sc;
         const sepT = Math.max(0, t - t1);
         const s1y = s2y + STAGE_GAP * sc + 30 * sc + sepT * sepT * 420 + sepT * 80;
         // gentle turn along the orbit at the end
         const turn = ramp(t, tO - 0.2, ctx.dur, ease.inOut) * 50;
-        s += at({ x: 540 - (t > t1 ? sepT * 30 : 0), y: s1y, s: sc, r: t > t1 ? -sepT * 14 : 0 }, stage1({ t, flame: t < t1 ? 1 : 0 }));
-        s += at({ x: 540 + turn * 2, y: s2y, s: sc, r: turn }, stage2({ t, nozzleShow: t > t1, flame: t > t2 - 0.05 ? (t > tO + 0.6 ? 0.3 : 1) : 0 }));
+        s += at({ x: bx - (t > t1 ? sepT * 30 : 0), y: s1y, s: sc, r: t > t1 ? -sepT * 14 : 0 }, stage1({ t, flame: t < t1 ? 1 : 0 }));
+        s += at({ x: bx + turn * 2, y: s2y, s: sc, r: turn }, stage2({ t, nozzleShow: t > t1, flame: t > t2 - 0.05 ? (t > tO + 0.6 ? 0.3 : 1) : 0 }));
         if (og > 0) for (const [dx, dy, r, ph] of [[-200, -60, 40, 0], [190, -110, 30, 1.6], [260, 60, 24, 3]]) s += at({ x: 540 + dx, y: 600 + dy, s: og * (0.8 + 0.2 * Math.sin(t * 6 + ph)) }, sparkle(r, {}));
         return zcam({ zoom: tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear), fx: 540, fy: 820 }, s);
       },
@@ -139,7 +139,7 @@ export default function (n) {
         s += rays(540, 760, 0, 1500, 18, '#ffe08a', t * 6, 1);
         const dk = ramp(t, tB - 0.2, tB, ease.in);
         const hit = t > tB;
-        s += at({ x: 320, y: 1500, s: 1.9 }, person(musk, { ...idle(t, 1), legs: false, face: 0.35, lookX: 0.7, lookY: -0.2, mood: hit ? 'happy' : 'surprised', mouth: hit ? 'grin' : 'o', talk: t > tC + 0.3 ? talk(t, 2) : 0, armL: hit ? 'cheer' : 'down', armR: hit ? 'cheer' : 'down', blush: hit }));
+        s += at({ x: 320, y: 1500, s: 1.9 }, person(musk, { ...idle(t, 1), legs: false, face: 0.35, lookX: 0.7, lookY: -0.2, mood: hit ? 'happy' : 'surprised', mouth: hit ? 'grin' : 'o', talk: t > tC + 0.3 ? talk(t, 2) : 0, armL: hit ? 'cheer' : 'down', armR: hit ? [95, -368] : 'down', blush: hit }));
         // the contract drops in from above
         s += at({ x: 740, y: lerp(-500, 760, dk), r: lerp(-20, 5, dk), s: hit ? 1 + 0.06 * Math.sin(clamp((t - tB) / 0.3) * Math.PI) : 1 }, contractDoc({ w: 480, h: 500, title: 'NASA CONTRACT', amount: '$1.6 BILLION', sig: ramp(t, tB + 0.3, tB + 0.9), seal: pop(t, tB + 0.1, 0.3) }));
         const bk = pop(t, tC + 0.3, 0.3);
@@ -184,7 +184,8 @@ export default function (n) {
       id: 'loop', from,
       sfx: [[0.1, 'whoosh', 0.4]],
       render(t, ctx) {
-        const end = ctx.dur - 1 / 30;
+        const end = ctx.dur - 0.12;
+        if (t >= end) return poster({ clock: 0 });
         const zoom = tween(t, 0, end, 1.14, 1.0, ease.inOut);
         return zcam({ zoom, fx: 540, fy: 820 }, poster({ clock: t - end }));
       },

@@ -30,15 +30,15 @@ export default function (n) {
         let s = spaceSet({ t, earthY, rot: t * 30 });
         // the blue sky fades away over the space picture
         s += rect(-300, -300, W + 600, H + 600, { fill: mixHex('#9fd6ee', '#171b30', p), stroke: 'none', op: 1 - p });
-        if (p < 0.8) for (const [cx, cy, sp] of [[200, 600, 1], [800, 900, 1.3], [400, 1250, 0.8]]) s += at({ x: cx, y: cy + t * 500 * sp, s: 1.2, op: 1 - p }, path('M-110,20 C-130,-20 -80,-50 -50,-34 C-40,-70 30,-74 44,-36 C80,-56 130,-20 104,20 Z', { fill: '#fbf8f0', sw: 6 }));
+        if (p < 0.8) for (const [cx, cy, sp] of [[200, 600, 1], [800, 900, 1.3], [400, 1250, 0.8]]) s += at({ x: cx, y: cy + t * 900 * sp, s: 1.2, op: 1 - p }, path('M-110,20 C-130,-20 -80,-50 -50,-34 C-40,-70 30,-74 44,-36 C80,-56 130,-20 104,20 Z', { fill: '#fbf8f0', sw: 6 }));
         s += orbitArc(540, 2600, 2150, -Math.PI * 0.68, -Math.PI * 0.32, { p: ramp(t, tS, tS + 0.5), op: ramp(t, tS, tS + 0.3) });
         // rocket climbing from below to the middle
-        const ry = lerp(1700, 1080, ramp(t, 0, tS + 0.3, ease.out));
+        const ry = lerp(1190, 1000, ramp(t, 0, tS + 0.3, ease.out)), rx = lerp(800, 600, ramp(t, 0, tS + 0.6, ease.inOut));
         const sep = t > tSep ? (t - tSep) * 300 : 0;
         const s1y = ry + (t > tSep ? (t - tSep) * (t - tSep) * 500 : 0);
-        s += at({ x: 540, y: s1y, s: 0.6 }, stage1({ t, flame: t < tSep ? 1 : 0 }));
-        s += at({ x: 540, y: ry - STAGE_GAP * 0.6, s: 0.6 }, stage2({ t, flame: t > tSep + 0.15 ? 1 : 0, nozzleShow: t > tSep }));
-        if (t < tSep) s += riseLines(540, ry + 120, 1, 4, 220);
+        s += at({ x: rx, y: s1y, s: 0.6 }, stage1({ t, flame: t < tSep ? 1 : 0 }));
+        s += at({ x: rx, y: ry - STAGE_GAP * 0.6, s: 0.6 }, stage2({ t, flame: t > tSep + 0.15 ? 1 : 0, nozzleShow: t > tSep }));
+        if (t < tSep) s += riseLines(rx, ry + 120, 1, 4, 220);
         return zcam({ zoom: 1.0 + 0.04 * p, fx: 540, fy: 900 }, s);
       },
     });
@@ -236,7 +236,7 @@ export default function (n) {
         const ang = lerp(-90, 0, up) + (up >= 1 ? 0 : 0);
         const px = 560, py = 1100, rs = 0.56;
         s += at({ x: px, y: py, s: rs }, launchStand() + launchTower({ h: 1100, x: 170, arms: ramp(t, tSt + 0.4, tSt + 0.8) }));
-        s += at({ x: px - 60 * rs, y: py - 130 * rs, r: ang }, at({ x: 60 * rs, y: 0, s: rs }, rect(-70, -900, 20, 900, { fill: C.red, sw: 5 }) + at({ y: -66 }, falcon({ t }))));
+        s += at({ x: px - 60 * rs, y: py - 130 * rs, r: ang }, at({ x: 60 * rs, y: 0, s: rs }, rect(-70, -900, 20, 900, { fill: C.red, sw: 5 }) + at({ y: -66 }, falcon({ t, label: ang > -45 }))));
         s += at({ x: px - 60 * rs, y: py - 130 * rs }, circle(0, 0, 14, { fill: C.grey3, sw: 5 }));
         // a crew member watching from the beach, waving at the end
         s += at({ x: 170, y: 1260, s: 0.9 }, person(crew[1], { ...idle(t, 6), face: 0.6, lookX: 0.8, lookY: -0.5, mood: up >= 1 ? 'happy' : 'neutral', armL: 'hip', armR: up >= 1 ? 'wave' : 'chin' }));

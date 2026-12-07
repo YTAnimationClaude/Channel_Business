@@ -50,16 +50,16 @@ export default function (n) {
         // scaffold
         const sx = 470;
         let sc = '';
-        for (const y of [1180, 900, 620]) sc += rect(sx - 110, y - 20, 220, 22, { fill: C.yellow, sw: 6 });
-        sc += line(sx - 100, 1180, sx - 100, 560, { sw: 9 }) + line(sx + 100, 1180, sx + 100, 560, { sw: 9 });
-        for (const y of [1060, 780]) sc += line(sx - 100, y + 100, sx + 100, y - 100, { sw: 5, op: 0.7 }) + line(sx + 100, y + 100, sx - 100, y - 100, { sw: 5, op: 0.7 });
+        for (const y of [1290, 1010, 730]) sc += rect(sx - 110, y - 20, 220, 22, { fill: C.yellow, sw: 6 });
+        sc += line(sx - 100, 1290, sx - 100, 670, { sw: 9 }) + line(sx + 100, 1290, sx + 100, 670, { sw: 9 });
+        for (const y of [1170, 890]) sc += line(sx - 100, y + 100, sx + 100, y - 100, { sw: 5, op: 0.7 }) + line(sx + 100, y + 100, sx - 100, y - 100, { sw: 5, op: 0.7 });
         s += sc;
         // crew on the scaffold: one welding the rocket (top), one with a clipboard (middle)
         const cheer = t > tS + 0.1;
-        s += at({ x: sx + 30, y: 600, s: 0.8 }, person(crew[0], { ...idle(t, 2), face: 0.6, lookX: cheer ? 0.2 : 0.9, mood: cheer ? 'happy' : 'determined', armL: cheer ? 'cheer' : 'hip', armR: cheer ? 'cheer' : [170, -250] }));
-        s += at({ x: sx - 20, y: 880, s: 0.8 }, person(crew[3], { ...idle(t, 4), face: 0.3, lookX: 0.6, lookY: -0.3, mood: cheer ? 'happy' : 'neutral', armL: 'chest', armR: cheer ? 'up' : 'chin' }));
+        s += at({ x: sx + 30, y: 710, s: 0.8 }, person(crew[0], { ...idle(t, 2), face: 0.6, lookX: cheer ? 0.2 : 0.9, mood: cheer ? 'happy' : 'determined', armL: cheer ? 'cheer' : 'hip', armR: cheer ? 'cheer' : [170, -250] }));
+        s += at({ x: sx - 20, y: 990, s: 0.8 }, person(crew[3], { ...idle(t, 4), face: 0.3, lookX: 0.6, lookY: -0.3, mood: cheer ? 'happy' : 'neutral', armL: 'chest', armR: cheer ? 'up' : 'chin' }));
         // welding sparks at the rocket skin (stop when they cheer)
-        if (!cheer) for (let i = 0; i < 7; i++) { const ph = (t * 3 + i / 7) % 1, a = -1.2 + i * 0.5; s += circle(670 + Math.cos(a) * 80 * ph, 360 + Math.sin(a) * 40 * ph + 120 * ph * ph, 6 * (1 - ph) + 2, { fill: C.yellow, stroke: 'none' }); }
+        if (!cheer) for (let i = 0; i < 7; i++) { const ph = (t * 3 + i / 7) % 1, a = -1.2 + i * 0.5; s += circle(670 + Math.cos(a) * 80 * ph, 470 + Math.sin(a) * 40 * ph + 120 * ph * ph, 6 * (1 - ph) + 2, { fill: C.yellow, stroke: 'none' }); }
         // Musk steps in from the left on "Elon" and presents the rocket
         const tin = ramp(t, tE - 0.3, tE + 0.15, ease.out);
         const mx = lerp(-200, 230, tin);

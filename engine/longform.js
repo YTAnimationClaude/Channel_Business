@@ -6,7 +6,7 @@ import { W, H, INK, FONT, esc, ramp, ease, typed, rect, text } from './core.js';
 // Handwritten subtitle for a spoken line of dialogue. Centre-bottom by default; pass y for another height.
 export function subtitle(str, o = {}) {
   if (!str) return '';
-  const size = o.size || 62, y = o.y ?? H - 120, x = o.x ?? W / 2, max = o.maxChars || 58;
+  const size = o.size || 84, y = o.y ?? H - 110, x = o.x ?? W / 2, max = o.maxChars || 46;
   const words = String(str).split(' '), rows = ['']; // wrap on words
   for (const w of words) { if ((rows[rows.length - 1] + ' ' + w).trim().length > max) rows.push(w); else rows[rows.length - 1] = (rows[rows.length - 1] + ' ' + w).trim(); }
   const lh = size * 1.08, y0 = y - (rows.length - 1) * lh;

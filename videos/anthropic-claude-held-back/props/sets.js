@@ -4,6 +4,7 @@
 import { W, H, C, INK, path, rect, circle, ellipse, line, poly, text, textBlock, flat, at, clipRect, lerp, rnd, clamp, wob } from '../../../engine/core.js';
 import { bigWindow, plant, wallClock, hangingLamp, whiteboard } from '../../../engine/props/office.js';
 import { tone } from '../../../engine/character.js';
+import { anthropicPlaque, openaiSign, openaiBadge } from './logos.js';
 
 const X0 = -260, XW = W + 520;        // overscan for camera moves
 export const CLAY = '#d27a52', CLAYD = '#a95a3a', CREAM = '#f3e9d6';
@@ -91,7 +92,7 @@ export function launchButton({ press = 0, glow = 0, cover = 0 } = {}) {
 // ---------------------------------------------------------------------------------------------------------
 // The small 2022 office of the new company: warm cream walls, a wide window onto San Francisco hills with
 // painted houses and fog, a whiteboard, shelf, plant, clock, a closet door on the right (door 0..1 open).
-export function officeSet({ t = 0, floorY = 1260, door = 0, doorX = 930, winX = 470, winY = 600, winW = 620, winH = 470, dusk = 0, clock = true, board = true } = {}) {
+export function officeSet({ t = 0, floorY = 1260, door = 0, doorX = 930, winX = 470, winY = 600, winW = 620, winH = 470, dusk = 0, clock = true, board = true, logo = null } = {}) {
   let s = rect(X0, -300, XW, floorY + 300, { fill: '#e9dcc4', stroke: 'none' });
   // wallpaper pinstripes
   for (let x = -240; x < W + 260; x += 64) s += rect(x, -300, 6, floorY + 300, { fill: 'rgba(160,110,70,0.07)', stroke: 'none' });
@@ -104,6 +105,7 @@ export function officeSet({ t = 0, floorY = 1260, door = 0, doorX = 930, winX = 
   // whiteboard with diagrams (no words) above left
   if (board) s += at({ x: -40, y: 560 }, whiteboardDiagram(300, 230));
   if (clock) s += at({ x: winX + winW / 2 + 150, y: 400 }, wallClock(t, { r: 66 }));
+  if (logo) s += at({ x: logo.x, y: logo.y, s: logo.s || 1 }, anthropicPlaque());
   // closet door on the right
   if (doorX !== null) s += at({ x: doorX, y: floorY }, closetDoor({ open: door }));
   // skirting and floor
@@ -184,7 +186,7 @@ export function cityHills({ w = 620, h = 470, t = 0, dusk = 0 } = {}) {
 // The street: on the left a tall glass tower (the old employer, no sign), on the right the little brick shopfront
 // of the new company. floorY = pavement line. kiosk 0..1: a glowing kiosk slides out at the tower's door.
 // shopX = shop centre, towerX = tower centre. shutter 0..1 closes the shop window. lit 0..1 tower windows glow.
-export function streetSet({ t = 0, floorY = 1250, towerX = 300, shopX = 820, shutter = 0, night = 0, shopInside = '' } = {}) {
+export function streetSet({ t = 0, floorY = 1250, towerX = 300, shopX = 820, shutter = 0, night = 0, shopInside = '', towerLogo = true } = {}) {
   const sky = night ? '#2e3560' : '#bfe3f2';
   let s = rect(X0, -300, XW, floorY + 300, { fill: sky, stroke: 'none' });
   if (!night) for (const [cx, cy, sc, sp] of [[180, 180, 1, 8], [880, 120, 1.2, 5]]) {
@@ -208,6 +210,7 @@ export function streetSet({ t = 0, floorY = 1250, towerX = 300, shopX = 820, shu
   s += rect(towerX - 150, floorY - 300, 300, 300, { fill: night ? '#2f4256' : '#6f93a8' });
   s += rect(towerX - 130, floorY - 270, 120, 270, { fill: night ? '#ffe6a0' : '#bfe3f2', sw: 5 }) + rect(towerX + 10, floorY - 270, 120, 270, { fill: night ? '#ffe6a0' : '#bfe3f2', sw: 5 });
   s += rect(towerX - 190, floorY - 330, 380, 40, { fill: C.grey5, r: 6 });
+  if (towerLogo) s += at({ x: towerX, y: floorY - 470 }, openaiSign());
   // the shop: two storeys of brick
   const sw_ = 440, sx = shopX - sw_ / 2, top = floorY - 760;
   s += rect(sx, top, sw_, 760, { fill: '#c46a4a' });
@@ -268,6 +271,7 @@ export function chatKiosk({ p = 1, t = 0, glow = 1 } = {}) {
     k += rect(right ? 130 - w_ : -130, -596 + i * 64, w_, 42, { fill: right ? '#cfe0e6' : '#9fdcbf', r: 18, sw: 4, op });
   }
   k += flat('M-130,-610 L-90,-610 L-130,-480 Z', '#fff', 0.4);
+  k += at({ y: -655 }, openaiBadge(68));
   s += at({ y }, k);
   return s;
 }

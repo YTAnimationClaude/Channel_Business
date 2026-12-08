@@ -8,9 +8,10 @@ import { poster, P } from './shared.js';
 import { officeSet, streetSet, chatBot, closetDoor, seasonCalendar, raceToCliff, whiteboardDiagram, plantPot, CLAY, CREAM } from '../props/sets.js';
 import { zcam, shopSign, shield, clipboard, magnifier } from '../props/more.js';
 import { dario, daniela, team } from '../cast.js';
+import { anthropicLogo } from '../props/logos.js';
 
 export const SHOP = { floorY: 1250, towerX: 270, shopX: 830 };
-export const signAt = (k = 1) => k > 0 ? at({ x: SHOP.shopX, y: SHOP.floorY - 760 + 288, s: k }, shopSign('ANTHROPIC', { w: 390, h: 76, size: 54 })) : '';
+export const signAt = (k = 1) => k > 0 ? at({ x: SHOP.shopX, y: SHOP.floorY - 760 + 288, s: k }, shopSign('ANTHROPIC', { w: 420, h: 80, size: 54 })) : '';
 
 export default function (n) {
   const out = [];
@@ -81,7 +82,7 @@ export default function (n) {
         // big whiteboard
         const BX = 540, BY = 520;
         s += at({ x: BX, y: BY }, rect(-300, -210, 600, 420, { fill: '#fbfaf5', r: 8 }) + rect(-310, 210, 620, 20, { fill: C.grey3, r: 6, sw: 5 }));
-        s += at({ x: BX, y: BY }, path('M-260,-150 h100 M-260,-115 h70', { sw: 6, stroke: C.blue, op: 0.6 }) + path('M160,130 l30,-40 l25,25 l35,-60', { sw: 6, stroke: C.red, op: 0.6 }));
+        s += at({ x: BX, y: BY }, at({ x: -150, y: -140 }, anthropicLogo(34)) + path('M160,130 l30,-40 l25,25 l35,-60', { sw: 6, stroke: C.red, op: 0.6 }));
         const sp = ramp(t, tFo, tSa + 0.35, ease.linear);
         if (sp > 0) s += at({ x: BX, y: BY - 10, s: 1.25 + 0.12 * Math.sin(clamp((t - tSa) / 0.35) * Math.PI) }, shield(sp, {}));
         if (t > tSa + 0.2) for (const [dx, dy, r] of [[-190, -130, 26], [190, -110, 20], [180, 120, 16]]) s += at({ x: BX + dx, y: BY + dy, s: pop(t, tSa + 0.2) }, sparkle(r, {}));

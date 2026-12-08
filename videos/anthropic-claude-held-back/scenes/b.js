@@ -55,7 +55,7 @@ export default function (n) {
       sfx: [[tMi - 0.2, 'rise', 0.5], [tMi + 0.35, 'cash', 0.8], [tFi, 'tick', 0.6], [tFi + 0.1, 'tick', 0.5], [tFi + 0.2, 'tick', 0.5], [tFi + 0.3, 'tick', 0.5], [tFi + 0.4, 'ding', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        let s = streetSet({ t, floorY: 1120, towerX: 540, shopX: 1500 });
+        let s = streetSet({ t, floorY: 1120, towerX: 540, shopX: 1500, towerLogo: false });
         s += rays(540, 700, 240, 1000, 16, '#fff6c8', t * 0.3, 0.25);
         // the queue: three rows of people, back rows smaller
         const row = (y, sc, n0, seed) => {

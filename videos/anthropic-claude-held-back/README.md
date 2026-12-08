@@ -7,6 +7,7 @@ release it; ChatGPT launched on 30 November 2022; Claude reached its first users
 - `cast.js` Dario and Daniela Amodei as loose caricatures, generic team, crowd and TV host.
 - `props/sets.js` the chatbot on its cart, launch button, 2022 office, street with the tower and the little shop,
   chat kiosk, season calendar, race-to-the-cliff thought. `props/more.js` shield, clipboard, newspaper, winged bills,
-  fireworks, balance, studio, exchange hall, bell, blossom tree.
+  fireworks, balance, studio, exchange hall, bell, blossom tree. `props/logos.js` the Anthropic and OpenAI logos redrawn by hand
+  (owner, 2026-12-08): shop sign, OpenAI tower sign, ChatGPT kiosk badge, office plaque, whiteboard.
 - `scenes/a.js` shots 1-9, `scenes/b.js` shots 10-18, `scenes/shared.js` the poster used by the first and last shot.
 - `thumbnail.js` the custom thumbnail (`--entry thumbnail.js --stills 0`).

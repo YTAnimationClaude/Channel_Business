@@ -2,6 +2,7 @@
 // fireworks, balance scale, studio and exchange-floor sets, the bell. Origins are named in each comment.
 import { W, H, C, INK, path, rect, circle, ellipse, line, poly, text, flat, at, cam, clipRect, lerp, clamp, rnd, wob, ease, ramp, rays } from '../../../engine/core.js';
 import { CLAY, CREAM } from './sets.js';
+import { anthropicLogo } from './logos.js';
 
 const X0 = -260, XW = W + 520;
 
@@ -11,7 +12,7 @@ export const zcam = (o, ...kids) => cam({ zoom: o.zoom, fx: o.fx, fy: o.fy, rot:
 // Hand-lettered shop sign board. Origin = centre.
 export function shopSign(str = 'ANTHROPIC', { w = 380, h = 74, size = 52 } = {}) {
   return rect(-w / 2 + 8, -h / 2 + 8, w, h, { fill: 'rgba(0,0,0,0.25)', stroke: 'none', r: 10 }) + rect(-w / 2, -h / 2, w, h, { fill: CREAM, r: 10 }) +
-    rect(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, { stroke: CLAY, sw: 4, r: 6 }) + text(str, 0, size * 0.36, { size, font: 'print', fill: INK, weight: 700, ls: 4 });
+    rect(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, { stroke: CLAY, sw: 4, r: 6 }) + at({ x: 6 }, anthropicLogo(size * 0.82));
 }
 
 // Safety shield with a tick, drawn by p 0..1 (outline first, then fill and tick). Origin = centre, ~ 240 tall.

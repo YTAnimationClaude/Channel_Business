@@ -16,8 +16,8 @@ const SPLIT = 730;
 export function thumbnail() {
   const [d1, c1] = clipRect(-300, -300, SPLIT + 300, H + 600), [d2, c2] = clipRect(SPLIT, -300, 900, H + 600);
   let s = d1 + d2;
-  s += at({ clip: c1 }, officeSet({ t: 0.3, floorY: 1300, doorX: null, winX: 300, winY: 560, winW: 440, winH: 420, clock: false, board: false }));
-  let right = streetSet({ t: 0.3, floorY: 1300, towerX: 900, shopX: 2000, night: 1 });
+  s += at({ clip: c1 }, officeSet({ t: 0.3, floorY: 1300, doorX: null, winX: 300, winY: 560, winW: 440, winH: 420, clock: false, board: false, logo: { x: 622, y: 380, s: 0.85 } }));
+  let right = streetSet({ t: 0.3, floorY: 1300, towerX: 900, shopX: 2000, night: 1, towerLogo: false });
   right += rays(900, 820, 200, 900, 16, '#bff0d8', 0.2, 0.3);
   right += at({ x: 930, y: 1330, s: 1.0 }, chatKiosk({ p: 1, t: 1.2, glow: 1 }));
   crowd.slice(0, 5).forEach((cfg, i) => {

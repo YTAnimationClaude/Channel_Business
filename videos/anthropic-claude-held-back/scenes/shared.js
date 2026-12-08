@@ -12,7 +12,7 @@ export const P = { floorY: 1262, dx: 230, dy: 1345, ds: 1.62, bx: 482, by: 1302,
 export function poster(st = {}) {
   const c = st.clock ?? 0, reach = st.reach ?? 1;
   const { floorY, dx, dy, ds, bx, by, botX, botY } = P;
-  let s = officeSet({ t: c, floorY, doorX: null, winX: 470, winY: 600, winW: 600, winH: 460 });
+  let s = officeSet({ t: c, floorY, doorX: null, winX: 470, winY: 600, winW: 600, winH: 460, clock: false, logo: { x: 925, y: 430 } });
   s += at({ x: 960, y: floorY + 8 }, plantPot(1.25, c));
   // the chatbot, beaming
   s += at({ x: botX, y: botY }, chatBot({ t: c, glow: st.glow ?? 0.9, face: st.face || 'happy', look: st.look ?? -0.6, bounce: st.bounce || 0 }));

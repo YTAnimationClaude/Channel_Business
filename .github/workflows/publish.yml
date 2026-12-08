@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ["videos/*/post.json"]
   schedule:
-    - cron: "23 */6 * * *"   # catches a thumbnail YouTube had not finished processing, and failed uploads
+    - cron: "23 */2 * * *"   # catches a thumbnail YouTube had not finished processing, and uploads held by YouTube's daily limit (every 2 hours since 2026-12-08)
   workflow_dispatch:
     inputs:
       mode:

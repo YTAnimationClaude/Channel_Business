@@ -87,6 +87,7 @@ on the artifact). What the owner decided for it:
   `UCM3EHLarim54A89t2Qwi8Nw` (`publish/config.json`); its keys are this repository's GitHub secrets. Open: (d)
   posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
   the setup session asked the owner whether to keep them).
+- **One video per slot, always (owner, 2026-12-08: "every channel to occupy the slots, always 1 slot per video"):** every slot holds exactly one video and every video takes exactly one slot. The publishing hub refuses to upload a second video on a slot another video holds (`youtube.slot_conflict` in its `published.json`); give that video the next free slot. A video held by YouTube's daily upload limit keeps its slot (the hub tries again every 2 hours, earliest slot first) and is held for the next free slot if its slot passes, never released late in a burst.
 
 ## Learned from the owner's feedback
 

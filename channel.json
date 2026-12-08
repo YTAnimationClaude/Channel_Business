@@ -6,7 +6,7 @@
   "eleven": {
     "voice_id": "bIHbv24MWmeRgasZH58o",
     "voice_name": "Will",
-    "tap_is_consent": false,
+    "tap_is_consent": true,
     "model": "eleven_v4",
     "max_seconds": 53,
     "max_tempo": 1.12

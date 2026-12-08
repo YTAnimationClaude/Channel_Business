@@ -27,3 +27,6 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 ## 2026-12-07 (chat, about the board's ideas)
 - "The ideas in the board have weak hooks and I don't like the ideas. Include more recent things that happened and put more shocking hooks." Lesson: refills are mostly events of the last two or three years, mostly AI, chips and big tech with power, money and politics; hooks open on the most extreme true fact as a clash or reversal. Written in `CLAUDE.md` ("Ideas:" line), `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill step 3). A new batch of recent ideas was researched the same day and ranked above the older ones.
 
+
+## 2026-12-08 (anthropic-claude-held-back, voice review)
+- "add the anthropic and open ai logos wherever you see fit". Lesson: the story's companies show their real logos, redrawn by hand in our ink style where they tell whose place or product it is; replaces the first brief's "no real logos". Written in `CLAUDE.md`, `docs/STYLE.md` (Lettering), `docs/SCENE-BRIEF.md`, `ideas/IDEA_BOARD.md`. Applied in the video: shop sign, OpenAI tower sign and kiosk badge, office plaque in the poster frame, whiteboard, thumbnail.

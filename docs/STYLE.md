@@ -3,7 +3,7 @@
 The look comes from studying the two videos in `reference/`: flat 2D cartoons with thick dark outlines,
 round-headed characters with line limbs, drawn sets with real furniture and props, hand-lettered signs and bubbles, and limited
 but constant motion. Everything here is our own artwork, drawn in code. Nothing is traced or copied from
-the references, and no real logos are reproduced.
+the references. Company logos are redrawn by hand in our style where they tell who is who (see Lettering).
 
 ## The frame (1080 x 1920, 30 fps)
 
@@ -56,7 +56,12 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   script) in yellow. The owner asked for straight captions in a uniform font; the engine does this.
 - In-picture lettering (signs, documents, labels, name tags): Patrick Hand (`font: 'print'`), capitals
   for signs. Speech bubbles: Caveat bold (`bubble()`). Stamps and big numbers: Permanent Marker (`font: 'marker'`).
-- Company names are hand-lettered in our fonts. We do not redraw trademarked logos or mascots.
+- Company names are hand-lettered in our fonts. **Company logos** (the owner, 2026-12-08, anthropic-claude-held-back: "add the
+  anthropic and open ai logos wherever you see fit"): the story's companies show their real logos, redrawn by hand in
+  `INK` outline in the video's `props/logos.js` (simplified shapes, never a copied image file), where they tell the viewer
+  whose place or product it is: the sign on the company's building or shop, the badge on its product, a plaque on its
+  office wall, a whiteboard corner. One logo per company per shot is plenty; never as the channel's own branding, never
+  implying a company endorses the video. Mascots and characters stay out.
 - **Little text in the picture** (the owner, 2026-12-06: "remove extra unnecessary text" such as "FOR CHINA",
   "OCT 2023", "TOO LATE"). The captions already carry every spoken word, so the picture does not repeat them: no
   date tags, no name or place tags with arrows, no floating labels or stamps that echo the caption. Show years,
@@ -80,5 +85,5 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
 
 ## What we avoid
 
-Photos, stock footage, real logos, copied characters, gradients and glossy effects, tiny text, static
+Photos, stock footage, copied logo files, copied characters, gradients and glossy effects, tiny text, static
 slides, more than one idea per shot, anything important under the caption band or the Shorts UI.

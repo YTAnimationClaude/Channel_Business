@@ -30,3 +30,7 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 
 ## 2026-12-08 (anthropic-claude-held-back, voice review)
 - "add the anthropic and open ai logos wherever you see fit". Lesson: the story's companies show their real logos, redrawn by hand in our ink style where they tell whose place or product it is; replaces the first brief's "no real logos". Written in `CLAUDE.md`, `docs/STYLE.md` (Lettering), `docs/SCENE-BRIEF.md`, `ideas/IDEA_BOARD.md`. Applied in the video: shop sign, OpenAI tower sign and kiosk badge, office plaque in the poster frame, whiteboard, thumbnail.
+
+## 2026-12-08 (samsung-phone-bonfire, Request changes at voice review)
+- "change the sound of the broken phones to something else." Lesson: broken or dying gadgets sound like `crunch` (smashed) or `fizzle` (dying), never the plain `thud` or the sad-trombone `fail`. New sound effects in `tools/audio.py`; written in `CLAUDE.md` and `docs/ENGINE.md`.
+- "the writing on the headbands at 0:25 is not fully on the headband, fix it." Lesson: lettering on a band, sign or screen is centred inside its shape with a margin and clipped to it, checked at full size in every pose. Written in `CLAUDE.md` and `docs/STYLE.md` (Lettering).

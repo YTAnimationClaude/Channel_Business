@@ -141,4 +141,11 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   ("X fired its founder. Eleven days later it begged him back."). True wording always; shock comes from the
   fact, never from exaggeration. `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill).
 - **Company logos in the picture (2026-12-08, anthropic-claude-held-back: "add the anthropic and open ai logos wherever you see fit"):** this replaces the first brief's "no real logos". The story's companies show their real logos, redrawn by hand in `INK` outline in `videos/<slug>/props/logos.js`, where they tell whose place or product it is (the company's building or shop sign, the badge on its product, a plaque on its office wall), about one per company per shot, never as the channel's branding or implying endorsement. The first frame shows the main company's logo when it fits. `docs/STYLE.md`, Lettering.
+- **Lettering sits fully on its band, sign or screen (2026-12-08, samsung-phone-bonfire: "the writing on the headbands at 0:25 is
+  not fully on the headband"):** centred inside the shape with a margin, clipped to it, checked at full size in every pose.
+  `docs/STYLE.md`, Lettering.
+- **Broken phones and gadgets get a sound of their own (2026-12-08, samsung-phone-bonfire: "change the sound of the broken
+  phones to something else"):** a smashed device uses `crunch` (plastic crack and flying bits), a dying one `fizzle`
+  (crackle, buzz, falling beep); not the plain `thud` or the sad-trombone `fail`. Both are new defaults in `tools/audio.py`
+  (`docs/ENGINE.md`).
 - **No stutter when a new sentence starts (2026-12-08, owner on Glass Gearbox and Map Says So: "when the voice starts a new phrase, it says the first letter of the new word, like a stutter"):** no short piece of a word may be left alone before a pause. Silence is added or cut only inside the real quiet between words, found from the sound, never at the voice service's word times (they run up to 0.1 s late), and a line is never voiced with the next line's text as context (ElevenLabs `next_text`). Code default: `tools/stray_check.py`, run by `tools/build.sh` right after the narration, stops the build when it hears one; fix it by re-cutting the same take from the history (free), never a new take.

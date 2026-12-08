@@ -69,6 +69,10 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   down). Keep lettering only where the picture cannot be read without it: the story's key document or screen
   (a blog post title, a stamped letter), the key amount once, a chart title, the name on the product itself.
 - Text on screen must be readable on a phone: nothing important under 40 px.
+- **Lettering sits fully on what carries it** (owner, 2026-12-08, samsung-phone-bonfire: "the writing on the headbands
+  ... is not fully on the headband"). Writing on a band, sash, sign, screen or label is centred inside its shape with a
+  margin on every side, and clipped to the shape (`clipPath`) so no letter hangs off an edge, also when the face turns,
+  the head tilts or the camera pushes in. Check every such still at full size.
 
 ## Motion
 

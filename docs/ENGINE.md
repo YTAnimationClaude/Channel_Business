@@ -65,7 +65,9 @@ export default ({ script, timings }) => {
   `n.word('L3', 'triangles')` = when that word starts, `n.wordEnd(...)`. Time everything from these, never from
   hard-coded seconds, so a new voice take keeps the picture in sync.
 - Captions are drawn by the engine on top of every scene (set `captions: false` on a scene to hide them).
-- `sfx` names: `pop whoosh swish tick type ding cash thud stamp boom rise fail ring scribble splash cheer sparkle`.
+- `sfx` names: `pop whoosh swish tick type ding cash thud stamp boom rise fail ring scribble splash cheer sparkle crunch fizzle`.
+  Broken or faulty gadgets sound like `crunch` (smashed: plastic crack and bits) or `fizzle` (dying: crackle, buzz, falling beep),
+  not a plain `thud` or the sad-trombone `fail` (owner, 2026-12-08).
 
 ## Props
 

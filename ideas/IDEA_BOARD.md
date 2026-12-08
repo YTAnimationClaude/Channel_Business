@@ -52,7 +52,7 @@ sends it through `revising` and back.
 One turning point of one famous company: a near-death moment, a lucky break, a bet-the-company gamble or a
 strange origin (`docs/CHANNEL.md`, `docs/SCRIPTING.md`). The company is one a general US audience knows by name.
 The story has a real number or date, a payoff that can be held for the end, pictures that can be drawn with bean
-characters and drawn sets (no real logos, no footage), and a reputable source. Prefer dated milestones over
+characters and drawn sets (logos redrawn by hand, no footage), and a reputable source. Prefer dated milestones over
 present-tense superlatives. The research step of the `build` job verifies every claim again and writes
 `SOURCES.md`; an idea's `source_url` is the starting point, not the proof.
 

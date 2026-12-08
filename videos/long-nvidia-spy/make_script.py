@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Writes script.json for the long-form video from the readable table below (speaker | caption text | optional say)."""
+import json, re
+VOICES = {"N": "am_michael", "OFFICIAL": "am_onyx", "SALES": "am_puck", "ANALYST": "af_bella", "CLERK": "am_eric",
+          "INSPECTOR": "bm_george", "MANAGER": "am_adam", "HUANG": "am_fenrir", "DIRECTOR": "bf_emma", "DIRECTOR2": "bm_lewis",
+          "SENATOR": "af_sarah", "SENATOR2": "am_liam", "AGENT1": "am_adam", "AGENT2": "bf_emma", "LAWYER": "am_eric"}
+S = []   # (chapter, speaker, text, say)
+def ch(name): S.append(("#", name, "", ""))
+def n(text, say=""): S.append(("", "N", text, say))
+def d(who, text, say=""): S.append(("", who, text, say))
+
+ch("cold")
+n("In one year, Nvidia billed twenty-three billion dollars of chips to one tiny island.")
+n("Almost none of those chips ever went there.")
+n("On that island, one small customer grew ninety times in a single year.")
+n("Washington wanted to know where its chips really went. Newspapers said one of its executives was tied to Chinese spies.")
+n("And before anyone could prove it... Nvidia lost its founder. For eleven days.")
+
+ch("wall")
+n("To understand any of this, start in 2022.", "To understand any of this, start in twenty twenty-two.")
+n("That year, America decided its best A.I. chips were too powerful to sell to China. So it built a wall.")
+d("OFFICIAL", "Effective today, your most advanced chips need a licence to go to China.")
+d("SALES", "How many licences are you handing out?")
+d("OFFICIAL", "Think of a small number. Now think smaller.")
+n("For Nvidia, China had been one of its biggest markets. Now the front door was locked.")
+n("So Nvidia did what engineers do. It built a slower chip that slipped just under the limit. Washington lowered the limit. Nvidia built another one.")
+n("It was a polite game of cat and mouse, played with lawyers. But somewhere else, a rougher game had started.")
+n("But a wall only works if you know where all the gates are. And these chips had a problem.")
+n("They were worth more than gold... and they fit in a suitcase.")
+n("One server full of them could cost more than a house. And in China, the demand had not gone anywhere.")
+
+ch("island")
+n("Which brings us to Singapore.")
+n("In fiscal 2023, Nvidia billed about two billion dollars to customers with a Singapore address.", "In fiscal twenty twenty-three, Nvidia billed about two billion dollars to customers with a Singapore address.")
+n("A year later, almost seven billion. A year after that... twenty-three point seven billion. Eighteen percent of everything Nvidia sold.")
+d("ANALYST", "That's a lot of chips for an island of six million people.")
+d("CLERK", "Oh, the chips don't go there.")
+d("ANALYST", "Where do they go?")
+d("CLERK", "Elsewhere.")
+d("ANALYST", "Could you be more specific?")
+d("CLERK", "It's in the filing. Page fifty-something.")
+n("And it was. Nvidia's own report said the products were almost always shipped elsewhere. Less than two percent ever landed in Singapore.")
+n("The explanation was boring, and mostly true. Big companies like to send their invoices through Singapore. The chips go to data centers all over the world.")
+n("But if you wanted to hide one tree... you could not ask for a better forest.")
+
+ch("smugglers")
+n("Because by now, people were getting caught.")
+n("The trick was almost always the same. Order the servers for a data center somewhere friendly. Fill in the paperwork. Wait for the boxes to land.")
+d("CLERK", "Final destination?")
+d("MANAGER", "Malaysia. Definitely Malaysia.")
+d("CLERK", "And after Malaysia?")
+d("MANAGER", "Why would there be an after?")
+n("Then the boxes moved again.")
+n("In Singapore, police charged men with lying about where their servers were going.")
+n("In Texas, a businessman pleaded guilty to exporting a hundred and sixty million dollars of Nvidia chips. Prosecutors said the labels had been peeled off... and replaced with a brand that did not exist.")
+n("In Florida, four men were charged with routing chips to China through Malaysia and Thailand.")
+n("In New York, prosecutors charged a co-founder of a server maker over two and a half billion dollars of machines. He pleaded not guilty.")
+n("Six investigations. Seventeen people charged. And through all of it, Nvidia's position stayed the same.")
+d("HUANG", "There's no evidence of any A.I. chip diversion.")
+n("Jensen Huang said that in May of 2025. Remember it.", "Jensen Huang said that in May of twenty twenty-five. Remember it.")
+
+ch("customer")
+n("Now meet the customer.")
+n("Megaspeed began life in Singapore as a branch of a Chinese video game company. In 2023 it got a new name. That November, it got a new owner.", "Megaspeed began life in Singapore as a branch of a Chinese video game company. In twenty twenty-three it got a new name. That November, it got a new owner.")
+n("And days later... it became an official Nvidia cloud partner.")
+n("Its big customer, according to several reports, was a unit of Alibaba. A Chinese tech giant, renting American chips that sat in Malaysia.")
+n("And here is the strange part. At the time, that could be perfectly legal. The rules watched where a chip was shipped. They said far less about who could use it from the other side of a cable.")
+n("So was Megaspeed a smuggler? Or just a very large loophole? That is still the question.")
+n("Then it started buying. In a single year its assets grew ninety times, to almost three billion dollars.")
+n("Customs records later analysed by Bloomberg showed at least four point six billion dollars of Nvidia hardware. More than a hundred and thirty thousand chips.")
+n("In 2024, according to The New York Times, an American inspector flew to one of its sites in Malaysia.", "In twenty twenty-four, according to The New York Times, an American inspector flew to one of its sites in Malaysia.")
+d("INSPECTOR", "Busy place?")
+d("MANAGER", "Extremely busy.")
+d("INSPECTOR", "These boxes are still taped shut.")
+d("MANAGER", "We are extremely busy... getting ready to open them.")
+n("Megaspeed says it runs a legitimate and lawful business. Nvidia said its own staff visited, more than once, and found no evidence of diversion.")
+d("HUANG", "We counted every one.")
+n("But in June 2025, Nvidia quietly put Megaspeed on its no-sell list. And the Justice Department opened a criminal investigation.", "But in June twenty twenty-five, Nvidia quietly put Megaspeed on its no-sell list. And the Justice Department opened a criminal investigation.")
+n("For a year, that was the whole story. A strange customer. An open case. No charges.")
+n("Then, in October 2026, the story stopped being about boxes.", "Then, in October twenty twenty-six, the story stopped being about boxes.")
+
+ch("spy")
+n("Newspapers reported that American officials suspected a former Megaspeed executive of ties to Chinese intelligence.")
+n("And that she had been in a personal relationship with Nvidia's chief executive. He later admitted it.")
+n("Here is what matters. She has not been charged with any crime. And the people paid to know... could not agree.")
+d("AGENT1", "Our read: nothing here shows she is an agent.")
+d("AGENT2", "Our read: we have concerns.")
+d("AGENT1", "That's not the same thing.")
+d("AGENT2", "No. It is not.")
+n("Singapore said it found too little evidence to charge her with anything, and had never investigated her for spying.")
+n("China called the reports groundless. And the Attorney General of the United States said this.")
+d("LAWYER", "I don't even know that she is a spy.")
+n("The Treasury Secretary went further. He said it did not matter to him whether she was a spy at all. His question was a different one.")
+d("OFFICIAL", "Did Nvidia know their client?")
+n("So nobody could prove there was a spy. But by then, it no longer mattered. The damage had started.")
+
+ch("eleven")
+n("November eighth. Jensen Huang apologises to his employees. The board hires outside lawyers.")
+n("The next day, a hundred and ninety billion dollars of Nvidia's value is gone.")
+n("November twelfth. Nvidia announces that the man who founded it at a diner table, thirty-three years earlier, has resigned.")
+d("DIRECTOR", "The board does not intend to reinstate him.")
+n("The finance chief takes over. Washington passes new rules. Regulators start asking about the books.")
+n("And the stock has its worst week since 2008.", "And the stock has its worst week since two thousand and eight.")
+d("DIRECTOR2", "The phone is ringing.")
+d("DIRECTOR", "Who is it?")
+d("DIRECTOR2", "Everyone.")
+n("Investors. Customers. And, by his own account, the President of the United States, who said he convinced them.")
+n("On November twenty-second, eleven days after accepting his resignation, the same board voted to bring him back. Unanimously.")
+n("It said senior government officials had assured it his return posed no national security risk.")
+n("The next morning, Nvidia rose thirty-one percent. About nine hundred and fifty billion dollars in a single day. The biggest one-day gain any American company had ever had.")
+
+ch("hearing")
+n("But getting the job back was the easy part. Ten days later, he was under oath.")
+d("SENATOR", "You lied to the public, and you lied to your investors.")
+d("SENATOR2", "I don't believe a single word that you say.")
+n("Then came the question from the very beginning. Were Nvidia's chips being smuggled?")
+n("Eighteen months earlier, his answer had been: there's no evidence. This time, it was different.")
+d("HUANG", "Regretfully, I do believe that computers are being smuggled with our chips in it.")
+n("Senators had one more question. Nvidia had just changed how it reports its sales. The Singapore line, the twenty-three billion, had disappeared from its reports. They wanted to know why.")
+n("Even Singapore's prime minister had something to say. The chips Megaspeed bought, he said, did not even enter Singapore.")
+n("He said he took full responsibility for his mistakes. He also said he still did not believe Megaspeed had diverted anything.")
+d("HUANG", "We're learning about these Megaspeed-affiliated companies in real time.")
+n("Washington did not wait to find out. It put Megaspeed on its trade blacklist, and ordered licences for advanced chips headed to Singapore, Malaysia, and three other countries.")
+n("Nvidia delayed a financial filing and admitted weaknesses in its own controls. The government says the company itself is not accused of any crime.")
+n("And this week, prosecutors charged a man they say moved Nvidia servers to China on behalf of Megaspeed. Those are allegations. Megaspeed itself has not been charged.")
+
+ch("end")
+n("So, after all of it. Was there a spy? Nobody has proved it.")
+n("Did the chips reach China? Nobody has proved that either. Not yet.")
+n("The investigations are still open. The Commerce Secretary is due before the Senate next. More names may follow.")
+n("What we do know is how Jensen Huang himself explained it.")
+d("HUANG", "It is nearly impossible for a chip company to understand the end users several layers down the supply chain.")
+n("Twenty-three billion dollars. One tiny island. One small customer.")
+n("And the only thing anyone has proved so far... is that nobody checked.")
+
+lines, chap, k = [], "", 0
+for c, who, text, say in S:
+    if c == "#": chap, k = who, 0; continue
+    k += 1
+    line = {"id": f"{chap}{k:02d}", "speaker": who, "text": text}
+    if say: line["say"] = say
+    if who != "N": line["voice"] = VOICES[who]; line["speed"] = 1.0
+    line["gap"] = 0.34 if who != "N" else 0.28
+    lines.append(line)
+# breathing room: a beat at the end of every chapter, and room for the title card after the cold open
+for i, l in enumerate(lines):
+    if i + 1 == len(lines) or lines[i + 1]["id"][:-2] != l["id"][:-2]: l["gap"] = 1.1
+    if l["id"] == "cold05": l["gap"] = 4.4
+script = {"title": "Nvidia, Singapore and the Spy Nobody Can Prove", "format": "wide", "captions": False, "voice": "am_michael", "speed": 1.08, "lines": lines}
+json.dump(script, open(__file__.rsplit("/", 1)[0] + "/script.json", "w"), indent=1, ensure_ascii=False)
+words = sum(len(l["text"].split()) for l in lines)
+print(len(lines), "lines,", words, "words;", sum(1 for l in lines if l["speaker"] != "N"), "dialogue lines")

@@ -1,0 +1,721 @@
+{
+ "title": "Nvidia, Singapore and the Spy Nobody Can Prove",
+ "format": "wide",
+ "captions": false,
+ "voice": "am_michael",
+ "speed": 1.08,
+ "lines": [
+  {
+   "id": "cold01",
+   "speaker": "N",
+   "text": "In one year, Nvidia billed twenty-three billion dollars of chips to one tiny island.",
+   "gap": 0.28
+  },
+  {
+   "id": "cold02",
+   "speaker": "N",
+   "text": "Almost none of those chips ever went there.",
+   "gap": 0.28
+  },
+  {
+   "id": "cold03",
+   "speaker": "N",
+   "text": "On that island, one small customer grew ninety times in a single year.",
+   "gap": 0.28
+  },
+  {
+   "id": "cold04",
+   "speaker": "N",
+   "text": "Washington wanted to know where its chips really went. Newspapers said one of its executives was tied to Chinese spies.",
+   "gap": 0.28
+  },
+  {
+   "id": "cold05",
+   "speaker": "N",
+   "text": "And before anyone could prove it... Nvidia lost its founder. For eleven days.",
+   "gap": 4.4
+  },
+  {
+   "id": "wall01",
+   "speaker": "N",
+   "text": "To understand any of this, start in 2022.",
+   "say": "To understand any of this, start in twenty twenty-two.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall02",
+   "speaker": "N",
+   "text": "That year, America decided its best A.I. chips were too powerful to sell to China. So it built a wall.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall03",
+   "speaker": "OFFICIAL",
+   "text": "Effective today, your most advanced chips need a licence to go to China.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "wall04",
+   "speaker": "SALES",
+   "text": "How many licences are you handing out?",
+   "voice": "am_puck",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "wall05",
+   "speaker": "OFFICIAL",
+   "text": "Think of a small number. Now think smaller.",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "wall06",
+   "speaker": "N",
+   "text": "For Nvidia, China had been one of its biggest markets. Now the front door was locked.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall07",
+   "speaker": "N",
+   "text": "So Nvidia did what engineers do. It built a slower chip that slipped just under the limit. Washington lowered the limit. Nvidia built another one.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall08",
+   "speaker": "N",
+   "text": "It was a polite game of cat and mouse, played with lawyers. But somewhere else, a rougher game had started.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall09",
+   "speaker": "N",
+   "text": "But a wall only works if you know where all the gates are. And these chips had a problem.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall10",
+   "speaker": "N",
+   "text": "They were worth more than gold... and they fit in a suitcase.",
+   "gap": 0.28
+  },
+  {
+   "id": "wall11",
+   "speaker": "N",
+   "text": "One server full of them could cost more than a house. And in China, the demand had not gone anywhere.",
+   "gap": 1.1
+  },
+  {
+   "id": "island01",
+   "speaker": "N",
+   "text": "Which brings us to Singapore.",
+   "gap": 0.28
+  },
+  {
+   "id": "island02",
+   "speaker": "N",
+   "text": "In fiscal 2023, Nvidia billed about two billion dollars to customers with a Singapore address.",
+   "say": "In fiscal twenty twenty-three, Nvidia billed about two billion dollars to customers with a Singapore address.",
+   "gap": 0.28
+  },
+  {
+   "id": "island03",
+   "speaker": "N",
+   "text": "A year later, almost seven billion. A year after that... twenty-three point seven billion. Eighteen percent of everything Nvidia sold.",
+   "gap": 0.28
+  },
+  {
+   "id": "island04",
+   "speaker": "ANALYST",
+   "text": "That's a lot of chips for an island of six million people.",
+   "voice": "af_bella",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island05",
+   "speaker": "CLERK",
+   "text": "Oh, the chips don't go there.",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island06",
+   "speaker": "ANALYST",
+   "text": "Where do they go?",
+   "voice": "af_bella",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island07",
+   "speaker": "CLERK",
+   "text": "Elsewhere.",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island08",
+   "speaker": "ANALYST",
+   "text": "Could you be more specific?",
+   "voice": "af_bella",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island09",
+   "speaker": "CLERK",
+   "text": "It's in the filing. Page fifty-something.",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "island10",
+   "speaker": "N",
+   "text": "And it was. Nvidia's own report said the products were almost always shipped elsewhere. Less than two percent ever landed in Singapore.",
+   "gap": 0.28
+  },
+  {
+   "id": "island11",
+   "speaker": "N",
+   "text": "The explanation was boring, and mostly true. Big companies like to send their invoices through Singapore. The chips go to data centers all over the world.",
+   "gap": 0.28
+  },
+  {
+   "id": "island12",
+   "speaker": "N",
+   "text": "But if you wanted to hide one tree... you could not ask for a better forest.",
+   "gap": 1.1
+  },
+  {
+   "id": "smugglers01",
+   "speaker": "N",
+   "text": "Because by now, people were getting caught.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers02",
+   "speaker": "N",
+   "text": "The trick was almost always the same. Order the servers for a data center somewhere friendly. Fill in the paperwork. Wait for the boxes to land.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers03",
+   "speaker": "CLERK",
+   "text": "Final destination?",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "smugglers04",
+   "speaker": "MANAGER",
+   "text": "Malaysia. Definitely Malaysia.",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "smugglers05",
+   "speaker": "CLERK",
+   "text": "And after Malaysia?",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "smugglers06",
+   "speaker": "MANAGER",
+   "text": "Why would there be an after?",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "smugglers07",
+   "speaker": "N",
+   "text": "Then the boxes moved again.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers08",
+   "speaker": "N",
+   "text": "In Singapore, police charged men with lying about where their servers were going.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers09",
+   "speaker": "N",
+   "text": "In Texas, a businessman pleaded guilty to exporting a hundred and sixty million dollars of Nvidia chips. Prosecutors said the labels had been peeled off... and replaced with a brand that did not exist.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers10",
+   "speaker": "N",
+   "text": "In Florida, four men were charged with routing chips to China through Malaysia and Thailand.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers11",
+   "speaker": "N",
+   "text": "In New York, prosecutors charged a co-founder of a server maker over two and a half billion dollars of machines. He pleaded not guilty.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers12",
+   "speaker": "N",
+   "text": "Six investigations. Seventeen people charged. And through all of it, Nvidia's position stayed the same.",
+   "gap": 0.28
+  },
+  {
+   "id": "smugglers13",
+   "speaker": "HUANG",
+   "text": "There's no evidence of any A.I. chip diversion.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "smugglers14",
+   "speaker": "N",
+   "text": "Jensen Huang said that in May of 2025. Remember it.",
+   "say": "Jensen Huang said that in May of twenty twenty-five. Remember it.",
+   "gap": 1.1
+  },
+  {
+   "id": "customer01",
+   "speaker": "N",
+   "text": "Now meet the customer.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer02",
+   "speaker": "N",
+   "text": "Megaspeed began life in Singapore as a branch of a Chinese video game company. In 2023 it got a new name. That November, it got a new owner.",
+   "say": "Megaspeed began life in Singapore as a branch of a Chinese video game company. In twenty twenty-three it got a new name. That November, it got a new owner.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer03",
+   "speaker": "N",
+   "text": "And days later... it became an official Nvidia cloud partner.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer04",
+   "speaker": "N",
+   "text": "Its big customer, according to several reports, was a unit of Alibaba. A Chinese tech giant, renting American chips that sat in Malaysia.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer05",
+   "speaker": "N",
+   "text": "And here is the strange part. At the time, that could be perfectly legal. The rules watched where a chip was shipped. They said far less about who could use it from the other side of a cable.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer06",
+   "speaker": "N",
+   "text": "So was Megaspeed a smuggler? Or just a very large loophole? That is still the question.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer07",
+   "speaker": "N",
+   "text": "Then it started buying. In a single year its assets grew ninety times, to almost three billion dollars.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer08",
+   "speaker": "N",
+   "text": "Customs records later analysed by Bloomberg showed at least four point six billion dollars of Nvidia hardware. More than a hundred and thirty thousand chips.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer09",
+   "speaker": "N",
+   "text": "In 2024, according to The New York Times, an American inspector flew to one of its sites in Malaysia.",
+   "say": "In twenty twenty-four, according to The New York Times, an American inspector flew to one of its sites in Malaysia.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer10",
+   "speaker": "INSPECTOR",
+   "text": "Busy place?",
+   "voice": "bm_george",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "customer11",
+   "speaker": "MANAGER",
+   "text": "Extremely busy.",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "customer12",
+   "speaker": "INSPECTOR",
+   "text": "These boxes are still taped shut.",
+   "voice": "bm_george",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "customer13",
+   "speaker": "MANAGER",
+   "text": "We are extremely busy... getting ready to open them.",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "customer14",
+   "speaker": "N",
+   "text": "Megaspeed says it runs a legitimate and lawful business. Nvidia said its own staff visited, more than once, and found no evidence of diversion.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer15",
+   "speaker": "HUANG",
+   "text": "We counted every one.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "customer16",
+   "speaker": "N",
+   "text": "But in June 2025, Nvidia quietly put Megaspeed on its no-sell list. And the Justice Department opened a criminal investigation.",
+   "say": "But in June twenty twenty-five, Nvidia quietly put Megaspeed on its no-sell list. And the Justice Department opened a criminal investigation.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer17",
+   "speaker": "N",
+   "text": "For a year, that was the whole story. A strange customer. An open case. No charges.",
+   "gap": 0.28
+  },
+  {
+   "id": "customer18",
+   "speaker": "N",
+   "text": "Then, in October 2026, the story stopped being about boxes.",
+   "say": "Then, in October twenty twenty-six, the story stopped being about boxes.",
+   "gap": 1.1
+  },
+  {
+   "id": "spy01",
+   "speaker": "N",
+   "text": "Newspapers reported that American officials suspected a former Megaspeed executive of ties to Chinese intelligence.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy02",
+   "speaker": "N",
+   "text": "And that she had been in a personal relationship with Nvidia's chief executive. He later admitted it.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy03",
+   "speaker": "N",
+   "text": "Here is what matters. She has not been charged with any crime. And the people paid to know... could not agree.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy04",
+   "speaker": "AGENT1",
+   "text": "Our read: nothing here shows she is an agent.",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy05",
+   "speaker": "AGENT2",
+   "text": "Our read: we have concerns.",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy06",
+   "speaker": "AGENT1",
+   "text": "That's not the same thing.",
+   "voice": "am_adam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy07",
+   "speaker": "AGENT2",
+   "text": "No. It is not.",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy08",
+   "speaker": "N",
+   "text": "Singapore said it found too little evidence to charge her with anything, and had never investigated her for spying.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy09",
+   "speaker": "N",
+   "text": "China called the reports groundless. And the Attorney General of the United States said this.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy10",
+   "speaker": "LAWYER",
+   "text": "I don't even know that she is a spy.",
+   "voice": "am_eric",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy11",
+   "speaker": "N",
+   "text": "The Treasury Secretary went further. He said it did not matter to him whether she was a spy at all. His question was a different one.",
+   "gap": 0.28
+  },
+  {
+   "id": "spy12",
+   "speaker": "OFFICIAL",
+   "text": "Did Nvidia know their client?",
+   "voice": "am_onyx",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "spy13",
+   "speaker": "N",
+   "text": "So nobody could prove there was a spy. But by then, it no longer mattered. The damage had started.",
+   "gap": 1.1
+  },
+  {
+   "id": "eleven01",
+   "speaker": "N",
+   "text": "November eighth. Jensen Huang apologises to his employees. The board hires outside lawyers.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven02",
+   "speaker": "N",
+   "text": "The next day, a hundred and ninety billion dollars of Nvidia's value is gone.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven03",
+   "speaker": "N",
+   "text": "November twelfth. Nvidia announces that the man who founded it at a diner table, thirty-three years earlier, has resigned.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven04",
+   "speaker": "DIRECTOR",
+   "text": "The board does not intend to reinstate him.",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "eleven05",
+   "speaker": "N",
+   "text": "The finance chief takes over. Washington passes new rules. Regulators start asking about the books.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven06",
+   "speaker": "N",
+   "text": "And the stock has its worst week since 2008.",
+   "say": "And the stock has its worst week since two thousand and eight.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven07",
+   "speaker": "DIRECTOR2",
+   "text": "The phone is ringing.",
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "eleven08",
+   "speaker": "DIRECTOR",
+   "text": "Who is it?",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "eleven09",
+   "speaker": "DIRECTOR2",
+   "text": "Everyone.",
+   "voice": "bm_lewis",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "eleven10",
+   "speaker": "N",
+   "text": "Investors. Customers. And, by his own account, the President of the United States, who said he convinced them.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven11",
+   "speaker": "N",
+   "text": "On November twenty-second, eleven days after accepting his resignation, the same board voted to bring him back. Unanimously.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven12",
+   "speaker": "N",
+   "text": "It said senior government officials had assured it his return posed no national security risk.",
+   "gap": 0.28
+  },
+  {
+   "id": "eleven13",
+   "speaker": "N",
+   "text": "The next morning, Nvidia rose thirty-one percent. About nine hundred and fifty billion dollars in a single day. The biggest one-day gain any American company had ever had.",
+   "gap": 1.1
+  },
+  {
+   "id": "hearing01",
+   "speaker": "N",
+   "text": "But getting the job back was the easy part. Ten days later, he was under oath.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing02",
+   "speaker": "SENATOR",
+   "text": "You lied to the public, and you lied to your investors.",
+   "voice": "af_sarah",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "hearing03",
+   "speaker": "SENATOR2",
+   "text": "I don't believe a single word that you say.",
+   "voice": "am_liam",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "hearing04",
+   "speaker": "N",
+   "text": "Then came the question from the very beginning. Were Nvidia's chips being smuggled?",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing05",
+   "speaker": "N",
+   "text": "Eighteen months earlier, his answer had been: there's no evidence. This time, it was different.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing06",
+   "speaker": "HUANG",
+   "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "hearing07",
+   "speaker": "N",
+   "text": "Senators had one more question. Nvidia had just changed how it reports its sales. The Singapore line, the twenty-three billion, had disappeared from its reports. They wanted to know why.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing08",
+   "speaker": "N",
+   "text": "Even Singapore's prime minister had something to say. The chips Megaspeed bought, he said, did not even enter Singapore.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing09",
+   "speaker": "N",
+   "text": "He said he took full responsibility for his mistakes. He also said he still did not believe Megaspeed had diverted anything.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing10",
+   "speaker": "HUANG",
+   "text": "We're learning about these Megaspeed-affiliated companies in real time.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "hearing11",
+   "speaker": "N",
+   "text": "Washington did not wait to find out. It put Megaspeed on its trade blacklist, and ordered licences for advanced chips headed to Singapore, Malaysia, and three other countries.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing12",
+   "speaker": "N",
+   "text": "Nvidia delayed a financial filing and admitted weaknesses in its own controls. The government says the company itself is not accused of any crime.",
+   "gap": 0.28
+  },
+  {
+   "id": "hearing13",
+   "speaker": "N",
+   "text": "And this week, prosecutors charged a man they say moved Nvidia servers to China on behalf of Megaspeed. Those are allegations. Megaspeed itself has not been charged.",
+   "gap": 1.1
+  },
+  {
+   "id": "end01",
+   "speaker": "N",
+   "text": "So, after all of it. Was there a spy? Nobody has proved it.",
+   "gap": 0.28
+  },
+  {
+   "id": "end02",
+   "speaker": "N",
+   "text": "Did the chips reach China? Nobody has proved that either. Not yet.",
+   "gap": 0.28
+  },
+  {
+   "id": "end03",
+   "speaker": "N",
+   "text": "The investigations are still open. The Commerce Secretary is due before the Senate next. More names may follow.",
+   "gap": 0.28
+  },
+  {
+   "id": "end04",
+   "speaker": "N",
+   "text": "What we do know is how Jensen Huang himself explained it.",
+   "gap": 0.28
+  },
+  {
+   "id": "end05",
+   "speaker": "HUANG",
+   "text": "It is nearly impossible for a chip company to understand the end users several layers down the supply chain.",
+   "voice": "am_fenrir",
+   "speed": 1.0,
+   "gap": 0.34
+  },
+  {
+   "id": "end06",
+   "speaker": "N",
+   "text": "Twenty-three billion dollars. One tiny island. One small customer.",
+   "gap": 0.28
+  },
+  {
+   "id": "end07",
+   "speaker": "N",
+   "text": "And the only thing anyone has proved so far... is that nobody checked.",
+   "gap": 1.1
+  }
+ ]
+}

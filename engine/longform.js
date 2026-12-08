@@ -35,3 +35,22 @@ export function bigNumber(label, value, o = {}) {
   return (label ? text(label, x, y - 120, { font: 'hand', weight: 700, size: o.labelSize || 90, fill: color }) : '') +
     text(value, x, y + 40, { font: 'hand', weight: 700, size: o.size || 170, fill: color });
 }
+
+// ---- dialogue driven by the narration timings ----
+// The spoken line (of the given ids) that is being said at ctx.T, or null. A line stays "on" for `hold` s after its last word.
+export function activeLine(ctx, ids, hold = 0.3) {
+  for (const id of ids) { const l = ctx.n.lines.find(x => x.id === id); if (l && ctx.T >= l.start - 0.05 && ctx.T <= l.end + hold) return l; }
+  return null;
+}
+// Handwritten subtitle of whichever of these dialogue lines is being spoken now, written word by word with the voice.
+export function lineSub(ctx, ids, o = {}) {
+  const l = activeLine(ctx, ids, o.hold ?? 0.3); if (!l) return '';
+  const said = l.words.filter(w => ctx.T >= w.start - 0.04).map(w => w.w);
+  return subtitle(said.join(' '), o);
+}
+// 0..1 mouth openness for a character who speaks line `id` (0 when that line is not being spoken).
+export function mouth(ctx, id) {
+  const l = ctx.n.lines.find(x => x.id === id); if (!l || ctx.T < l.start || ctx.T > l.end) return 0;
+  const w = l.words.find(w => ctx.T >= w.start && ctx.T <= w.end); if (!w) return 0.08;
+  return 0.25 + 0.75 * Math.abs(Math.sin((ctx.T - w.start) * 16));
+}

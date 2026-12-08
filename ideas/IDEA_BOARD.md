@@ -5,7 +5,8 @@
 The board is the page where the owner reviews video ideas (Keep, ★ Priority, Drop), watches drafts, approves the
 voice and the final video, and asks for changes. Sessions work on its database with the `ArtifactData` tool
 (ToolSearch `select:ArtifactData`; every call takes the board's `url`). It was built on 2026-12-06 to work like
-the owner's other channel boards (same stages, buttons, fields and job queue), written fresh for this repository.
+the owner's other channel boards (same stages, buttons, fields and job queue); since 2026-12-07 the page is the
+owner's shared Idea Board page (owner: "same as the others") and the shared dispatcher serves it.
 
 - This file: the ideas themselves.
 - `ideas/AUTOMATION.md`: the automatic jobs (build, revise, voice, publish, learn, refill, check).
@@ -60,6 +61,16 @@ present-tense superlatives. The research step of the `build` job verifies every 
 The hook is the first spoken line and is written like a title: one concrete, surprising claim of about 5-12
 words, with the number or detail that makes it land. No vague teasers ("then this happened"), no unknown names
 before they mean something ("a student", "one brother"; famous names stay), and never the payoff itself.
+Name who decides and frame the turning point as a choice or a tension, not a flat fact: what was within reach,
+then the surprising decision ("Anthropic could have beaten ChatGPT to launch. It chose not to." beats "Anthropic
+finished its first chatbot months before ChatGPT existed."). Two short sentences are fine. Naming the leader or
+the famous rival behind the decision is good where true ("Trump's rules", not "America's rules").
+
+**Shocking, and true (owner, 2026-12-07).** A hook has to make a stranger stop scrolling. Open on the most extreme
+true fact of the story: the biggest number, the firing, the ban, the collapse, the betrayal. Put the famous name
+first and state it as a clash or a reversal ("OpenAI fired its CEO. Five days later, 700 employees threatened to
+quit."). No gentle scene-setting ("In 1993, three engineers..."), no flat facts without tension. The shock comes
+from the fact itself, never from exaggeration, and an accusation stays an accusation.
 
 ## Rules for every session
 

@@ -7,12 +7,15 @@ else (research, style, narration, tools, how the videos are made) is decided by 
 and written down in this repository as they go.
 
 ## The owner's standing rules (never break these)
-1. **Free voice first.** Every narration is made with the free local Kokoro voice until the owner gives
-   final approval of the video.
-2. **No ElevenLabs credits without the owner's yes in chat** for that specific use. State what would be
+1. **Free voice first.** Every narration is made with the free local Kokoro voice until the owner approves the
+   free-voice draft (Approve voice on the Idea Board, or a yes in chat).
+2. **No ElevenLabs credits without the owner's yes** for that specific use: a yes in chat, or, on the Idea Board,
+   the owner's Approve voice tap, which pays for exactly one take of that video (owner, 2026-12-07). State what would be
    generated and roughly how many credits first. Subagents never call ElevenLabs.
 3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always.
-4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh.
+4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh. The
+   one exception, approved by the owner on 2026-12-07 ("same as the others"): the board page is the owner's
+   shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
 5. Keys and tokens are never written into files, commits or chat.
 
 ## What this repository is (decided 2026-12-06)
@@ -69,20 +72,22 @@ on the artifact). What the owner decided for it:
 - It works like the boards of the owner's other channels, with every feature they have: review of ideas,
   automatic builds, Approve voice, Request changes, Final check, Approve & publish, learning from feedback,
   automatic new ideas.
-- For this purpose only, the owner allowed reading the Idea Board files of the other channels
-  (`Giuse002/Shorts_History`: `ideas/`, the idea-board skill, `publish/`). Nothing was copied: page, jobs,
-  tools and hub were written fresh here. Standing rule 4 is otherwise unchanged.
-- It runs on its own dispatcher for now (`ideas/DISPATCHER.md`). Joining the shared dispatcher, or changing
-  anything in another channel's repository, needs the owner's yes.
-- Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, use
-  Fable 5.2 (`ideas/DISPATCHER.md` says where to switch). Not yet tested on a real board build.
-- Open, the owner has not decided: (a) whether the Approve voice tap alone counts as the yes for one ElevenLabs
-  take. Until the owner says so in chat, standing rule 2 holds as written and the `voice` job spends nothing
-  (`eleven.tap_is_consent` is `false` in `channel.json`; only the owner's word changes it). (b) Decided 2026-12-06: the
-  channel's ElevenLabs voice is **Will** (`eleven.voice_id` in `channel.json`), chosen by the owner from the
-  account's free samples. (c) The YouTube channel and its keys
-  (`publish/README.md`); until then nothing can be published. (d) Posting times (`slots` in `channel.json`
-  are the other channels' 03:00, 11:00, 19:00 Central European time as a placeholder).
+- **Same as the other channels (owner, 2026-12-07: "same as the others"):** the board page is the owner's shared
+  Idea Board page (copied from the other channels, set up for this board in its `BOARD` line), and the board is
+  served by the owner's **shared "Idea Board dispatcher"** (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`,
+  BOARDS key `sketchybusiness`), like the other channels. The board keeps its two reviews: Approve voice, then
+  Final check. The channel's own launcher and scheduled task were retired the same day.
+- Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, the owner
+  decides whether to switch them to Fable 5.2 (the shared dispatcher starts every board's workers on one fixed
+  model, so that would need a per-board rule added to its prompt in `Giuse002/Shorts_History`).
+- Decided: (a) **the owner's Approve voice tap is the yes for exactly one ElevenLabs take of that video**
+  (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`); any other ElevenLabs use still needs a
+  yes in chat (standing rule 2). (b) 2026-12-06: the channel's ElevenLabs voice is **Will** (`eleven.voice_id` in
+  `channel.json`), chosen by the owner from the account's free samples. (c) 2026-12-06: the YouTube channel is
+  `UCM3EHLarim54A89t2Qwi8Nw` (`publish/config.json`); its keys are this repository's GitHub secrets. Open: (d)
+  posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
+  the setup session asked the owner whether to keep them).
+- **One video per slot, always (owner, 2026-12-08: "every channel to occupy the slots, always 1 slot per video"):** every slot holds exactly one video and every video takes exactly one slot. The publishing hub refuses to upload a second video on a slot another video holds (`youtube.slot_conflict` in its `published.json`); give that video the next free slot. A video held by YouTube's daily upload limit keeps its slot (the hub tries again every 2 hours, earliest slot first) and is held for the next free slot if its slot passes, never released late in a burst.
 
 ## Learned from the owner's feedback
 
@@ -111,9 +116,13 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - Real political leaders in the story are drawn as recognisable loose caricatures (2026-12-06: "make the
   American president look like Trump"), only in shots set during their term; unnamed officials stay generic.
   `docs/STYLE.md`, Characters.
-- Hooks may name the leader whose decision drives the story (the owner's note: "Trump's rules" instead of
-  "America's rules"), but only where it is true: when the owner's exact wording would be false, use the nearest
-  true wording and say why on the idea's card.
+- Hooks name who decides and frame the decision as a tension, not a flat fact. Owner's notes: "Trump's rules"
+  instead of "America's rules" (nvidia-h20-no-backdoors); "Anthropic could have beaten ChatGPT to launch. It chose
+  not to." instead of "Anthropic finished its first chatbot months before ChatGPT existed." (2026-12-07,
+  anthropic-claude-held-back). Name the decider (the leader or the company) and the famous rival, say what was
+  within reach, then the surprising choice, without its outcome; two short sentences are fine. Only where it is
+  true: when the owner's exact wording would be false, use the nearest true wording and say why on the idea's card.
+  `ideas/IDEA_BOARD.md` (Hooks) and `docs/SCRIPTING.md`.
 - Thumbnails (2026-12-06, nvidia-h20-no-backdoors: "a custom one where you include trump, the chinese guy at a desk with
   the Nvidia chip and add the two small flags"): the thumbnail is its own composed picture, not just the poster frame.
   Put the story's main players together (rivals face to face) with the key object between them, big enough to read at phone
@@ -122,3 +131,13 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
 - Video descriptions are short (2026-12-06, nvidia-h20-no-backdoors: the owner asked to remove the "Sources:" list and the
   "Not affiliated with the companies mentioned. Dialogue is dramatised" line): one sentence of story, a blank line, the
   hashtags. Sources live only in the video's `SOURCES.md`. `docs/CHANNEL.md` and `ideas/AUTOMATION.md` (build step 4).
+- Ideas: the owner wants recent stories and shocking hooks (2026-12-07, chat: "The ideas in the board have weak hooks
+  and I don't like the ideas. Include more recent things that happened and put more shocking hooks"). What the owner
+  has kept and made so far is mostly AI, chips and big tech (Nvidia, OpenAI, Anthropic, SpaceX), with power, money and
+  politics in the story. So a refill is mostly events of the last two or three years (firings, bans, lawsuits,
+  collapses, record deals, government fights), with at most a quarter older classics, and never a gentle origin
+  story ("X started as a Y") unless the hook is truly startling. Every hook must make a stranger stop: the
+  biggest true number or the most extreme true act, the famous name first, stated as a clash or a reversal
+  ("X fired its founder. Eleven days later it begged him back."). True wording always; shock comes from the
+  fact, never from exaggeration. `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill).
+- **No stutter when a new sentence starts (2026-12-08, owner on Glass Gearbox and Map Says So: "when the voice starts a new phrase, it says the first letter of the new word, like a stutter"):** no short piece of a word may be left alone before a pause. Silence is added or cut only inside the real quiet between words, found from the sound, never at the voice service's word times (they run up to 0.1 s late), and a line is never voiced with the next line's text as context (ElevenLabs `next_text`). Code default: `tools/stray_check.py`, run by `tools/build.sh` right after the narration, stops the build when it hears one; fix it by re-cutting the same take from the history (free), never a new take.

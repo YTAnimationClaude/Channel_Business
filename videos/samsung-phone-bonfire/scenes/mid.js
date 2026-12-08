@@ -23,7 +23,7 @@ export default function (n) {
     const tOne = w('L5', 'one'), tTen = w('L5', 'ten'), tF = w('L5', 'faulty');
     out.push({
       id: 'faulty', from,
-      sfx: [[0.1, 'tick', 0.5], [0.4, 'tick', 0.5], [tTen, 'fail', 0.8], [tF, 'fail', 0.5]],
+      sfx: [[0.1, 'tick', 0.5], [0.4, 'tick', 0.5], [tTen, 'fizzle', 0.9], [tF, 'fizzle', 0.6]],
       render(t, ctx) {
         let s = rect(-300, -300, W + 600, H + 600, { fill: '#cfd8d6', stroke: 'none' });
         s += rect(-300, 1240, W + 600, 900, { fill: '#8d9a98', stroke: 'none' }) + line(-300, 1240, W + 300, 1240);
@@ -76,7 +76,7 @@ export default function (n) {
     const from = n.word('L6', 'recalled') - 0.12, w = W_(from), tR = w('L6', 'recalled');
     out.push({
       id: 'returns', from,
-      sfx: [[0.05, 'whoosh', 0.6], [0.45, 'thud', 0.7], [0.75, 'splash', 0.25], [1.1, 'thud', 0.5]],
+      sfx: [[0.05, 'whoosh', 0.6], [0.45, 'thud', 0.5], [0.5, 'crunch', 0.6], [0.75, 'splash', 0.25]],
       render(t, ctx) {
         let s = factoryYard({ t: t + 20, floorY: 1150, banner: null });
         // the lorry backs in from the right

@@ -36,7 +36,9 @@ export default function (n) {
     const from = n.start('L10') - 0.1, w = W_(from), tH = w('L10', 'hammers'), tEnd = w('L10', 'then');
     out.push({
       id: 'smash', from,
-      sfx: [[tH, 'thud', 0.9], [tH + 0.45, 'thud', 0.8], [tH + 0.9, 'thud', 0.7], [0.3, 'thud', 0.5]],
+      // every hammer hit that is seen breaks phones with a plastic crunch (owner, 2026-12-08: not the plain thud); hits after
+      // the cut to the fire are not seen, so they are not heard either
+      sfx: [[0.3, 0.6], [tH, 1], [tH + 0.45, 0.9], [tH + 0.9, 0.85], [tH + 1.35, 0.7]].filter(([x]) => x < n.word('L10', 'then') - 0.12 - from).map(([x, g]) => [x, 'crunch', g]),
       render(t, ctx) {
         let s = factoryYard({ t: t + 60, floorY: 1000, banner: null });
         s += at({ x: 540, y: 1120 }, phonePile({ w: 1100, h: 330, seed: 5, scale: 1.5, density: 0.45, smash: 0.6 }));

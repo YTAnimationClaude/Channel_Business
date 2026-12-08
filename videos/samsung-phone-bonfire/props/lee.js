@@ -53,6 +53,7 @@ export function lee(p = {}) {
   return s;
 }
 
+let bandClips = 0;
 // Factory worker with a white headband tied round the forehead (drawn over the rig's hair). cfg = any rig config.
 // band = text on the band (keep it short), bandColor = cloth.
 export function worker(cfg, p = {}, { band = '', bandColor = '#fbf8f0', bandInk = '#c8323a' } = {}) {
@@ -64,8 +65,15 @@ export function worker(cfg, p = {}, { band = '', bandColor = '#fbf8f0', bandInk 
     return s + `<g transform="translate(0 -88) rotate(${lean}) translate(0 ${88 + bob * 0.4})"><g transform="translate(0 ${-288 + bob}) rotate(${tilt}) translate(0 -84)">${hb}</g></g>`;
   }
   const lean = p.lean || 0, bob = p.bob || 0, tilt = p.tilt || 0, fx = (p.face ?? 0) * 22;
-  let hb = path(`M-99,-58 C-60,-72 60,-72 99,-58 L97,-32 C60,-44 -60,-44 -97,-32 Z`, { fill: bandColor, sw: 5 });
-  if (band) hb += text(band, fx * 0.8, -40, { size: 26, font: 'print', fill: bandInk, weight: 700 });
+  // The band is a little taller than the first cut and the writing sits centred inside it, clipped to the cloth, so no
+  // letter ever hangs off the band (owner, 2026-12-08: "the writing on the headbands ... is not fully on the headband").
+  const shape = `M-99,-62 C-60,-80 60,-80 99,-62 L97,-32 C60,-44 -60,-44 -97,-32 Z`;
+  let hb = path(shape, { fill: bandColor, sw: 5 });
+  if (band) {
+    const id = `hbclip${++bandClips}`;
+    hb += `<clipPath id="${id}"><path d="${shape}"/></clipPath><g clip-path="url(#${id})">` +
+      text(band, fx * 0.5, -48, { size: 22, font: 'print', fill: bandInk, weight: 700 }) + '</g>' + path(shape, { fill: 'none', sw: 5 });
+  }
   s += `<g transform="translate(0 -88) rotate(${lean}) translate(0 ${88 + bob * 0.4})"><g transform="translate(0 ${-288 + bob}) rotate(${tilt}) translate(0 -84)">${hb}</g></g>`;
   return s;
 }

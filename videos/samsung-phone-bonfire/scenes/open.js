@@ -151,7 +151,7 @@ export default function (n) {
     const tBut = w('L4', 'phones'), tD = w('L4', "didn't"), tW = w('L4', 'work');
     out.push({
       id: 'dead', from,
-      sfx: [[0.2, 'tick', 0.6], [tD, 'fail', 0.8], [tD + 0.05, 'pop', 0.4]],
+      sfx: [[0.2, 'tick', 0.6], [tD, 'fizzle', 0.9]],
       render(t, ctx) {
         let s = room({ wall: '#e3d6bf', floor: '#a88b6a', floorY: 1250 });
         s += at({ x: 780, y: 560 }, windowPane(380, 360, { sky: '#9fb3c8', bars: 2 }));

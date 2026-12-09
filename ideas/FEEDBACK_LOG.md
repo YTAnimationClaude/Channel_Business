@@ -34,3 +34,9 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 ## 2026-12-08 (samsung-phone-bonfire, Request changes at voice review)
 - "change the sound of the broken phones to something else." Lesson: broken or dying gadgets sound like `crunch` (smashed) or `fizzle` (dying), never the plain `thud` or the sad-trombone `fail`. New sound effects in `tools/audio.py`; written in `CLAUDE.md` and `docs/ENGINE.md`.
 - "the writing on the headbands at 0:25 is not fully on the headband, fix it." Lesson: lettering on a band, sign or screen is centred inside its shape with a margin and clipped to it, checked at full size in every pose. Written in `CLAUDE.md` and `docs/STYLE.md` (Lettering).
+
+## 2026-12-09 (learn job: all board feedback and notes up to 2026-12-08T20:00Z)
+- Checked: both feedback entries since the last run (anthropic-claude-held-back, logos, 2026-12-08T19:56Z; samsung-phone-bonfire, broken-phone sound and headband lettering, 2026-12-08T20:00Z) have their lessons on `main` (commits 7d23d11, c0ac56c) and in the ideas' `lessons`. No new notes.
+- Logged here for the history (rule already in `CLAUDE.md` and `tools/stray_check.py`, commit 6a82d71): the owner's note on two other channels' videos, "when the voice starts a new phrase, it says the first letter of the new word, like a stutter". Lesson: pauses are added or cut only in real silence found from the sound, never at the voice service's word times; the build stops when it hears a stray word piece.
+- Rules re-read for duplicates and contradictions: none found (logos now in `CLAUDE.md`, `docs/STYLE.md`, `docs/SCENE-BRIEF.md` and `ideas/IDEA_BOARD.md` agree).
+- No dropped ideas yet, so no "Ideas:" lessons.

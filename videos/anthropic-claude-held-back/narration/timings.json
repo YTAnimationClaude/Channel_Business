@@ -1,0 +1,759 @@
+{
+ "duration": 51.65,
+ "engine": "elevenlabs",
+ "history_id": "DRtxdYsc6V9fZa31rQqa",
+ "voice": "bIHbv24MWmeRgasZH58o",
+ "tempo": 1.0,
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0.12,
+   "end": 4.46,
+   "words": [
+    {
+     "w": "Anthropic",
+     "start": 0.12,
+     "end": 0.84
+    },
+    {
+     "w": "could",
+     "start": 0.92,
+     "end": 1.08
+    },
+    {
+     "w": "have",
+     "start": 1.16,
+     "end": 1.24
+    },
+    {
+     "w": "beaten",
+     "start": 1.32,
+     "end": 1.56
+    },
+    {
+     "w": "ChatGPT",
+     "start": 1.64,
+     "end": 2.36
+    },
+    {
+     "w": "to",
+     "start": 2.44,
+     "end": 2.52
+    },
+    {
+     "w": "launch.",
+     "start": 2.6,
+     "end": 3.08
+    },
+    {
+     "w": "It",
+     "start": 3.34,
+     "end": 3.42
+    },
+    {
+     "w": "chose",
+     "start": 3.5,
+     "end": 3.74
+    },
+    {
+     "w": "not",
+     "start": 3.82,
+     "end": 3.98
+    },
+    {
+     "w": "to.",
+     "start": 4.06,
+     "end": 4.46
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 4.61,
+   "end": 8.85,
+   "words": [
+    {
+     "w": "In",
+     "start": 4.61,
+     "end": 4.69
+    },
+    {
+     "w": "2021,",
+     "start": 4.77,
+     "end": 5.666
+    },
+    {
+     "w": "a",
+     "start": 5.666,
+     "end": 5.89
+    },
+    {
+     "w": "small",
+     "start": 5.97,
+     "end": 6.21
+    },
+    {
+     "w": "group",
+     "start": 6.29,
+     "end": 6.53
+    },
+    {
+     "w": "left",
+     "start": 6.69,
+     "end": 6.93
+    },
+    {
+     "w": "OpenAI",
+     "start": 7.01,
+     "end": 7.57
+    },
+    {
+     "w": "to",
+     "start": 7.65,
+     "end": 7.73
+    },
+    {
+     "w": "start",
+     "start": 7.81,
+     "end": 8.05
+    },
+    {
+     "w": "Anthropic.",
+     "start": 8.13,
+     "end": 8.85
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 9.03,
+   "end": 13.67,
+   "words": [
+    {
+     "w": "Led",
+     "start": 9.03,
+     "end": 9.19
+    },
+    {
+     "w": "by",
+     "start": 9.27,
+     "end": 9.43
+    },
+    {
+     "w": "siblings",
+     "start": 9.63,
+     "end": 9.83
+    },
+    {
+     "w": "Dario",
+     "start": 9.91,
+     "end": 10.26
+    },
+    {
+     "w": "and",
+     "start": 10.26,
+     "end": 10.47
+    },
+    {
+     "w": "Daniela",
+     "start": 10.55,
+     "end": 10.95
+    },
+    {
+     "w": "Amodei,",
+     "start": 11.03,
+     "end": 11.83
+    },
+    {
+     "w": "it",
+     "start": 11.91,
+     "end": 11.99
+    },
+    {
+     "w": "focused",
+     "start": 12.07,
+     "end": 12.39
+    },
+    {
+     "w": "on",
+     "start": 12.47,
+     "end": 12.63
+    },
+    {
+     "w": "AI",
+     "start": 12.71,
+     "end": 13.03
+    },
+    {
+     "w": "safety.",
+     "start": 13.19,
+     "end": 13.67
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 13.9,
+   "end": 17.85,
+   "words": [
+    {
+     "w": "By",
+     "start": 13.9,
+     "end": 13.98
+    },
+    {
+     "w": "summer",
+     "start": 14.06,
+     "end": 14.3
+    },
+    {
+     "w": "2022,",
+     "start": 14.38,
+     "end": 15.12
+    },
+    {
+     "w": "it",
+     "start": 15.12,
+     "end": 15.49
+    },
+    {
+     "w": "had",
+     "start": 15.57,
+     "end": 15.65
+    },
+    {
+     "w": "finished",
+     "start": 15.73,
+     "end": 16.05
+    },
+    {
+     "w": "training",
+     "start": 16.21,
+     "end": 16.423
+    },
+    {
+     "w": "a",
+     "start": 16.423,
+     "end": 16.45
+    },
+    {
+     "w": "chatbot:",
+     "start": 16.53,
+     "end": 17.29
+    },
+    {
+     "w": "Claude.",
+     "start": 17.37,
+     "end": 17.85
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 18.07,
+   "end": 19.26,
+   "words": [
+    {
+     "w": "But",
+     "start": 18.07,
+     "end": 18.15
+    },
+    {
+     "w": "it",
+     "start": 18.23,
+     "end": 18.31
+    },
+    {
+     "w": "didn't",
+     "start": 18.39,
+     "end": 18.55
+    },
+    {
+     "w": "release",
+     "start": 18.75,
+     "end": 18.95
+    },
+    {
+     "w": "it.",
+     "start": 19.03,
+     "end": 19.26
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "start": 19.39,
+   "end": 23.15,
+   "words": [
+    {
+     "w": "It",
+     "start": 19.39,
+     "end": 19.47
+    },
+    {
+     "w": "wanted",
+     "start": 19.55,
+     "end": 19.79
+    },
+    {
+     "w": "more",
+     "start": 19.87,
+     "end": 20.03
+    },
+    {
+     "w": "safety",
+     "start": 20.19,
+     "end": 20.43
+    },
+    {
+     "w": "testing,",
+     "start": 20.51,
+     "end": 21.07
+    },
+    {
+     "w": "and",
+     "start": 21.15,
+     "end": 21.23
+    },
+    {
+     "w": "didn't",
+     "start": 21.31,
+     "end": 21.488
+    },
+    {
+     "w": "want",
+     "start": 21.488,
+     "end": 21.63
+    },
+    {
+     "w": "to",
+     "start": 21.71,
+     "end": 21.79
+    },
+    {
+     "w": "kick",
+     "start": 21.87,
+     "end": 21.95
+    },
+    {
+     "w": "off",
+     "start": 22.03,
+     "end": 22.11
+    },
+    {
+     "w": "an",
+     "start": 22.19,
+     "end": 22.27
+    },
+    {
+     "w": "AI",
+     "start": 22.35,
+     "end": 22.59
+    },
+    {
+     "w": "race.",
+     "start": 22.67,
+     "end": 23.15
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "start": 23.4,
+   "end": 25.08,
+   "words": [
+    {
+     "w": "So",
+     "start": 23.4,
+     "end": 23.48
+    },
+    {
+     "w": "Claude",
+     "start": 23.56,
+     "end": 23.96
+    },
+    {
+     "w": "stayed",
+     "start": 24.04,
+     "end": 24.28
+    },
+    {
+     "w": "locked",
+     "start": 24.36,
+     "end": 24.6
+    },
+    {
+     "w": "away.",
+     "start": 24.8,
+     "end": 25.08
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "start": 25.29,
+   "end": 28.81,
+   "words": [
+    {
+     "w": "On",
+     "start": 25.29,
+     "end": 25.37
+    },
+    {
+     "w": "November",
+     "start": 25.57,
+     "end": 25.77
+    },
+    {
+     "w": "30,",
+     "start": 25.85,
+     "end": 26.19
+    },
+    {
+     "w": "OpenAI",
+     "start": 26.19,
+     "end": 27.21
+    },
+    {
+     "w": "launched",
+     "start": 27.29,
+     "end": 27.69
+    },
+    {
+     "w": "ChatGPT.",
+     "start": 27.77,
+     "end": 28.81
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "start": 29.19,
+   "end": 31.67,
+   "words": [
+    {
+     "w": "One",
+     "start": 29.19,
+     "end": 29.35
+    },
+    {
+     "w": "million",
+     "start": 29.59,
+     "end": 29.91
+    },
+    {
+     "w": "users",
+     "start": 29.99,
+     "end": 30.39
+    },
+    {
+     "w": "in",
+     "start": 30.47,
+     "end": 30.63
+    },
+    {
+     "w": "five",
+     "start": 30.79,
+     "end": 31.03
+    },
+    {
+     "w": "days.",
+     "start": 31.19,
+     "end": 31.67
+    }
+   ]
+  },
+  {
+   "id": "L9b",
+   "start": 31.85,
+   "end": 33.61,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.85,
+     "end": 31.93
+    },
+    {
+     "w": "AI",
+     "start": 32.09,
+     "end": 32.41
+    },
+    {
+     "w": "boom",
+     "start": 32.49,
+     "end": 32.81
+    },
+    {
+     "w": "took",
+     "start": 32.89,
+     "end": 33.13
+    },
+    {
+     "w": "off.",
+     "start": 33.21,
+     "end": 33.61
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "start": 33.83,
+   "end": 36.87,
+   "words": [
+    {
+     "w": "Claude",
+     "start": 33.83,
+     "end": 34.15
+    },
+    {
+     "w": "reached",
+     "start": 34.19,
+     "end": 34.39
+    },
+    {
+     "w": "its",
+     "start": 34.47,
+     "end": 34.55
+    },
+    {
+     "w": "first",
+     "start": 34.63,
+     "end": 34.87
+    },
+    {
+     "w": "users",
+     "start": 34.95,
+     "end": 35.35
+    },
+    {
+     "w": "in",
+     "start": 35.43,
+     "end": 35.51
+    },
+    {
+     "w": "March",
+     "start": 35.59,
+     "end": 35.83
+    },
+    {
+     "w": "2023.",
+     "start": 35.99,
+     "end": 36.87
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "start": 37.14,
+   "end": 40.58,
+   "words": [
+    {
+     "w": "TIME",
+     "start": 37.14,
+     "end": 37.38
+    },
+    {
+     "w": "reported",
+     "start": 37.58,
+     "end": 37.784
+    },
+    {
+     "w": "the",
+     "start": 37.784,
+     "end": 37.86
+    },
+    {
+     "w": "wait",
+     "start": 37.94,
+     "end": 38.26
+    },
+    {
+     "w": "probably",
+     "start": 38.34,
+     "end": 38.74
+    },
+    {
+     "w": "cost",
+     "start": 38.82,
+     "end": 39.06
+    },
+    {
+     "w": "Anthropic",
+     "start": 39.14,
+     "end": 39.7
+    },
+    {
+     "w": "billions.",
+     "start": 39.86,
+     "end": 40.58
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "start": 40.78,
+   "end": 43.59,
+   "words": [
+    {
+     "w": "Amodei",
+     "start": 40.78,
+     "end": 41.26
+    },
+    {
+     "w": "said",
+     "start": 41.38,
+     "end": 41.5
+    },
+    {
+     "w": "he",
+     "start": 41.58,
+     "end": 41.74
+    },
+    {
+     "w": "suspects",
+     "start": 41.82,
+     "end": 42.204
+    },
+    {
+     "w": "it",
+     "start": 42.204,
+     "end": 42.3
+    },
+    {
+     "w": "was",
+     "start": 42.38,
+     "end": 42.46
+    },
+    {
+     "w": "the",
+     "start": 42.46,
+     "end": 42.54
+    },
+    {
+     "w": "right",
+     "start": 42.62,
+     "end": 42.78
+    },
+    {
+     "w": "thing",
+     "start": 42.86,
+     "end": 42.94
+    },
+    {
+     "w": "to",
+     "start": 43.02,
+     "end": 43.1
+    },
+    {
+     "w": "do.",
+     "start": 43.26,
+     "end": 43.59
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "start": 43.69,
+   "end": 49.37,
+   "words": [
+    {
+     "w": "By",
+     "start": 43.69,
+     "end": 43.85
+    },
+    {
+     "w": "2026,",
+     "start": 43.93,
+     "end": 44.65
+    },
+    {
+     "w": "it",
+     "start": 44.65,
+     "end": 45.01
+    },
+    {
+     "w": "was",
+     "start": 45.05,
+     "end": 45.13
+    },
+    {
+     "w": "valued",
+     "start": 45.21,
+     "end": 45.53
+    },
+    {
+     "w": "at",
+     "start": 45.61,
+     "end": 45.77
+    },
+    {
+     "w": "$380",
+     "start": 45.85,
+     "end": 46.85
+    },
+    {
+     "w": "billion,",
+     "start": 46.97,
+     "end": 47.37
+    },
+    {
+     "w": "and",
+     "start": 48.25,
+     "end": 48.33
+    },
+    {
+     "w": "then",
+     "start": 48.45,
+     "end": 48.57
+    },
+    {
+     "w": "went",
+     "start": 48.65,
+     "end": 48.81
+    },
+    {
+     "w": "public.",
+     "start": 48.89,
+     "end": 49.37
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "start": 49.62,
+   "end": 51.65,
+   "words": [
+    {
+     "w": "Still,",
+     "start": 49.62,
+     "end": 50.21
+    },
+    {
+     "w": "it's",
+     "start": 50.29,
+     "end": 50.45
+    },
+    {
+     "w": "strange",
+     "start": 50.53,
+     "end": 50.77
+    },
+    {
+     "w": "to",
+     "start": 50.85,
+     "end": 51.01
+    },
+    {
+     "w": "think",
+     "start": 51.13,
+     "end": 51.25
+    },
+    {
+     "w": "that...",
+     "start": 51.33,
+     "end": 51.65
+    }
+   ]
+  }
+ ]
+}

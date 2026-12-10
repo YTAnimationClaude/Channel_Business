@@ -3,7 +3,7 @@ import { W, H, C, INK, at, tween, ramp, keys, pop, shake, wob, rnd, text, rect, 
 import { person, idle, talk } from '../../../engine/character.js';
 import { poster } from './shared.js';
 import { islandSet, islet, factorySet, palm } from '../props/sets.js';
-import { falcon, stage1, launchStand, launchTower, flame, smoke, burst } from '../props/rocket.js';
+import { falcon, stage1, launchStand, launchTower, flame, contrail, smokeBank, blast, steam } from '../props/rocket.js';
 import { zcam, riseLines } from '../props/extras.js';
 import { musk, crew } from '../cast.js';
 
@@ -20,13 +20,16 @@ export default function (n) {
     const t3 = w('L1', 'three'), tF = w('L1', 'failed'), tO = w('L1', 'orbit');
     out.push({
       id: 'hook', from,
-      sfx: [[t3, 'pop', 0.5], [t3 + 0.16, 'pop', 0.5], [t3 + 0.32, 'pop', 0.5], [tF, 'fail', 0.6], [tO, 'sparkle', 0.6]],
+      sfx: [[t3 - 0.04, 'whoosh', 0.45], [t3 + 0.22, 'whoosh', 0.45], [t3 + 0.48, 'whoosh', 0.45], [t3 + 0.48, 'boom', 0.35], [t3 + 0.74, 'boom', 0.35], [t3 + 1.0, 'boom', 0.35], [tF, 'fail', 0.6], [tO, 'sparkle', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
-        const puff = [0, 1, 2].map(i => bump(t, t3 + i * 0.16, 0.3));
-        const xs = [0, 1, 2].map(i => 1 + 0.35 * bump(t, tF + i * 0.08, 0.3));
+        // the three flights replay one after another on "three rockets": rewind, fly, fail
+        const f0 = [0, 1, 2].map(i => t3 - 0.12 + i * 0.26), fd = 0.6;
+        const fly = f0.map(a => (t < a ? null : (t - a) / fd));
+        const boom = f0.map(a => (t < a + fd ? -1 : t - a - fd));
+        const xs = [0, 1, 2].map(i => (boom[i] >= 0 ? pop(boom[i], 0.05, 0.25) : 1) * (1 + 0.35 * bump(t, tF + i * 0.08, 0.3)));
         const og = ramp(t, tO, tO + 0.3, ease.out) * (0.7 + 0.3 * Math.sin((t - tO) * 6));
-        return zcam({ zoom, fx: 540, fy: 820 }, poster({ clock: t, puff, xs, orbitGlow: t > tO ? og : 0, look: t > tO ? -0.95 : -0.7 }));
+        return zcam({ zoom, fx: 540, fy: 820 }, poster({ clock: t, fly, boom, xs, orbitGlow: t > tO ? og : 0, look: t > tO ? -0.95 : -0.7 }));
       },
     });
   }
@@ -140,7 +143,7 @@ export default function (n) {
         const hot = 0.5 + 0.5 * Math.sin(t * 5);
         s += path('M230,1210 L350,1094 L730,1094 L850,1210', { stroke: '#ff8a3a', sw: 10, op: 0.5 + 0.3 * hot });
         // sizzle puffs where the drops land
-        if (t > tE) for (let i = 0; i < 4; i++) { const ph = ((t - tE) * 1.2 + i * 0.25) % 1; s += circle(500 + i * 30 + Math.sin(t * 4 + i) * 20, 1070 - 160 * ph, 16 + 26 * ph, { fill: '#e9e4d8', sw: 5, op: 1 - ph }); }
+        if (t > tE) s += at({ x: 540, y: 1060 }, steam(t - tE, { n: 3, h: 180, spread: 110, seed: 2 }));
         if (t > tE + 0.1) s += at({ x: 540, y: 1075 }, flame(clamp((t - tE - 0.1) * 2) * 0.5, t, { w: 120, len: -200 }));
         return zcam({ zoom, fx: 540, fy: 820, dx: shake(t, tE, 6, 0.3) }, s);
       },
@@ -159,15 +162,33 @@ export default function (n) {
         let s = islandSet({ t, sky: 'day', horizon: 900, padX: 600, padY: 1160 });
         const padY = 1100;
         s += at({ x: 600, y: padY, s: 0.55 }, launchTower({ h: 1100, x: 150, arms: 1 - ramp(t, 0, 0.2) }) + launchStand());
-        // flight path: up, then tilt and fall to the left, hitting at (330, 1150)
-        const up = ramp(t, 0.1, tCr, ease.in) * 380;
-        const fall = ramp(t, tCr, tR + 0.05, ease.in);
-        const ang = lerp(0, -150, ramp(t, tCr - 0.2, tR, ease.inOut)) + Math.sin(t * 20) * 3 * ramp(t, tFi, tFi + 0.3);
-        const x = lerp(600, 330, fall), y = lerp(padY - 40 - 240 - up, 960, fall);
-        // smoke column behind
-        const trail = [];
-        for (let k = 0; k < 10; k++) { const kk = k / 9, tt = lerp(0.1, Math.min(t, tR), kk); const u = ramp(tt, 0.1, tCr, ease.in) * 380, f = ramp(tt, tCr, tR + 0.05, ease.in); trail.push([lerp(600, 330, f), lerp(padY - 40 - 240 - u, 960, f) + 240, 1 - kk]); }
-        if (t > 0.15) s += smoke(trail, { r0: 22, r1: 60, seed: 4, t, color: t > tFi ? '#d9d2c2' : '#f1ede2' });
+        // flight: straight up with a shudder, then on "crashed" it arcs over to the left (a curve, not a line),
+        // tumbling nose down onto the reef at (330, 1150). F(tt) gives the rocket centre and angle at any time.
+        const F = (tt) => {
+          const up = ramp(tt, 0.1, tCr, ease.in) * 380, fall = ramp(tt, tCr, tR + 0.05, ease.in);
+          const x0 = 600, y0 = padY - 40 - 240 - up;
+          // quadratic arc from the top of the climb over to the reef
+          const cx = 520, cy = y0 - 130, x1 = 330, y1 = 960, u = fall;
+          const x = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+          const ang = lerp(0, -165, ramp(tt, tCr - 0.15, tR, ease.inOut)) + Math.sin(tt * 20) * 3 * ramp(tt, tFi, tFi + 0.3) + (tt > tFi ? Math.sin(tt * 47) * 1.5 : 0);
+          return [x + (tt > 0.1 && tt < tCr ? Math.sin(tt * 53) * 3 : 0), y, ang];
+        };
+        const [x, y, ang] = F(t);
+        // smoke ribbon from the nozzle: white while it climbs, dark and thick once it is on fire
+        const nz = (tt) => { const [xx, yy, aa] = F(tt), r = aa * Math.PI / 180; return [xx - Math.sin(r) * 245, yy + Math.cos(r) * 245]; };
+        const tEnd = Math.min(t, tR);
+        if (t > 0.12) {
+          const N = 34, pts = [];
+          for (let k = 0; k < N; k++) { const tt = lerp(0.08, tEnd, 1 - Math.pow(1 - k / (N - 1), 2)); const [px, py] = nz(tt); pts.push([px, py, clamp((tEnd - tt) / 1.6)]); }
+          if (t >= tR) pts.push([330, 960, 0], [270, 1110, 0]);   // the body came down here: the ribbon reaches the reef
+          s += contrail(pts, { w0: 12, w1: 64, wave: 0.3, seed: 4, t, color: '#f4f0e6' });
+          if (t > tFi) {
+            const dk = [];
+            for (let k = 0; k < 24; k++) { const tt = lerp(tFi, tEnd, 1 - Math.pow(1 - k / 23, 2)); const [px, py] = nz(tt); dk.push([px, py, clamp((tEnd - tt) / 1.2)]); }
+            if (t >= tR) dk.push([330, 960, 0], [270, 1110, 0]);
+            if (tEnd - tFi > 0.05) s += contrail(dk, { w0: 5, w1: 26, wave: 0.35, seed: 8, t, color: '#8a8790', shade: 'rgba(0,0,0,0.18)', sw: 5 });
+          }
+        }
         if (t < tR + 0.05) {
           let r = at({ y: 480 - 60 }, falcon({ t, flame: t > 0.05 ? (t > tCr ? 0.4 : 1) : 0 }));
           // fire round the engine on "fire"
@@ -175,11 +196,14 @@ export default function (n) {
           if (fk > 0) for (let i = 0; i < 5; i++) r += at({ x: -60 + i * 30, y: 480 - 70 - (i % 2) * 40, s: fk * (0.8 + 0.3 * Math.sin(t * 17 + i)) }, flame(1, t + i, { w: 70, len: -170, seed: i }));
           s += at({ x, y, s: 0.5, r: ang }, r);
         }
+        // a puff of smoke on the pad at lift-off, rolling out sideways
+        if (t > 0.05) s += at({ x: 600, y: padY - 20 }, smokeBank(ramp(t, 0.05, 0.8, ease.out) * (1 - 0.4 * ramp(t, 1.2, 2.2)), { w: 260, h: 80, t, seed: 3 }));
         // impact on the reef: splash and smoke burst
         if (t > tR) {
           const p = (t - tR) / 0.9;
-          s += at({ x: 230, y: 1170 }, burst(p, { r: 220, n: 11, color: '#6d6b72' }));
-          for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 7), d = 260 * ease.out(clamp(p)); s += circle(230 + Math.cos(a) * d, 1170 + Math.sin(a) * d + 300 * p * p, 18 * (1 - clamp(p)) + 4, { fill: '#cfe8f4', sw: 4 }); }
+          s += at({ x: 230, y: 1170 }, blast(p, { r: 220, color: '#6d6b72', t }));
+          // the splash: water spurts flung out as teardrops
+          for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 7), d = 150 + 200 * ease.out(clamp(p)), dx = Math.cos(a) * d, dy = Math.sin(a) * d + 300 * p * p, k2 = 1 - clamp(p) * 0.7, ra = Math.atan2(Math.sin(a) * 260 + 600 * p, Math.cos(a)) * 180 / Math.PI - 90; s += at({ x: 230 + dx, y: 1170 + dy, r: ra, s: k2 }, path('M0,-30 C14,-8 16,8 0,14 C-16,8 -14,-8 0,-30 Z', { fill: '#cfe8f4', sw: 4 })); }
         }
         const zoom = tween(t, 0, ctx.dur, 1.12, 1.0, ease.out);
         return zcam({ zoom, fx: 540, fy: lerp(900, 980, ramp(t, tCr, tR)), dx: shake(t, tR + 0.05, 16, 0.5), dy: shake(t, tR + 0.05, 10, 0.5) }, s);

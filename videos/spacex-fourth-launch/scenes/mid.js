@@ -2,7 +2,7 @@
 import { W, H, C, INK, at, tween, ramp, keys, pop, popInOut, shake, wob, rnd, text, rect, circle, ellipse, line, path, flat, ease, clamp, lerp } from '../../../engine/core.js';
 import { person, idle, talk } from '../../../engine/character.js';
 import { spaceSet, islandSet, islet, factorySet, officeCorner, palm } from '../props/sets.js';
-import { falcon, stage1, stage2, flame, smoke, burst, payloadBox, launchStand, launchTower, ROCKET } from '../props/rocket.js';
+import { falcon, stage1, stage2, flame, contrail, burst, payloadBox, launchStand, launchTower, ROCKET } from '../props/rocket.js';
 import { zcam, orbitArc, redX, riseLines, sweatDrops } from '../props/extras.js';
 import { execDesk, wallClock } from '../../../engine/props/office.js';
 import { musk, crew } from '../cast.js';
@@ -33,11 +33,23 @@ export default function (n) {
         if (p < 0.8) for (const [cx, cy, sp] of [[200, 600, 1], [800, 900, 1.3], [400, 1250, 0.8]]) s += at({ x: cx, y: cy + t * 900 * sp, s: 1.2, op: 1 - p }, path('M-110,20 C-130,-20 -80,-50 -50,-34 C-40,-70 30,-74 44,-36 C80,-56 130,-20 104,20 Z', { fill: '#fbf8f0', sw: 6 }));
         s += orbitArc(540, 2600, 2150, -Math.PI * 0.68, -Math.PI * 0.32, { p: ramp(t, tS, tS + 0.5), op: ramp(t, tS, tS + 0.3) });
         // rocket climbing from below to the middle
-        const ry = lerp(1190, 1000, ramp(t, 0, tS + 0.3, ease.out)), rx = lerp(800, 600, ramp(t, 0, tS + 0.6, ease.inOut));
+        const RY = tt => lerp(1190, 1000, ramp(tt, 0, tS + 0.3, ease.out)), RX = tt => lerp(800, 600, ramp(tt, 0, tS + 0.6, ease.inOut));
+        const ry = RY(t), rx = RX(t) + Math.sin(t * 47) * 2.5 * (t < tSep ? 1 : 0);
+        // the rocket leans into its climb (gravity turn), more while it slides left
+        const tilt = -7 * ramp(t, 0, tS + 0.6, ease.inOut) - 3 * Math.sin(t * 1.7);
+        // exhaust ribbon: streams from the nozzle straight down out of the frame (the camera rides with the rocket),
+        // bending where the rocket slid sideways; it thins and fades as the air runs out
+        const air = 1 - p * 0.75;
+        if (t < tSep + 0.6) {
+          const pts = [];
+          for (let k = 0; k < 16; k++) { const tt = t - k * 0.12; pts.push([RX(Math.max(0, tt)), ry + 80 + k * 70 + (t - tt) * 60, Math.min(1, k / 9)]); }
+          s += contrail(pts, { w0: 9, w1: 70 * air + 14, wave: 0.3, seed: 6, t, op: t > tSep ? 1 - ramp(t, tSep, tSep + 0.6) : 1 });
+        }
         const sep = t > tSep ? (t - tSep) * 300 : 0;
         const s1y = ry + (t > tSep ? (t - tSep) * (t - tSep) * 500 : 0);
-        s += at({ x: rx, y: s1y, s: 0.6 }, stage1({ t, flame: t < tSep ? 1 : 0 }));
-        s += at({ x: rx, y: ry - STAGE_GAP * 0.6, s: 0.6 }, stage2({ t, flame: t > tSep + 0.15 ? 1 : 0, nozzleShow: t > tSep }));
+        let rk = at({ x: rx, y: s1y, s: 0.6, r: t > tSep ? -(t - tSep) * 20 : 0 }, stage1({ t, flame: t < tSep ? 1 : 0 }));
+        rk += at({ x: rx, y: ry - STAGE_GAP * 0.6, s: 0.6 }, stage2({ t, flame: t > tSep + 0.15 ? 1 : 0, nozzleShow: t > tSep }));
+        s += at({ x: rx, y: ry, r: tilt }, at({ x: -rx, y: -ry }, rk));
         if (t < tSep) s += riseLines(rx, ry + 120, 1, 4, 220);
         return zcam({ zoom: 1.0 + 0.04 * p, fx: 540, fy: 900 }, s);
       },

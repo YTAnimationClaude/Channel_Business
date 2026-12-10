@@ -1,7 +1,7 @@
 // The rocket for "spacex-fourth-launch": a small two-stage launcher drawn in our own style (not a copy of any
 // real livery; the only lettering is the product's own name). Local origin: bottom centre of the first-stage body
 // (the engine bell hangs below it, to y = +70). Full stack is about 960 units tall at s = 1.
-import { C, INK, at, path, rect, circle, ellipse, line, flat, text, clamp, lerp, rnd, wob } from '../../../engine/core.js';
+import { C, INK, at, path, rect, circle, ellipse, line, flat, text, clamp, lerp, rnd, wob, ease } from '../../../engine/core.js';
 
 const BODY = '#f3efe4', BODY_SH = '#d9d3c4', BAND = '#2f2e38', METAL = '#8d8a86';
 export const ROCKET = { r: 52, s1: 520, inter: 70, s2: 190, nose: 150 };
@@ -85,25 +85,123 @@ export function launchStand() {
     rect(-90, -130, 180, 20, { fill: '#6d6b72', r: 4, sw: 6 });
 }
 
-// smoke trail through points [[x,y],...] (frame coords); age 0..1 per point grows the puffs; dark for a failure
-export function smoke(pts, { r0 = 30, r1 = 90, color = '#f1ede2', shade = 'rgba(0,0,0,0.12)', seed = 1, t = 0 } = {}) {
-  let s = '';
-  pts.forEach(([x, y, a = 1], i) => {
-    const r = lerp(r0, r1, clamp(a)) * (0.8 + 0.4 * rnd(seed + i * 1.7)), wx = wob(t, 0.4, seed + i) * 8 * a;
-    s += circle(x + wx, y, r, { fill: color, sw: 6 }) + flat(`M${x + wx + r * 0.2},${y - r * 0.9} A${r},${r} 0 0 1 ${x + wx + r * 0.2},${y + r * 0.9} A${r * 0.8},${r} 0 0 0 ${x + wx + r * 0.2},${y - r * 0.9} Z`, shade);
-  });
+// ---- smoke (owner, 2026-12-10: no circles for rocket smoke). Smoke is drawn as one continuous ribbon that
+// widens and billows with age, as a low smoke bank on the ground, or as one ragged cloud, never as rows of dots.
+
+const fx = v => Math.round(v * 10) / 10;
+// a smooth closed path through points (Catmull-Rom as cubic Beziers)
+export function smoothClosed(P) {
+  const n = P.length, q = i => P[(i + n) % n];
+  let d = `M${fx(P[0][0])},${fx(P[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = q(i - 1), p1 = q(i), p2 = q(i + 1), p3 = q(i + 2);
+    d += ` C${fx(p1[0] + (p2[0] - p0[0]) / 6)},${fx(p1[1] + (p2[1] - p0[1]) / 6)} ${fx(p2[0] - (p3[0] - p1[0]) / 6)},${fx(p2[1] - (p3[1] - p1[1]) / 6)} ${fx(p2[0])},${fx(p2[1])}`;
+  }
+  return d + ' Z';
+}
+export function smoothOpen(P) {
+  const n = P.length, q = i => P[Math.max(0, Math.min(n - 1, i))];
+  let d = `M${fx(P[0][0])},${fx(P[0][1])}`;
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = q(i - 1), p1 = q(i), p2 = q(i + 1), p3 = q(i + 2);
+    d += ` C${fx(p1[0] + (p2[0] - p0[0]) / 6)},${fx(p1[1] + (p2[1] - p0[1]) / 6)} ${fx(p2[0] - (p3[0] - p1[0]) / 6)},${fx(p2[1] - (p3[1] - p1[1]) / 6)} ${fx(p2[0])},${fx(p2[1])}`;
+  }
+  return d;
+}
+// resample a polyline [[x,y,age],...] to n points evenly spread along its length (age interpolated)
+function resample(pts, n) {
+  const seg = []; let L = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  if (L < 1) return null;
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    let want = (k / (n - 1)) * L, i = 0;
+    while (i < seg.length - 1 && want > seg[i]) { want -= seg[i]; i++; }
+    const f = seg[i] ? Math.min(1, want / seg[i]) : 0, A = pts[i], B = pts[i + 1];
+    out.push([lerp(A[0], B[0], f), lerp(A[1], B[1], f), lerp(A[2] ?? 1, B[2] ?? 1, f)]);
+  }
+  return out;
+}
+
+// exhaust ribbon through [[x,y,age],...]: age 0 = fresh (thin, at the nozzle), 1 = old (wide, billowing).
+// w0/w1 = half-width fresh/old; wave = how lumpy the edges get with age; t moves the billows slowly.
+export function contrail(pts, { w0 = 8, w1 = 40, color = '#f4f0e6', shade = 'rgba(0,0,0,0.13)', seed = 1, t = 0, sw = 6, wave = 0.22, steps = 26, op = 1 } = {}) {
+  const P = pts.length >= 2 && resample(pts, steps);
+  if (!P) return '';
+  const Lf = [], Rt = [], Sh = [], Hi = [];
+  for (let i = 0; i < P.length; i++) {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+    const nx = -dy, ny = dx, age = clamp(P[i][2]);
+    const half = lerp(w0, w1, Math.sqrt(age));
+    const hl = half * (1 + wave * age * Math.sin(i * 1.7 + seed * 2.3 + t * 2.2));
+    const hr = half * (1 + wave * age * Math.sin(i * 1.3 + seed * 4.1 - t * 1.9 + 1.4));
+    const [x, y] = P[i];
+    Lf.push([x + nx * hl, y + ny * hl]); Rt.push([x - nx * hr, y - ny * hr]);
+    Sh.push([x - nx * hr * 0.15, y - ny * hr * 0.15]);
+    Hi.push([x + nx * hl * 0.5, y + ny * hl * 0.5]);
+  }
+  // rounded caps: one point beyond each end
+  const cap = (i, j, k) => { const [x, y] = P[i], [px, py] = P[j], d = Math.hypot(x - px, y - py) || 1, h = (Math.hypot(Lf[i][0] - Rt[i][0], Lf[i][1] - Rt[i][1]) / 2) * k; return [x + (x - px) / d * h, y + (y - py) / d * h]; };
+  const last = P.length - 1;
+  const outline = [cap(0, 1, 0.8), ...Lf, cap(last, last - 1, 0.6), ...Rt.slice().reverse()];
+  let s = path(smoothClosed(outline), { fill: color, sw, op });
+  s += `<path d="${smoothClosed([...Sh, ...Rt.slice().reverse()])}" fill="${shade}" opacity="${op}"/>`;
+  // soft highlight along the lit side of the older part
+  const k0 = Math.floor(P.length * 0.35);
+  const hi = Hi.slice(0, Math.max(2, P.length - k0)).filter((_, i) => P[i][2] > 0.25);
+  if (hi.length >= 2) s += path(smoothOpen(hi), { stroke: 'rgba(255,255,255,0.7)', sw: Math.max(3, w1 * 0.18), fill: 'none', op });
   return s;
 }
 
-// a sputtering puff burst (failure) around (0,0); p 0..1
-export function burst(p = 0, { r = 150, n = 9, seed = 2, color = '#5b5a60', hot = true } = {}) {
+// compatibility name used by the older shots: a ribbon instead of the old row of puffs
+export function smoke(pts, o = {}) {
+  return contrail(pts, { w0: o.r0 ?? 10, w1: o.r1 ?? 40, color: o.color, shade: o.shade, seed: o.seed, t: o.t });
+}
+
+// a low bank of exhaust smoke rolling out sideways from a pad (origin: ground at the rocket axis). k 0..1 grows it.
+export function smokeBank(k = 1, { w = 320, h = 90, color = '#f4f0e6', t = 0, seed = 2 } = {}) {
+  if (k <= 0) return '';
+  const W2 = w * (0.3 + 0.7 * k), H2 = h * k, P = [];
+  const n = 13;
+  for (let i = 0; i <= n; i++) {
+    const u = -1 + (2 * i) / n, top = Math.pow(1 - u * u, 0.6);
+    P.push([u * W2, -H2 * top * (1 + 0.16 * Math.sin(i * 2.1 + seed + t * 2.5)) ]);
+  }
+  P.push([W2 * 0.9, 8], [-W2 * 0.9, 8]);
+  let s = path(smoothClosed(P), { fill: color, sw: 6 });
+  s += flat(`M${-W2 * 0.85},6 Q0,${-H2 * 0.35} ${W2 * 0.85},6 Z`, 'rgba(0,0,0,0.12)');
+  return s;
+}
+
+// a jagged blast star (hot) and one ragged smoke cloud around (0,0); p 0..1.4 plays it
+export function blast(p = 0, { r = 150, seed = 2, color = '#5b5a60', hot = true, t = 0 } = {}) {
   if (p <= 0 || p >= 1.4) return '';
+  const op = clamp(1.4 - p), k = ease.out(clamp(p)), n = 12, P = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + 0.2 * Math.sin(seed + i), rr = r * (0.35 + 0.65 * k) * (0.7 + 0.35 * rnd(seed + i * 3.1)) * (1 + 0.06 * Math.sin(t * 3 + i));
+    P.push([Math.cos(a) * rr, Math.sin(a) * rr - 0.25 * r * k]);
+  }
+  let s = path(smoothClosed(P), { fill: color, sw: 6, op });
+  s += `<path d="${smoothClosed(P.map(([x, y]) => [x * 0.55 + r * 0.12, y * 0.55 + r * 0.1]))}" fill="rgba(0,0,0,0.18)" opacity="${op}"/>`;
+  if (hot && p < 0.7) {
+    const h = r * 0.75 * (1 - p / 0.7) + r * 0.2, star = [];
+    for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2, rr = (i % 2 ? 0.45 : 1) * h * (0.85 + 0.3 * rnd(seed + i)); star.push(`${fx(Math.cos(a) * rr)},${fx(Math.sin(a) * rr)}`); }
+    s += `<polygon points="${star.join(' ')}" fill="${C.orange}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+    s += `<polygon points="${star.map(q => q.split(',').map(v => fx(v * 0.5)).join(',')).join(' ')}" fill="${C.yellow}"/>`;
+  }
+  return s;
+}
+export const burst = (p, o = {}) => blast(p, o);
+
+// rising steam: wavy strokes that drift up and fade (origin at the source); p loops 0..1
+export function steam(t, { n = 3, h = 160, spread = 60, seed = 1, color = '#e9e4d8' } = {}) {
   let s = '';
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + rnd(seed + i) * 0.5, d = r * Math.min(1, p) * (0.6 + 0.5 * rnd(seed + i * 3));
-    s += circle(Math.cos(a) * d, Math.sin(a) * d, (40 + 30 * rnd(seed + i * 5)) * (1 - 0.35 * p), { fill: color, sw: 6, op: clamp(1.4 - p) });
+    const ph = (t * 0.9 + i / n) % 1, x = (i - (n - 1) / 2) * spread * 0.6, y = -h * ph;
+    const d = `M${fx(x)},${fx(y)} c-18,-20 18,-40 0,-60 c-18,-20 18,-40 0,-60`;
+    s += path(d, { stroke: INK, sw: 14, op: 0.8 * (1 - ph) }) + path(d, { stroke: color, sw: 7, op: 1 - ph });
   }
-  if (hot && p < 0.6) s += circle(0, 0, r * 0.5 * (1 - p), { fill: C.orange, sw: 6 }) + circle(0, 0, r * 0.3 * (1 - p), { fill: C.yellow, stroke: 'none' });
   return s;
 }
 

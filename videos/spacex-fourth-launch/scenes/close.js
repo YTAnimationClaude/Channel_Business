@@ -3,7 +3,7 @@ import { W, H, C, INK, at, tween, ramp, keys, pop, popInOut, shake, wob, rnd, te
 import { person, idle, talk, bubble } from '../../../engine/character.js';
 import { poster, controlShot } from './shared.js';
 import { spaceSet, officeCorner, islet } from '../props/sets.js';
-import { falcon, stage1, stage2, flame, smoke, launchStand, launchTower, capsule, ROCKET } from '../props/rocket.js';
+import { falcon, stage1, stage2, flame, contrail, smokeBank, launchStand, launchTower, capsule, ROCKET } from '../props/rocket.js';
 import { zcam, orbitArc, riseLines, contractDoc, station, sweatDrops } from '../props/extras.js';
 import { execDesk, deskPhone, wallClock } from '../../../engine/props/office.js';
 import { confettiBurst, confettiRain, sparkle } from '../../../engine/props/stagecraft.js';
@@ -18,7 +18,9 @@ function padScreen(t, tLift) {
   s += at({ x: 0, y: 120, s: 0.36 }, at({ x: -540, y: -1080 }, islet({ t, padX: 540, padY: 1080 })));
   const up = t > tLift ? Math.pow(t - tLift, 2) * 260 : 0;
   s += at({ x: 0, y: 84, s: 0.3 }, launchTower({ h: 1100, x: 150, arms: 1 - ramp(t, tLift - 0.3, tLift) }) + launchStand());
-  if (t > tLift - 0.15) s += smoke([[-60, 80, 0.6], [60, 80, 0.7], [-120, 86, 0.3], [120, 86, 0.4]].map(([x, y, a]) => [x, y, a * ramp(t, tLift - 0.15, tLift + 0.6)]), { r0: 10, r1: 60, seed: 7, t });
+  // exhaust: a ribbon from the pad up to the nozzle as it climbs, and a smoke bank rolling out over the pad
+  if (t > tLift) s += contrail([[0, 84, 1], [0, 84 - up * 0.5, 0.5], [0, 84 - up + 6, 0]], { w0: 5, w1: 26, wave: 0.3, seed: 7, t, sw: 4 });
+  if (t > tLift - 0.15) s += at({ y: 86 }, smokeBank(ramp(t, tLift - 0.15, tLift + 0.8, ease.out), { w: 150, h: 40, t, seed: 7 }));
   s += at({ x: 0, y: 66 - up, s: 0.3 }, falcon({ t, flame: t > tLift - 0.1 ? 1 : 0 }));
   return cd + at({ clip: cid }, s);
 }
@@ -66,7 +68,15 @@ export default function (n) {
         const sepT = Math.max(0, t - t1);
         const s1y = s2y + STAGE_GAP * sc + 30 * sc + sepT * sepT * 420 + sepT * 80;
         // gentle turn along the orbit at the end
-        const turn = ramp(t, tO - 0.2, ctx.dur, ease.inOut) * 50;
+        const turnAt = tt => ramp(tt, tO - 0.2, ctx.dur, ease.inOut) * 50, turn = turnAt(t);
+        // exhaust ribbon behind the stack until the first stage lets go, then a thin one behind the upper stage
+        {
+          const BX = tt => lerp(820, 560, ramp(tt, 0, tO, ease.inOut)), TIP = tt => lerp(1150, 600, ramp(tt, 0, tO, ease.out));
+          const n1 = tt => [BX(tt), TIP(tt) + (ROCKET.s2 + ROCKET.nose) * sc + STAGE_GAP * sc + 30 * sc + 70 * sc];
+          const e1 = Math.min(t, t1), pts = [];
+          for (let k = 0; k < 16; k++) { const tt = e1 - k * 0.12; const [px, py] = n1(Math.max(0, tt)); pts.push([px + k * 10, py + (tt < 0 ? -tt * 900 : 0) + k * 30, Math.min(1, (t - tt) / 1.4)]); }
+          s += contrail(pts, { w0: 9, w1: 46, wave: 0.3, seed: 5, t, op: 1 - ramp(t, t1, t1 + 0.45) });
+        }
         s += at({ x: bx - (t > t1 ? sepT * 30 : 0), y: s1y, s: sc, r: t > t1 ? -sepT * 14 : 0 }, stage1({ t, flame: t < t1 ? 1 : 0 }));
         s += at({ x: bx + turn * 2, y: s2y, s: sc, r: turn }, stage2({ t, nozzleShow: t > t1, flame: t > t2 - 0.05 ? (t > tO + 0.6 ? 0.3 : 1) : 0 }));
         if (og > 0) for (const [dx, dy, r, ph] of [[-200, -60, 40, 0], [190, -110, 30, 1.6], [260, 60, 24, 3]]) s += at({ x: 540 + dx, y: 600 + dy, s: og * (0.8 + 0.2 * Math.sin(t * 6 + ph)) }, sparkle(r, {}));

@@ -20,3 +20,8 @@ by the first and last shot and the control-room picture are in `scenes/shared.js
 `props/` (rocket, island, space, factory, control room, office).
 
 Musk is drawn as a neutral generic figure (no caricature), as the idea's caution asked.
+
+Revised 2026-12-10 (owner: rocket flights and smoke): smoke is drawn as ribbons, smoke banks and ragged clouds
+(`contrail`, `smokeBank`, `blast`, `steam` in `props/rocket.js`), never as circles; the hook replays the three failed
+flights on "three rockets" (each trail rewinds, a small rocket flies it again and breaks); the crash arcs over on a
+curve with its trail drawn from the nozzle; the climb leans and shudders with its exhaust streaming out of the frame.

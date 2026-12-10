@@ -84,6 +84,11 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   every 8-10 seconds.
 - Entrances use `pop()` (overshoot) or a slide with `ease.out`; impacts get `shake()`. Nothing drifts in
   linearly.
+- Smoke is never drawn as circles (owner, 2026-12-10): exhaust and trails are one continuous ribbon that widens and
+  billows with age, ground smoke is a low bank, a crash is one ragged cloud with a hot star (`engine/props/smoke.js`).
+- Flying things fly: a rocket, plane or car follows a curved path, leans into it and shudders, with its trail drawn
+  from the nozzle behind it as it goes. A failure is shown happening (the flight plays, then it breaks), not as a
+  finished, static trail. A trail that must stay on a poster frame replays when the narration names it.
 - Speech bubbles carry short paraphrases of what the narrator says. Dialogue is dramatised, never
   presented as a verbatim quote unless it is one.
 

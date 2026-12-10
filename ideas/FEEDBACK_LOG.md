@@ -40,3 +40,9 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 - Logged here for the history (rule already in `CLAUDE.md` and `tools/stray_check.py`, commit 6a82d71): the owner's note on two other channels' videos, "when the voice starts a new phrase, it says the first letter of the new word, like a stutter". Lesson: pauses are added or cut only in real silence found from the sound, never at the voice service's word times; the build stops when it hears a stray word piece.
 - Rules re-read for duplicates and contradictions: none found (logos now in `CLAUDE.md`, `docs/STYLE.md`, `docs/SCENE-BRIEF.md` and `ideas/IDEA_BOARD.md` agree).
 - No dropped ideas yet, so no "Ideas:" lessons.
+
+## 2026-12-10 (spacex-fourth-launch, Request changes at voice review)
+- "Change the animation of the tickets flying. I don't like the circles that indicate the rocket smoke" ("tickets" read as
+  rockets). Lessons: smoke is never circles (ribbons, banks, one ragged cloud; `engine/props/smoke.js`); flying things
+  fly along curved paths with their trail drawn behind them, and failures play out instead of sitting as static trails.
+  `CLAUDE.md` and `docs/STYLE.md` (Motion).

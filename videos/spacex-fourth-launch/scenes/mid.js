@@ -2,7 +2,7 @@
 import { W, H, C, INK, at, tween, ramp, keys, pop, popInOut, shake, wob, rnd, text, rect, circle, ellipse, line, path, flat, ease, clamp, lerp } from '../../../engine/core.js';
 import { person, idle, talk } from '../../../engine/character.js';
 import { spaceSet, islandSet, islet, factorySet, officeCorner, palm } from '../props/sets.js';
-import { falcon, stage1, stage2, flame, contrail, burst, payloadBox, launchStand, launchTower, ROCKET } from '../props/rocket.js';
+import { falcon, stage1, stage2, flame, burst, payloadBox, launchStand, launchTower, ROCKET } from '../props/rocket.js';
 import { zcam, orbitArc, redX, riseLines, sweatDrops } from '../props/extras.js';
 import { execDesk, wallClock } from '../../../engine/props/office.js';
 import { musk, crew } from '../cast.js';
@@ -37,14 +37,7 @@ export default function (n) {
         const ry = RY(t), rx = RX(t) + Math.sin(t * 47) * 2.5 * (t < tSep ? 1 : 0);
         // the rocket leans into its climb (gravity turn), more while it slides left
         const tilt = -7 * ramp(t, 0, tS + 0.6, ease.inOut) - 3 * Math.sin(t * 1.7);
-        // exhaust ribbon: streams from the nozzle straight down out of the frame (the camera rides with the rocket),
-        // bending where the rocket slid sideways; it thins and fades as the air runs out
-        const air = 1 - p * 0.75;
-        if (t < tSep + 0.6) {
-          const pts = [];
-          for (let k = 0; k < 16; k++) { const tt = t - k * 0.12; pts.push([RX(Math.max(0, tt)), ry + 80 + k * 70 + (t - tt) * 60, Math.min(1, k / 9)]); }
-          s += contrail(pts, { w0: 9, w1: 70 * air + 14, wave: 0.3, seed: 6, t, op: t > tSep ? 1 - ramp(t, tSep, tSep + 0.6) : 1 });
-        }
+        // no exhaust smoke (owner, 2026-12-10): the flame, the rise lines and the passing clouds carry the speed
         const sep = t > tSep ? (t - tSep) * 300 : 0;
         const s1y = ry + (t > tSep ? (t - tSep) * (t - tSep) * 500 : 0);
         let rk = at({ x: rx, y: s1y, s: 0.6, r: t > tSep ? -(t - tSep) * 20 : 0 }, stage1({ t, flame: t < tSep ? 1 : 0 }));
@@ -63,7 +56,7 @@ export default function (n) {
     const tWb = w('L4', 'wobble'), tSh = w('L4', 'shut'), tEa = w('L4', 'early');
     out.push({
       id: 'wobble', from,
-      sfx: [[tWb, 'swish', 0.5], [tWb + 0.45, 'swish', 0.5], [tSh, 'fail', 0.7], [tEa, 'whoosh', 0.4]],
+      sfx: [[tWb, 'swish', 0.5], [tWb + 0.45, 'swish', 0.5], [tSh, 'fizzle', 0.6], [tEa, 'whoosh', 0.4]],
       render(t, ctx) {
         const amp = 4 + 26 * ramp(t, tWb, tSh, ease.in);
         const sway = Math.sin((t - tWb) * 9) * amp * (t > tWb ? 1 : 0.15);
@@ -76,7 +69,6 @@ export default function (n) {
         scr += orbitArc(0, 1600, 1760, -Math.PI * 0.62, -Math.PI * 0.38, { sw: 6, dash: '4 18' });
         const x = sway * 1.5 + fall * 90, y = 60 + fall * 260;
         scr += at({ x, y: y - 60, s: 0.62, r: sway + fall * 140 }, stage2({ t, flame: fk }));
-        if (t > tSh) scr += at({ x: x - 6, y: y + 30 }, burst((t - tSh) / 0.7, { r: 50, n: 7, color: '#6d6b72', hot: false }));
         scr = cd + at({ clip: cid }, scr);
         const react = t < tWb ? 'watch' : (t < tSh ? 'tense' : 'drop');
         const mk = t > tSh ? { mood: 'sad', armL: 'face', armR: 'down', lookY: 0.3 } : (t > tWb ? { mood: 'worried', armL: 'chin', sweat: 1 } : { mood: 'neutral' });
@@ -93,7 +85,7 @@ export default function (n) {
     const tSp = w('L5', 'spent'), tB = w('L5', 'bumped'), tAb = w('L5', 'above');
     out.push({
       id: 'bump', from,
-      sfx: [[tSp - 0.2, 'swish', 0.5], [tB, 'thud', 0.9], [tB + 0.05, 'boom', 0.4], [tAb, 'whoosh', 0.4]],
+      sfx: [[tSp - 0.2, 'swish', 0.5], [tB, 'breakup', 0.85], [tAb, 'whoosh', 0.4]],
       render(t, ctx) {
         let s = spaceSet({ t: t + 6, earthY: 1500, rot: 140 + t * 30 });
         s += orbitArc(540, 2600, 2150, -Math.PI * 0.68, -Math.PI * 0.32);

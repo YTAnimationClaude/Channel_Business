@@ -1,10 +1,10 @@
 // The poster picture shared by the first shot and the last shot (the loop): dusk over the launch island, the dashed
-// orbit line high in the sky, three smoke trails that fall short of it (each ending in a dark puff and a red cross),
+// orbit line high in the sky, three dashed flight paths that fall short of it (each ending in a broken rocket and a red cross),
 // the fourth rocket waiting on the pad, Musk and an engineer on the beach looking up.
 import { C, INK, at, path, line, rect, circle, ellipse, flat, clamp, lerp, wob, pop } from '../../../engine/core.js';
 import { person, idle } from '../../../engine/character.js';
 import { islandSet, beachFront } from '../props/sets.js';
-import { falcon, stage1, stage2, launchStand, launchTower, contrail, blast, flame } from '../props/rocket.js';
+import { falcon, stage1, stage2, launchStand, launchTower, flightPath, blast, flame } from '../props/rocket.js';
 import { orbitArc, redX } from '../props/extras.js';
 import { musk, crew } from '../cast.js';
 
@@ -31,14 +31,13 @@ export const TRAILS = [
   { pts: [[700, 990], [742, 880], [790, 760], [836, 650], [870, 560], [892, 490]], end: [900, 460], rot: 160, xo: [-80, -10] },                         // stages bumped
 ];
 
-// a small failed rocket at the end of a trail: tumbling, nose down, with a dark puff behind it
+// a small failed rocket at the end of a flight path: tumbling, nose down, burning at the break (no smoke)
 export function brokenRocket(x, y, rot, k = 1, c = 0, i = 0) {
-  // two halves of a rocket bent apart at the break, a dark puff and a little fire at the break
+  // two halves of a rocket bent apart at the break and a little fire at the break
   const r = rot + Math.sin(c * 2 + i) * 4, sc = 0.24 * k;
   let body = at({ x: 0, y: 0, r: 12 }, at({ y: 260 }, stage1({ t: c, label: false })));          // lower half hangs below the break
   body += at({ x: 0, y: -40, r: -14 }, stage2({ t: c, nozzleShow: false }));                      // upper half above it
-  let s = at({ x, y }, blast(0.45, { r: 46 * k, hot: false, color: '#5b5a60', seed: 5 + i * 3, t: c }));
-  s += at({ x, y, s: sc, r }, body);
+  let s = at({ x, y, s: sc, r }, body);
   s += at({ x, y, s: 0.5 * k }, flame(0.8, c + i, { w: 90, len: -150 }));
   return s;
 }
@@ -51,15 +50,15 @@ export function poster(st = {}) {
   const og = st.orbitGlow || 0;
   if (og > 0) s += orbitArc(ocx, ocy, orr, -Math.PI * 0.68, -Math.PI * 0.32, { p: 1, sw: 9 + 14 * og, color: '#fff7d0', op: 0.35 * og, dash: '1 0' });
   s += orbitArc(ocx, ocy, orr, -Math.PI * 0.68, -Math.PI * 0.32, { p: st.orbitP ?? 1, sw: 10 + 3 * og, dash: '6 30' });
-  // the three failed flights: smoke ribbons from the pad to where each one failed. st.fly[i] (0..1) replays flight i:
-  // the old ribbon rewinds to the pad, then a small rocket flies the path again, drawing a fresh ribbon behind it,
-  // and the broken rocket comes back with a blast when it arrives (st.boom[i] = seconds since it arrived).
+  // the three failed flights: dashed flight-path lines from the pad to where each one failed (no smoke, owner
+  // 2026-12-10). st.fly[i] (0..1) replays flight i: the old path rewinds to the pad, then a small rocket flies it again,
+  // drawing the dashed line behind it, and breaks apart (flash and shards) when it arrives (st.boom[i] = seconds since).
   TRAILS.forEach((tr, i) => {
     const P = sample(tr.pts, 30), n = P.length, f = st.fly ? st.fly[i] : null;
     let u = 1;
     if (f !== null && f !== undefined && f < 1) u = f < 0.2 ? 1 - f / 0.2 : (f - 0.2) / 0.8;   // rewind, then fly
     const m = Math.max(2, Math.round(u * (n - 1)) + 1);
-    if (u > 0.02) s += contrail(P.slice(0, m).map(([x, y], j) => [x, y, 1 - j / (n - 1) * (n - 1) / (m - 1)]), { w0: 5, w1: 36, wave: 0.3, color: '#fbf3e4', shade: 'rgba(120,70,60,0.2)', seed: 3 + i * 9, t: c, sw: 6 });
+    if (u > 0.02) s += flightPath(P.slice(0, m), { sw: 8 });
     if (f !== null && f !== undefined && f >= 0.2 && f < 1) {
       const h = P[m - 1], q = P[Math.max(0, m - 3)], ang = Math.atan2(h[0] - q[0], q[1] - h[1]) * 180 / Math.PI;
       s += at({ x: h[0], y: h[1], r: ang }, at({ s: 0.22, y: -70 * 0.22 }, falcon({ t: c, flame: 1, label: false })));

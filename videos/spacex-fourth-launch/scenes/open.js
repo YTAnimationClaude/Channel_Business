@@ -3,7 +3,7 @@ import { W, H, C, INK, at, tween, ramp, keys, pop, shake, wob, rnd, text, rect, 
 import { person, idle, talk } from '../../../engine/character.js';
 import { poster } from './shared.js';
 import { islandSet, islet, factorySet, palm } from '../props/sets.js';
-import { falcon, stage1, launchStand, launchTower, flame, contrail, smokeBank, blast, steam } from '../props/rocket.js';
+import { falcon, stage1, launchStand, launchTower, flame, blast } from '../props/rocket.js';
 import { zcam, riseLines } from '../props/extras.js';
 import { musk, crew } from '../cast.js';
 
@@ -20,7 +20,7 @@ export default function (n) {
     const t3 = w('L1', 'three'), tF = w('L1', 'failed'), tO = w('L1', 'orbit');
     out.push({
       id: 'hook', from,
-      sfx: [[t3 - 0.04, 'whoosh', 0.45], [t3 + 0.22, 'whoosh', 0.45], [t3 + 0.48, 'whoosh', 0.45], [t3 + 0.48, 'boom', 0.35], [t3 + 0.74, 'boom', 0.35], [t3 + 1.0, 'boom', 0.35], [tF, 'fail', 0.6], [tO, 'sparkle', 0.6]],
+      sfx: [[t3 - 0.04, 'whoosh', 0.45], [t3 + 0.22, 'whoosh', 0.45], [t3 + 0.48, 'whoosh', 0.45], [t3 + 0.48, 'breakup', 0.45], [t3 + 0.74, 'breakup', 0.45], [t3 + 1.0, 'breakup', 0.45], [tF, 'stamp', 0.5], [tO, 'sparkle', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.06, ease.linear);
         // the three flights replay one after another on "three rockets": rewind, fly, fail
@@ -106,7 +106,7 @@ export default function (n) {
     const dur = w('L3', 'It') - 0.1;
     out.push({
       id: 'nut', from,
-      sfx: [[tC, 'scribble', 0.4], [tL, 'tick', 0.6], [tL + 0.35, 'tick', 0.5], [tE, 'splash', 0.4], [tE + 0.1, 'fail', 0.3]],
+      sfx: [[tC, 'scribble', 0.4], [tL, 'tick', 0.6], [tL + 0.35, 'tick', 0.5], [tE, 'splash', 0.4], [tE + 0.1, 'whoosh', 0.35]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.1, ease.linear);
         // engine bay: dark metal walls with rivets and pipes
@@ -142,8 +142,7 @@ export default function (n) {
         s += path('M200,1220 L340,1080 L740,1080 L880,1220 Z', { fill: '#6d6b72', sw: 8 }) + rect(330, 1050, 420, 40, { fill: '#5b5a60', sw: 7, r: 8 });
         const hot = 0.5 + 0.5 * Math.sin(t * 5);
         s += path('M230,1210 L350,1094 L730,1094 L850,1210', { stroke: '#ff8a3a', sw: 10, op: 0.5 + 0.3 * hot });
-        // sizzle puffs where the drops land
-        if (t > tE) s += at({ x: 540, y: 1060 }, steam(t - tE, { n: 3, h: 180, spread: 110, seed: 2 }));
+        // the drops land and the hot engine catches fire (no steam or smoke)
         if (t > tE + 0.1) s += at({ x: 540, y: 1075 }, flame(clamp((t - tE - 0.1) * 2) * 0.5, t, { w: 120, len: -200 }));
         return zcam({ zoom, fx: 540, fy: 820, dx: shake(t, tE, 6, 0.3) }, s);
       },
@@ -157,7 +156,7 @@ export default function (n) {
     const tFi = w('L3', 'fire'), tCr = w('L3', 'crashed'), tR = w('L3', 'reef');
     out.push({
       id: 'crash', from,
-      sfx: [[0.05, 'rise', 0.6], [tFi, 'fail', 0.5], [tCr, 'whoosh', 0.6], [tR + 0.05, 'boom', 0.8], [tR + 0.15, 'splash', 0.7]],
+      sfx: [[0.05, 'rise', 0.6], [tFi, 'whoosh', 0.4], [tCr, 'whoosh', 0.6], [tR + 0.05, 'breakup', 0.9], [tR + 0.15, 'splash', 0.7]],
       render(t, ctx) {
         let s = islandSet({ t, sky: 'day', horizon: 900, padX: 600, padY: 1160 });
         const padY = 1100;
@@ -174,21 +173,7 @@ export default function (n) {
           return [x + (tt > 0.1 && tt < tCr ? Math.sin(tt * 53) * 3 : 0), y, ang];
         };
         const [x, y, ang] = F(t);
-        // smoke ribbon from the nozzle: white while it climbs, dark and thick once it is on fire
-        const nz = (tt) => { const [xx, yy, aa] = F(tt), r = aa * Math.PI / 180; return [xx - Math.sin(r) * 245, yy + Math.cos(r) * 245]; };
-        const tEnd = Math.min(t, tR);
-        if (t > 0.12) {
-          const N = 34, pts = [];
-          for (let k = 0; k < N; k++) { const tt = lerp(0.08, tEnd, 1 - Math.pow(1 - k / (N - 1), 2)); const [px, py] = nz(tt); pts.push([px, py, clamp((tEnd - tt) / 1.6)]); }
-          if (t >= tR) pts.push([330, 960, 0], [270, 1110, 0]);   // the body came down here: the ribbon reaches the reef
-          s += contrail(pts, { w0: 12, w1: 64, wave: 0.3, seed: 4, t, color: '#f4f0e6' });
-          if (t > tFi) {
-            const dk = [];
-            for (let k = 0; k < 24; k++) { const tt = lerp(tFi, tEnd, 1 - Math.pow(1 - k / 23, 2)); const [px, py] = nz(tt); dk.push([px, py, clamp((tEnd - tt) / 1.2)]); }
-            if (t >= tR) dk.push([330, 960, 0], [270, 1110, 0]);
-            if (tEnd - tFi > 0.05) s += contrail(dk, { w0: 5, w1: 26, wave: 0.35, seed: 8, t, color: '#8a8790', shade: 'rgba(0,0,0,0.18)', sw: 5 });
-          }
-        }
+        // no smoke (owner, 2026-12-10): only the flame at the nozzle and the fire round the engine
         if (t < tR + 0.05) {
           let r = at({ y: 480 - 60 }, falcon({ t, flame: t > 0.05 ? (t > tCr ? 0.4 : 1) : 0 }));
           // fire round the engine on "fire"
@@ -196,12 +181,10 @@ export default function (n) {
           if (fk > 0) for (let i = 0; i < 5; i++) r += at({ x: -60 + i * 30, y: 480 - 70 - (i % 2) * 40, s: fk * (0.8 + 0.3 * Math.sin(t * 17 + i)) }, flame(1, t + i, { w: 70, len: -170, seed: i }));
           s += at({ x, y, s: 0.5, r: ang }, r);
         }
-        // a puff of smoke on the pad at lift-off, rolling out sideways
-        if (t > 0.05) s += at({ x: 600, y: padY - 20 }, smokeBank(ramp(t, 0.05, 0.8, ease.out) * (1 - 0.4 * ramp(t, 1.2, 2.2)), { w: 260, h: 80, t, seed: 3 }));
-        // impact on the reef: splash and smoke burst
+        // impact on the reef: flash, flying shards and the splash
         if (t > tR) {
           const p = (t - tR) / 0.9;
-          s += at({ x: 230, y: 1170 }, blast(p, { r: 220, color: '#6d6b72', t }));
+          s += at({ x: 230, y: 1170 }, blast(p, { r: 220, n: 10, seed: 4 }));
           // the splash: water spurts flung out as teardrops
           for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.15 + 0.7 * i / 7), d = 150 + 200 * ease.out(clamp(p)), dx = Math.cos(a) * d, dy = Math.sin(a) * d + 300 * p * p, k2 = 1 - clamp(p) * 0.7, ra = Math.atan2(Math.sin(a) * 260 + 600 * p, Math.cos(a)) * 180 / Math.PI - 90; s += at({ x: 230 + dx, y: 1170 + dy, r: ra, s: k2 }, path('M0,-30 C14,-8 16,8 0,14 C-16,8 -14,-8 0,-30 Z', { fill: '#cfe8f4', sw: 4 })); }
         }

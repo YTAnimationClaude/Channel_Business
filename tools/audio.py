@@ -207,6 +207,27 @@ def sfx_fizzle():
     return fade(out, 0.002, 0.06)
 
 
+
+def sfx_breakup():
+    """A rocket, plane or machine breaking apart (owner, 2026-12-10, spacex-fourth-launch: "change the sound when something
+    breaks, it sounds bad"): a sharp crack, a short tight blast (no long low rumble), a metal tear and debris tinkling
+    down. Use it for breakups, explosions and crashes instead of `boom`, `thud` or the sad-trombone `fail`."""
+    r = np.random.default_rng(23)
+    d = 1.1
+    out = np.zeros(int(d * SR))
+    place(out, bandpass(r.standard_normal(int(0.03 * SR)), 900, 12000) * dec(0.03, 0.006), 0)                 # crack
+    place(out, bandpass(r.standard_normal(int(0.6 * SR)), 140, 3200) * dec(0.6, 0.1) * 0.75, 0.004)           # blast body
+    place(out, sweep(150, 60, 0.28) * dec(0.28, 0.06) * 0.55, 0)                                               # short punch
+    dt = 0.7
+    t = tt(dt)
+    rough = np.clip(0.55 + 0.45 * bandpass(r.standard_normal(len(t)), 15, 90) / 0.05, 0, 1)
+    tear = sum(a * np.sin(2 * np.pi * np.cumsum(f * (1 - 0.06 * t / dt)) / SR) for f, a in ((523, 1), (1187, 0.6), (1931, 0.45), (2877, 0.3)))
+    place(out, tear * rough * dec(dt, 0.16) * 0.22, 0.03)                                                      # metal tear
+    for k in range(11):                                                                                        # debris
+        place(out, bell(r.uniform(2200, 5200), 0.09, 0.02) * r.uniform(0.06, 0.16) * (1 - k / 14), 0.16 + 0.8 * (k / 11) ** 1.3 + r.uniform(0, 0.04))
+    out = fade(out, 0.001, 0.08)
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.95
+
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_")}
 
 # ---------------------------------------------------------------- music bed

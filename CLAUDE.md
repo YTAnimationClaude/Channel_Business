@@ -149,9 +149,14 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   (crackle, buzz, falling beep); not the plain `thud` or the sad-trombone `fail`. Both are new defaults in `tools/audio.py`
   (`docs/ENGINE.md`).
 - **No stutter when a new sentence starts (2026-12-08, owner on Glass Gearbox and Map Says So: "when the voice starts a new phrase, it says the first letter of the new word, like a stutter"):** no short piece of a word may be left alone before a pause. Silence is added or cut only inside the real quiet between words, found from the sound, never at the voice service's word times (they run up to 0.1 s late), and a line is never voiced with the next line's text as context (ElevenLabs `next_text`). Code default: `tools/stray_check.py`, run by `tools/build.sh` right after the narration, stops the build when it hears one; fix it by re-cutting the same take from the history (free), never a new take.
-- **Smoke and flights (2026-12-10, spacex-fourth-launch: "Change the animation of the [rockets] flying. I don't like the
-  circles that indicate the rocket smoke"):** smoke, exhaust and trails are never rows or rings of circles: one continuous
-  ribbon that widens and billows with age, a low smoke bank on the ground, or one ragged cloud with a hot star for a crash
-  (`engine/props/smoke.js`, a new default). Flying things are shown flying: a curved path, a lean into the climb, a shudder,
-  the trail drawn from the nozzle as it goes; a failure plays out (flight, then break) instead of sitting as a finished
-  static trail. `docs/STYLE.md`, Motion.
+- **No smoke at all; flights shown flying (2026-12-10, spacex-fourth-launch: first "I don't like the circles that indicate
+  the rocket smoke", then on the ribbon version "Smoke still looks bad just remove it completely"):** draw no smoke,
+  exhaust trails, smoke banks, puffs, clouds of debris or steam, in any form. Rockets, planes and cars show their flame or
+  motion lines only. Where the picture needs a past flight's route, use a thin dashed flight-path line; a breakup or crash
+  is a hot flash star with metal shards flying off (`engine/props/flight.js`, which replaced `smoke.js`). Flying things
+  are shown flying: a curved path, a lean into the climb, a shudder; a failure plays out (flight, then break) instead of
+  sitting as a finished static picture. `docs/STYLE.md`, Motion.
+- **Things breaking apart sound like it (2026-12-10, spacex-fourth-launch: "change the sound when something breaks, it
+  sounds bad"):** a rocket, plane, car or machine breaking up, exploding or crashing uses `breakup` (sharp crack, short
+  tight blast, metal tear, debris tinkling down), a new default in `tools/audio.py`; not the low rumbling `boom`, a plain
+  `thud` or the sad-trombone `fail`. An engine cutting out uses `fizzle`. `docs/ENGINE.md`.

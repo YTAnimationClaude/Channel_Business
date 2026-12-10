@@ -46,3 +46,7 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
   rockets). Lessons: smoke is never circles (ribbons, banks, one ragged cloud; `engine/props/smoke.js`); flying things
   fly along curved paths with their trail drawn behind them, and failures play out instead of sitting as static trails.
   `CLAUDE.md` and `docs/STYLE.md` (Motion).
+- Second request at voice review: "Smoke still looks bad just remove it completely. Also change the sound when something
+  breaks, it sounds bad". Lessons: no smoke at all, in any form (dashed flight-path lines for routes, flash star and metal
+  shards for breakups; `engine/props/flight.js` replaced `smoke.js`); breakups, explosions and crashes use the new
+  `breakup` sound in `tools/audio.py`, not `boom`, `thud` or `fail`. `CLAUDE.md`, `docs/STYLE.md`, `docs/ENGINE.md`.

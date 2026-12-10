@@ -74,3 +74,8 @@ export default ({ script, timings }) => {
 One function per prop in `engine/props/<topic>.js`, drawn around a local origin stated in a comment, placed
 with `at({x, y, s}, prop())`. Props take options for labels and colours so later videos can reuse them.
 Animated props take a 0..1 progress or a time parameter; they never read a clock themselves.
+
+`engine/props/smoke.js` (2026-12-10): `contrail(pts, {w0, w1, wave, color, t})` draws exhaust or a smoke trail through
+`[[x, y, age], ...]` (age 0 = fresh and thin at the nozzle, 1 = old, wide and billowing); `smokeBank(k, {w, h})` a low
+bank rolling out from a launch pad or a wheel; `blast(p, {r, hot})` one ragged smoke cloud with a jagged hot star
+(explosions, crashes); `steam(t, {n, h})` wavy rising strokes. Use these, never rows of circles, for smoke.

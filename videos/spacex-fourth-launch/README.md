@@ -21,7 +21,13 @@ by the first and last shot and the control-room picture are in `scenes/shared.js
 
 Musk is drawn as a neutral generic figure (no caricature), as the idea's caution asked.
 
-Revised 2026-12-10 (owner: rocket flights and smoke): smoke is drawn as ribbons, smoke banks and ragged clouds
-(`contrail`, `smokeBank`, `blast`, `steam` in `props/rocket.js`), never as circles; the hook replays the three failed
+Revised 2026-12-10 (owner: rocket flights and smoke): smoke was redrawn as ribbons (since removed, see below); the hook replays the three failed
 flights on "three rockets" (each trail rewinds, a small rocket flies it again and breaks); the crash arcs over on a
 curve with its trail drawn from the nozzle; the climb leans and shudders with its exhaust streaming out of the frame.
+
+Revised again 2026-12-10 (owner: "Smoke still looks bad just remove it completely. Also change the sound when something
+breaks"): no smoke anywhere. Rockets show their flame only; the poster's three failed flights are thin dashed flight-path
+lines (`flightPath`), each replayed on "three rockets" as a small rocket draws its line and breaks apart with a flash and
+metal shards (`blast`, `props/rocket.js`); the pad smoke banks, exhaust ribbons, steam and grey crash clouds are gone.
+Breakups (hook, reef crash, stage bump) use the new `breakup` sound, the second flight's engine cut-out `fizzle`, the red
+crosses `stamp`; no `boom` or sad-trombone `fail` on a breakup.

@@ -24,8 +24,8 @@ furniture and wall details, the simple faces. Skip the sponsor segments.
   you need something they lack, build it in your own files and mention it in your report.
 - Take all timing from the narration helper (`n.start('L3')`, `n.word('L3', 'triangles')`), never from
   hard-coded absolute seconds.
-- Draw everything yourself in code. Company names are hand-lettered text in our fonts; do not redraw real
-  logos, mascots or trade dress. Speech bubbles are short paraphrases.
+- Draw everything yourself in code. Company names are hand-lettered text in our fonts; the companies' logos are
+  redrawn by hand in our style where they tell whose place or product it is (`docs/STYLE.md`, Lettering); no mascots. Speech bubbles are short paraphrases.
 - Characters have no hands: arms are ink lines that end at, or curl over, what they hold. Never draw
   mitten circles, fists or fingers on a character.
 - Every shot: full-frame set with depth, a slow camera move, living characters (`idle`, `talk`, mood

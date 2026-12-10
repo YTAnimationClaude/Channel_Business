@@ -31,7 +31,7 @@ the owner asks for that explicitly.
    <now>, updated: <now>}`, removing `worker`, `worker_started`, `progress`, `error`; then `set`
    `jobs/job-build-slug-<slug>` = `{title: "Sketchy Business · build <slug>", line: "job=build slug=<slug>",
    status: "queued", requested: <now>}` (read it first and pass its `version` if it exists).
-3. Tell the owner: the dispatcher starts one worker per job at its next hourly round, and each draft arrives
+3. Tell the owner: the dispatcher starts one worker per job at its next round (every 30 minutes; hourly from 02:00 to 12:00 CET), and each draft arrives
    under Approve voice.
 4. If an idea turns out wrong (the fact does not hold): put the reason in `error`, set it back to `kept` with
    `job` removed. Never drop it yourself.

@@ -1,0 +1,95 @@
+{
+ "title": "The Chatbot Anthropic Kept Back",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "pronounce": {
+  "Amodei": "ˌɑːmoʊdˈeɪ",
+  "Dario": "dˈɑːɹioʊ"
+ },
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Anthropic could have beaten *ChatGPT* to launch. It *chose* not to.",
+   "say": "Anthropic could have beaten Chat G P T to launch. It chose not to.",
+   "gap": 0.3
+  },
+  {
+   "id": "L2",
+   "text": "In *2021,* a small group left *OpenAI* to start *Anthropic.*",
+   "say": "In twenty twenty-one, a small group left Open A.I. to start Anthropic.",
+   "gap": 0.14
+  },
+  {
+   "id": "L3",
+   "text": "Led by siblings *Dario* and *Daniela* *Amodei,* it focused on AI *safety.*",
+   "say": "Led by siblings Dario and Daniela Amodei, it focused on A.I. safety.",
+   "gap": 0.16
+  },
+  {
+   "id": "L4",
+   "text": "By summer *2022,* it had finished training a chatbot: *Claude.*",
+   "say": "By summer twenty twenty-two, it had finished training a chatbot: Claude.",
+   "gap": 0.25
+  },
+  {
+   "id": "L5",
+   "text": "But it *didn't* release it.",
+   "gap": 0.3
+  },
+  {
+   "id": "L6",
+   "text": "It wanted more *safety* testing, and didn't want to kick off an AI *race.*",
+   "say": "It wanted more safety testing, and didn't want to kick off an A.I. race.",
+   "gap": 0.14
+  },
+  {
+   "id": "L7",
+   "text": "So Claude stayed *locked* away.",
+   "gap": 0.3
+  },
+  {
+   "id": "L8",
+   "text": "On *November 30,* OpenAI launched *ChatGPT.*",
+   "say": "On November thirtieth, Open A.I. launched Chat G P T.",
+   "gap": 0.12
+  },
+  {
+   "id": "L9",
+   "text": "*One million* users in *five days.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L9b",
+   "text": "The AI *boom* took off.",
+   "say": "The A.I. boom took off.",
+   "gap": 0.25
+  },
+  {
+   "id": "L10",
+   "text": "Claude reached its first users in *March 2023.*",
+   "say": "Claude reached its first users in March twenty twenty-three.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "*TIME* reported the wait probably cost Anthropic *billions.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L12",
+   "text": "Amodei said he suspects it was the *right* thing to do.",
+   "gap": 0.3
+  },
+  {
+   "id": "L13",
+   "text": "By *2026,* it was valued at *$380 billion,* and then went *public.*",
+   "say": "By twenty twenty-six, it was valued at three hundred eighty billion dollars, and then went public.",
+   "gap": 0.22
+  },
+  {
+   "id": "L14",
+   "text": "Still, it's strange to think that...",
+   "gap": 0.0
+  }
+ ]
+}

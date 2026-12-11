@@ -50,3 +50,6 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
   breaks, it sounds bad". Lessons: no smoke at all, in any form (dashed flight-path lines for routes, flash star and metal
   shards for breakups; `engine/props/flight.js` replaced `smoke.js`); breakups, explosions and crashes use the new
   `breakup` sound in `tools/audio.py`, not `boom`, `thud` or `fail`. `CLAUDE.md`, `docs/STYLE.md`, `docs/ENGINE.md`.
+
+## 2026-12-11 (learn job: all board feedback and notes up to 2026-12-10T11:31Z)
+- Checked: both feedback entries since the last run (spacex-fourth-launch, 2026-12-10T11:03Z "circles that indicate the rocket smoke" and 2026-12-10T11:31Z "remove smoke completely; change the breaking sound") have their lessons on `main` (commits d23cdf3, 1014148) and in the idea's `lessons`. The first smoke lesson (ribbons instead of circles) was already replaced by the owner's newer word, no smoke at all; `CLAUDE.md`, `docs/STYLE.md`, `docs/ENGINE.md`, `engine/props/flight.js` and `tools/audio.py` agree. No new notes or drop reasons.

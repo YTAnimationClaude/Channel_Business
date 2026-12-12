@@ -5,6 +5,7 @@ import { execDesk, nameplate, deskLamp, deskPhone, execChair, plant, wallClock, 
 import { presentationScreen, spotBeam, confettiBurst, confettiRain, sparkle, thoughtCloud } from '../../../engine/props/stagecraft.js';
 import { mug } from '../../../engine/props/basics.js';
 import { officeRoom, wallSign, keynoteStage, audience, counter, statementScreen, stopwatch, guestBadge, portrait, redCarpet, bigLetter, headWall, dayCalendar, homeOfficeNight } from '../props/sets.js';
+import { openaiSign, microsoftSign, microsoftPlaque } from '../props/logos.js';
 import { ceo, president, board, msExec, interimA, interimB, staff } from '../cast.js';
 
 const push = (t, dur, a = 1, b = 1.06) => tween(t, 0, dur, a, b, ease.linear);
@@ -79,7 +80,7 @@ export default function (n) {
       render(t, ctx) {
         let s = officeRoom({ wall: '#e4ddd0', wall2: '#d6cebf', floor: '#7b6a5a', floorY: 1240 });
         s += at({ x: 720, y: 520 }, bigWindow(560, 560, { sky: '#a9d2e8', cols: 3, view: at({ x: -300, y: 280 }, skyline(600, 330, { seed: 12, tower: false })) }));
-        s += at({ x: 160, y: 640 }, wallClock(t, { r: 74 }));
+        s += at({ x: 160, y: 640 }, wallClock(t, { r: 74 })) + at({ x: 160, y: 430 }, microsoftPlaque(140));
         const ring = t > tM && t < tOne;
         const lifted = t > tBk;
         const spill = t > tWa;
@@ -140,7 +141,7 @@ export default function (n) {
       sfx: [[tWk, 'swish', 0.4], [tG, 'pop'], [tG + 0.1, 'ding', 0.5]],
       render(t, ctx) {
         let s = officeRoom({ wall: '#f0ece2', wall2: '#e4dfd2', floor: '#c9bfae', floorY: 1250 });
-        s += at({ x: 540, y: 420 }, wallSign('OpenAI', { w: 460, h: 140, size: 96, fill: '#fbf8f0', ink: INK }));
+        s += at({ x: 540, y: 420 }, openaiSign({ w: 460, h: 140 }));
         s += at({ x: 960, y: 1250 }, plant({ h: 460, sway: Math.sin(t) }));
         // reception desk with a receptionist who does a double take
         s += at({ x: 330, y: 1250, s: 1.5 }, person(staff[3], { ...idle(t, 9), face: 0.4, lookX: 0.8, mood: t > tOf ? 'surprised' : 'happy', mouth: t > tOf ? 'o' : undefined, legs: false, armL: 'table', armR: 'table' }));
@@ -200,7 +201,7 @@ export default function (n) {
         for (let x = -40; x < W + 80; x += 160) s += rect(x, -100, 70, 1340, { fill: '#c5cfda', stroke: 'none' });
         s += rect(-100, 1240, W + 200, H, { fill: '#7d8a99', stroke: 'none' }) + rect(-100, 1218, W + 200, 28, { fill: '#9aa6b2' });
         const open = ramp(t, tM - 0.1, tM + 0.4, ease.out);
-        s += at({ x: 650, y: 1240 }, execDoor({ w: 380, h: 700, open, swing: -1, sign: 'MICROSOFT', leaf: '#3a6e9e', leafDark: '#2c4a78', casing: '#23395e', signFill: '#fbf8f0', signInk: '#2c4a78' }));
+        s += at({ x: 650, y: 1240 }, execDoor({ w: 380, h: 700, open, swing: -1, leaf: '#3a6e9e', leafDark: '#2c4a78', casing: '#23395e' })) + at({ x: 650, y: 1240 - 700 - 170 }, microsoftSign({ w: 520, h: 120 }));
         s += lightSpill(380, 260, { open }).replace('<path', `<path transform="translate(650 1240)"`);
         // carpet unrolls from the door toward the CEO
         const cp = ramp(t, tH - 0.15, tH + 0.5, ease.out);
@@ -301,7 +302,7 @@ export default function (n) {
         const day = Math.min(5, 1 + Math.floor(ramp(t, 0, tF, ease.linear) * 4.99));
         const fl = (ramp(t, 0, tF, ease.linear) * 4.99) % 1;
         s += at({ x: 870, y: 520, s: 1 + 0.12 * Math.sin(clamp((t - tF) / 0.3) * Math.PI) }, dayCalendar({ day, prev: day < 5 ? day : 0, flip: day < 5 ? fl : 0 }));
-        s += at({ x: 160, y: 520 }, wallSign('OpenAI', { w: 280, h: 100, size: 64, fill: '#fbf8f0', ink: INK }));
+        s += at({ x: 205, y: 330 }, openaiSign({ w: 256, h: 84 }));
         const open = ramp(t, tBk - 0.25, tBk + 0.1, ease.out);
         s += at({ x: 540, y: 1240 }, execDoor({ w: 400, h: 720, open, swing: -1, leaf: '#8a9aa8', leafDark: '#6f7f8c', casing: '#5b6a78', light: '#fff2c8' }));
         s += lightSpill(400, 240, { open }).replace('<path', `<path transform="translate(540 1240)"`);

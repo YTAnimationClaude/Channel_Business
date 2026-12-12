@@ -4,6 +4,7 @@ import { W, H, C, INK, at, rect, circle, ellipse, line, path, flat, text, clipRe
 import { person, idle, tone } from '../../../engine/character.js';
 import { skyline } from '../../../engine/props/office.js';
 import { ceo, board } from '../cast.js';
+import { openaiBadge } from './logos.js';
 
 export const CALL = {
   scr: { x: 46, y: 236, w: 988, h: 942 },           // the laptop screen
@@ -36,7 +37,7 @@ export function boardTile(i, st = {}) {
   return at({ x: T.x, y: T.y }, s);
 }
 
-// the CEO's big tile. st: { t, present 0..1, lift (px the chair has risen), mood, mouth, talk, dark 0..1, smoke 0..1, lookY, face, eyes }
+// the CEO's big tile. st: { t, present 0..1, lift (px the chair has risen), mood, mouth, talk, dark 0..1, lookY, face, eyes }
 export function mainTile(st = {}) {
   const M = CALL.main, { w, h } = M, t = st.t ?? 0;
   const [d, id] = clipRect(0, 0, w, h, 18);
@@ -47,7 +48,7 @@ export function mainTile(st = {}) {
     circle(800, 120, 30, { fill: '#ffe08a', sw: 4 }) + at({ x: 540, y: 440 }, skyline(360, 300, { seed: 9, far: '#b9c3d6', near: '#8f9ab3', lit: '#e9eef5', unlit: 'rgba(28,27,34,0.2)', tower: false, litShare: 0.3 })));
   r += rect(554, 54, 312, 392, { r: 6, sw: 6 }) + line(710, 60, 710, 440, { sw: 8, stroke: '#cfc8b4' }) + line(710, 60, 710, 440, { sw: 3 });
   r += rect(530, 30, 40, 450, { fill: '#8a3a4a', r: 6, sw: 5 }) + rect(850, 30, 40, 450, { fill: '#8a3a4a', r: 6, sw: 5 });
-  r += rect(60, 70, 150, 120, { fill: '#e9e2d2', r: 4, sw: 6 }) + rect(76, 86, 118, 88, { fill: '#7fb0c9', sw: 4 }) + path('M76,160 L110,120 L136,146 L156,128 L194,170 L194,174 L76,174 Z', { fill: '#4f8a3a', sw: 4 });
+  r += at({ x: 110 }, rect(60, 70, 150, 120, { fill: '#e9e2d2', r: 4, sw: 6 }) + rect(76, 86, 118, 88, { fill: '#7fb0c9', sw: 4 }) + path('M76,160 L110,120 L136,146 L156,128 L194,170 L194,174 L76,174 Z', { fill: '#4f8a3a', sw: 4 }));
   // floor lamp glow
   r += line(120, 330, 120, h, { sw: 8 }) + path('M70,330 L170,330 L150,262 L90,262 Z', { fill: '#f4e3b0', sw: 6 });
   const lift = st.lift || 0, pres = st.present ?? 1;
@@ -63,14 +64,10 @@ export function mainTile(st = {}) {
       for (let k = -1; k <= 1; k += 2) r += at({ x: cx + k * 130, y: fy - 90 }, path(`M-34,0 Q0,${160 + 40 * Math.sin(t * 40 + k)} 34,0 Z`, { fill: C.orange, sw: 5, op: fl }) + path('M-16,0 Q0,90 16,0 Z', { fill: C.yellow, stroke: 'none', op: fl }));
     }
   }
-  // smoke left behind
-  const sm = st.smoke || 0;
-  if (sm > 0) for (let k = 0; k < 7; k++) {
-    const a = rnd(k + 3), x = 200 + k * 90 + Math.sin(t * 2 + k) * 14, y = h - 60 - sm * (120 + a * 220);
-    r += circle(x, y, (40 + a * 50) * (0.6 + sm * 0.6), { fill: '#e9e4d8', sw: 5, op: clamp(1.4 - sm) });
-  }
   const dark = clamp(st.dark || 0);
   if (dark > 0) r += rect(0, 0, w, h, { fill: '#2b2e3b', stroke: 'none', op: dark });
+  // the meeting's chip in the corner: OpenAI's blossom, so the poster says whose board this is
+  r += rect(18, 18, 104, 104, { r: 22, fill: 'rgba(14,16,24,0.62)', stroke: 'none' }) + at({ x: 70, y: 70 }, openaiBadge(40));
   let s = d + at({ clip: id }, r) + rect(0, 0, w, h, { r: 18, sw: 7, stroke: '#0e1018' });
   if ((st.speaking || 0) > 0) s += rect(-5, -5, w + 10, h + 10, { r: 20, sw: 9, stroke: '#5fd38a', op: st.speaking });
   return at({ x: M.x, y: M.y }, s);

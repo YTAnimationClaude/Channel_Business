@@ -31,7 +31,7 @@ export default function (n) {
         st.board[1] = { ...st.board[1], speaking: sp, talk: t > tB - 0.1 && t < tF + 0.3 ? talk(t, 3) : 0, mood: 'determined' };
         const launched = t > tF;
         const lift = launched ? ramp(t, tF, tF + 0.75, ease.in) * 1150 : 0;
-        st.main = { ...st.main, mood: t > tF - 0.35 ? 'surprised' : 'happy', mouth: t > tF - 0.35 ? 'gasp' : 'smile', wide: t > tF - 0.35, lift, smoke: ramp(t, tF + 0.3, tF + 1.6, ease.out) * (launched ? 1 : 0) };
+        st.main = { ...st.main, mood: t > tF - 0.35 ? 'surprised' : 'happy', mouth: t > tF - 0.35 ? 'gasp' : 'smile', wide: t > tF - 0.35, lift };
         if (t > tF + 0.1) st.board = st.board.map((b, i) => ({ ...b, lookX: 0, mood: i === 1 ? 'determined' : 'neutral' }));
         // pointer: rest -> hang-up button on "video", click on "call"
         const mv = ramp(t, tV - 0.1, tC - 0.05, ease.inOut);

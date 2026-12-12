@@ -34,8 +34,8 @@ that quote them (Axios, Engadget, CNBC, TechCrunch, AP, Bloomberg, Fortune) and 
 
 ## Dramatisation
 
-Everyone is a generic cartoon person (no likeness caricatures, no OpenAI or Microsoft logos; the company names
-are hand-lettered). The video-call screen, the statement page, the letter and the signature wall are drawn
+Everyone is a generic cartoon person (no likeness caricatures). The OpenAI and Microsoft logos are simplified
+drawings redrawn by hand (`props/logos.js`, owner's rule of 2026-12-08), used only to show whose office or call it is. The video-call screen, the statement page, the letter and the signature wall are drawn
 illustrations, not copies of real documents. Speech bubbles paraphrase the events.
 
 ## Pinned comment

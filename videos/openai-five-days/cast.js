@@ -1,5 +1,5 @@
 // Cast for "openai-five-days". Everyone is a generic person (the idea's caution: real, living people, no likeness
-// caricatures, no logos). Each keeps the same look for the whole video.
+// caricatures; company logos redrawn by hand in props/logos.js, owner 2026-12-08). Each keeps the same look for the whole video.
 import { C } from '../../engine/core.js';
 
 // the CEO: plain blue-grey crew-neck, short brown hair

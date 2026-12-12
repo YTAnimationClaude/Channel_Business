@@ -20,8 +20,8 @@ minute as a hand-drawn cartoon. *Every giant started as a sketch.*
 
 - Title under 40 characters, built on one of: "How X Saved Y", "The Bet That Saved X", "X's $N Mistake",
   "Why X Started as a Y", "X Was N Days From Dying".
-- Description: one sentence of story, the source list, then "Not affiliated with the companies mentioned.
-  Dialogue is dramatised."
+- Description: one sentence of story, then the hashtags. No source list and no "Not affiliated / Dialogue is
+  dramatised" line (the owner's feedback, 2026-12-06); the sources stay in the video's `SOURCES.md`.
 - 3-5 hashtags: `#shorts #business` plus the company.
 - A video is published only after the owner's Approve & publish tap on the Idea Board (or their "publish" in
   chat), through the hub in `publish/`. Sessions never publish on their own.

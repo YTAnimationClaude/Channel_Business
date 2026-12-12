@@ -63,7 +63,8 @@ H.264 High, yuv420p, 30 fps, AAC 192k. `tools/build.sh videos/<id> --audio` redo
 ## Voice rules (the owner's, non-negotiable)
 
 - All work uses the free local Kokoro voice (`am_michael`, speed 1.25) until the owner approves the video.
-- ElevenLabs is used only after the owner says yes in chat for that specific video. Before asking, state
+- ElevenLabs is used only after the owner says yes for that specific video: in chat, or with the Approve voice
+  tap on the Idea Board (exactly one take of that video). Before asking, state
   what would be generated and the approximate credits (one credit per character on the standard models:
   a 145-word script is about 850 characters, so about 850 credits per take; half on Flash/Turbo models).
 - When approved: the main session (never a subagent) generates one voice file per line or one for the
@@ -73,8 +74,8 @@ H.264 High, yuv420p, 30 fps, AAC 192k. `tools/build.sh videos/<id> --audio` redo
   `VOICE_FILE=path.wav` aligns any recorded voice). It saves `videos/<id>/narration/` and `tools/build.sh`
   uses that folder while `script.json` is unchanged. The picture follows the new timings because scenes take
   their timing from the narration helper. The channel's ElevenLabs voice is set in `channel.json`
-  (`eleven.voice_id`); none is chosen yet.
-- On the Idea Board the `voice` job makes the take; whether the Approve voice tap alone counts as the yes is open (`CLAUDE.md`, "Idea Board").
+  (`eleven.voice_id`): Will.
+- On the Idea Board the `voice` job makes the take; the owner's Approve voice tap is the yes for exactly one take (`channel.json` `eleven.tap_is_consent`, 2026-12-07).
 - Keys and tokens never go into files, commits or chat. The cloud environment injects credentials itself.
 
 ## What is generated and what is in git

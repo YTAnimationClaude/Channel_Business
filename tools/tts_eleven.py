@@ -79,11 +79,45 @@ def main():
         sys.exit("no words found in the voice track")
     print("heard:", " ".join(h[0] for h in heard))
 
+    # shorten long silences (free: no new take). Only real silence is cut, found by loudness, never by word times.
+    max_pause, keep = float(cfg.get("max_pause", 0.30)), float(cfg.get("keep_pause", 0.24))
+    hop = int(0.01 * SR)
+    nfr = len(audio) // hop
+    rms = np.sqrt(np.mean(audio[:nfr * hop].reshape(nfr, hop) ** 2, axis=1))
+    quiet = rms < max(0.003, 0.03 * float(np.percentile(rms, 95)))
+    cuts, i = [], 0
+    while i < nfr:
+        j = i
+        while j < nfr and quiet[j] == quiet[i]:
+            j += 1
+        if quiet[i] and i > 0 and j < nfr and (j - i) * 0.01 > max_pause:
+            cuts.append((i * 0.01 + keep / 2, j * 0.01 - keep / 2))
+        i = j
+    if cuts:
+        parts, pos = [], 0
+        for c0, c1 in cuts:
+            parts.append(audio[pos:int(c0 * SR)])
+            pos = int(c1 * SR)
+        audio = np.concatenate(parts + [audio[pos:]])
+
+        def remap(t):
+            gone = 0.0
+            for c0, c1 in cuts:
+                if t >= c1:
+                    gone += c1 - c0
+                elif t > c0:
+                    return c0 - gone
+            return t - gone
+        heard = [(w, remap(s), remap(e)) for w, s, e in heard]
+        print(f"pauses: {len(cuts)} shortened, {sum(c1 - c0 for c0, c1 in cuts):.2f} s removed")
+
     # cut to the speech, keep 0.12 s before the first word and 0.3 s after the last
     t0 = max(0.0, heard[0][1] - 0.12)
     t1 = min(len(audio) / SR, heard[-1][2] + 0.3)
     audio = audio[int(t0 * SR):int(t1 * SR)]
-    heard = [(w, s - t0, e - t0) for w, s, e in heard]
+    lead = max(0.0, 0.12 - (heard[0][1] - t0))          # the service can start the file right on the first word
+    audio = np.concatenate([np.zeros(int(lead * SR), dtype=np.float32), audio])
+    heard = [(w, s - t0 + lead, e - t0 + lead) for w, s, e in heard]
 
     # one light tempo step only when the take is longer than the Short allows
     max_s, factor = float(cfg.get("max_seconds", 53)), 1.0

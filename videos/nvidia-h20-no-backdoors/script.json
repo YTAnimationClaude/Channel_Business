@@ -1,0 +1,79 @@
+{
+ "title": "The Chip Nobody Trusted",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Nvidia built a special chip for *China*... then *Trump's* *rules* blocked it.",
+   "gap": 0.2
+  },
+  {
+   "id": "L2",
+   "text": "In *2023,* Washington *tightened* its rules on AI chips for *China.*",
+   "say": "In twenty twenty-three, Washington tightened its rules on A.I. chips for China.",
+   "gap": 0.16
+  },
+  {
+   "id": "L3",
+   "text": "So Nvidia built a *weaker* one, just under the limit: the *H20.*",
+   "say": "So Nvidia built a weaker one, just under the limit: the H twenty.",
+   "gap": 0.14
+  },
+  {
+   "id": "L4",
+   "text": "Chinese tech giants spent *billions* on it.",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "But in *April 2025,* Trump's government demanded a *licence* for it too.",
+   "say": "But in April twenty twenty-five, Trump's government demanded a licence for it too.",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "Nvidia took a *$4.5 billion* charge for chips it couldn't sell.",
+   "say": "Nvidia took a four point five billion dollar charge, for chips it couldn't sell.",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "text": "In *July,* Washington changed its mind. The *H20* could go back.",
+   "say": "In July, Washington changed its mind. The H twenty could go back.",
+   "gap": 0.12
+  },
+  {
+   "id": "L8",
+   "text": "Two weeks later, *Beijing* summoned Nvidia.",
+   "gap": 0.18
+  },
+  {
+   "id": "L9",
+   "text": "China's regulator asked about *backdoors.* Could America *track* these chips, or *switch* them *off?*",
+   "gap": 0.2
+  },
+  {
+   "id": "L10",
+   "text": "Nvidia's answer was a blog post titled: *No* *backdoors.* No *kill* *switches.* No *spyware.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "Too late. Beijing reportedly told firms to *avoid* the chip.",
+   "gap": 0.14
+  },
+  {
+   "id": "L12",
+   "text": "The next quarter, Nvidia sold *zero* H20s to China.",
+   "say": "The next quarter, Nvidia sold zero H twenties to China.",
+   "gap": 0.2
+  },
+  {
+   "id": "L13",
+   "text": "Two governments, one chip... and *neither* trusted it. All because...",
+   "gap": 0.0,
+   "say": "Two governments, one chip... and neither trusted it. All because..."
+  }
+ ]
+}

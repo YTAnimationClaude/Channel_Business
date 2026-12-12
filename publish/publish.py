@@ -5,6 +5,7 @@
     python3 publish/publish.py run       upload what is approved and not yet done (GitHub Actions)
     python3 publish/publish.py verify    print which YouTube channel the keys belong to
     python3 publish/publish.py uploads   list every video on the channel (read-only)
+    SLUG=<slug> python3 publish/publish.py golive   make one uploaded, approved video public now (owner's request only)
 
 A video is posted when videos/<slug>/post.json has "approved": true and the file is on branch media/<slug>
 (publish/stage_media.sh). The result is written to videos/<slug>/published.json. Keys come from the
@@ -12,7 +13,7 @@ environment (repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 The script refuses to post unless the connected channel is the one in publish/config.json. Standard library only.
 """
 import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -98,6 +99,12 @@ class YouTube:
         _, _, raw = self.send("PUT", location, {**self.auth, "Content-Type": "video/mp4", "Content-Length": str(size)}, Path(video_path).read_bytes(), 1800)
         return json.loads(raw)["id"]
 
+    def go_public(self, vid, y):
+        """Make a scheduled (private) video public at once; leaving publishAt out clears the schedule."""
+        body = {"id": vid, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": bool(y.get("made_for_kids", False)),
+                                      "containsSyntheticMedia": bool(y.get("synthetic_media", False))}}
+        self.send("PUT", API + "/videos?part=status", {**self.auth, "Content-Type": "application/json"}, json.dumps(body).encode())
+
     def processed(self, vid):
         items = self.get(f"/videos?part=processingDetails,status&id={vid}").get("items", [])
         return bool(items) and items[0].get("status", {}).get("uploadStatus") == "processed"
@@ -178,23 +185,74 @@ def save_state(slug, state):
             subprocess.run(cmd, cwd=ROOT, check=False)
 
 
+QUOTA_RETRY = timedelta(hours=2)   # YouTube's daily upload limit is a wait, not a failure (2026-12-08, as on the other hubs)
+QUOTA_STALE = timedelta(hours=1)   # a held video whose slot passed by more than this waits for a new slot, never goes out late
+QUOTA_MARKS = ("uploadLimitExceeded", "exceeded the number of videos they may upload", "quotaExceeded",
+               "rateLimitExceeded", "userRateLimitExceeded")
+
+
+def quota_limited(err):
+    return bool(err) and any(m in err for m in QUOTA_MARKS)
+
+
+def slot_holders(entries):
+    """One video per slot, always (owner, 2026-12-08: "every channel ... always 1 slot per video"): for each
+    publish_at the holder is the video already on YouTube, else the first approved one in order."""
+    holders = {}
+    for uploaded in (True, False):
+        for slug, post, state in entries:
+            if post.get("approved") is True and post.get("youtube") and not validate(slug, post) \
+                    and bool(state.get("youtube", {}).get("done")) == uploaded:
+                holders.setdefault(parse_when(post["publish_at"]), slug)
+    return holders
+
+
 def run(yt=None, now=None, fetch=fetch_video, save=save_state, wait=time.sleep):
     now = now or datetime.now(timezone.utc)
-    todo = []
-    for slug, post in load_posts():
+    todo, entries = [], []
+    # earliest publish_at first, so when YouTube's upload limit stops a run, the video due soonest went up
+    for slug, post in sorted(load_posts(), key=lambda x: (str(x[1].get("publish_at") or "~"), x[0])):
         sp = ROOT / "videos" / slug / "published.json"
-        state = json.loads(sp.read_text()) if sp.exists() else {}
+        entries.append((slug, post, json.loads(sp.read_text()) if sp.exists() else {}))
+    holders = slot_holders(entries)
+    for slug, post, state in entries:
         y = state.setdefault("youtube", {})
         needs_thumb = y.get("done") and y.get("thumbnail") == "pending"
-        if post.get("approved") is True and post.get("youtube") and not validate(slug, post) and (needs_thumb or (not y.get("done") and y.get("attempts", 0) < MAX_ATTEMPTS)):
+        if not (post.get("approved") is True and post.get("youtube") and not validate(slug, post)):
+            continue
+        if not y.get("done"):
+            when = parse_when(post["publish_at"])
+            holder = holders.get(when)
+            if holder != slug:
+                print(f"{slug}: not uploaded: its slot {post['publish_at']} is held by {holder}; give it a free slot")
+                if y.get("slot_conflict") != holder:
+                    y["slot_conflict"] = holder
+                    save(slug, state)
+                continue
+            if quota_limited(y.get("last_error")):
+                if now > when + QUOTA_STALE:
+                    if not y.get("needs_new_slot"):
+                        y["needs_new_slot"] = True
+                        save(slug, state)
+                    print(f"{slug}: held by YouTube's upload limit past its slot; waiting for a new publish_at")
+                    continue
+                last = y.get("last_attempt")
+                if last and now < datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) + QUOTA_RETRY:
+                    continue
+            elif y.get("attempts", 0) >= MAX_ATTEMPTS:
+                continue
+        if needs_thumb or not y.get("done"):
             todo.append((slug, post, state))
     if not todo:
         print("nothing to publish")
         return 0
     yt = yt or YouTube()
     me, failed = yt.locked_me(), 0
+    quota_hit = False
     for slug, post, state in todo:
         y = state["youtube"]
+        if quota_hit and not y.get("done"):
+            continue   # YouTube's upload limit is reached: no more uploads in this run
         try:
             if not y.get("done"):
                 existing = [u for u in yt.list_uploads(me) if u["title"] == post["youtube"]["title"]]
@@ -224,6 +282,15 @@ def run(yt=None, now=None, fetch=fetch_video, save=save_state, wait=time.sleep):
                         y["thumbnail"] = "refused: " + str(e)[:200]
             save(slug, state)
         except Exception as e:                      # noqa: BLE001 - record and move on to the next video
+            if not y.get("done") and quota_limited(str(e)):   # a wait, not an attempt: tried again after QUOTA_RETRY
+                quota_hit = True
+                y["attempts"] = max(0, y.get("attempts", 1) - 1)
+                y["quota_waits"] = y.get("quota_waits", 0) + 1
+                y["last_error"] = str(e)[:400]
+                y["last_attempt"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                save(slug, state)
+                print(f"{slug}: waiting: YouTube's daily upload limit is reached; tried again after {QUOTA_RETRY}")
+                continue
             failed += 1
             y["last_error"] = str(e)[:400]
             save(slug, state)
@@ -239,6 +306,27 @@ def verify():
               + ("" if me["id"] == want else "  <- put this id in publish/config.json to allow posting"))
     except NotSetUp as e:
         print(f"youtube: not set up ({e})")
+    return 0
+
+
+def golive(slug=None, yt=None, save=save_state):
+    """Owner asked to post one already-uploaded video now instead of at its slot: SLUG=<slug> publish.py golive"""
+    slug = slug or os.environ.get("SLUG", "")
+    sp = ROOT / "videos" / slug / "published.json"
+    if not slug or not sp.exists():
+        print(f"ERROR no published.json for slug {slug!r}")
+        return 1
+    state, post = json.loads(sp.read_text()), json.loads((ROOT / "videos" / slug / "post.json").read_text())
+    y = state.get("youtube", {})
+    if not y.get("done") or post.get("approved") is not True:
+        print("ERROR the video is not uploaded or not approved")
+        return 1
+    yt = yt or YouTube()
+    yt.locked_me()
+    yt.go_public(y["id"], post["youtube"])
+    y["went_public"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save(slug, state)
+    print(f"{slug}: now public {y['url']}")
     return 0
 
 
@@ -258,7 +346,7 @@ def uploads():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
-    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads}.get(cmd)
+    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads, "golive": golive}.get(cmd)
     if not fn:
         sys.exit(__doc__)
     try:

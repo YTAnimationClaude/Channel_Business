@@ -3,7 +3,7 @@
 The owner works on the [Idea Board](https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2): keep ideas, watch
 drafts, approve or ask for changes. Everything else is done by automatic sessions, one fresh session per job,
 with this repository checked out. The board (and the `check` job) writes each job into the `jobs` queue; the
-dispatcher (`ideas/DISPATCHER.md`) reads the queue about once an hour and starts one worker session per queued
+dispatcher (`ideas/DISPATCHER.md`) reads the queue every 30 minutes (hourly from 02:00 to 12:00 Central European time) and starts one worker session per queued
 job. This file is the complete instruction for those workers. `CLAUDE.md`, `ideas/IDEA_BOARD.md` and the `docs/`
 pages still apply in full: the look, the scripting rules and the pipeline stay exactly as documented.
 
@@ -13,9 +13,9 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
 
 1. Free Kokoro voice for every draft. ElevenLabs credits need the owner's yes for that specific video
    (`CLAUDE.md`, standing rule 2). The `voice` job is the only place a take is made, at most one per approval,
-   never by a subagent, never for auditions. Whether the Approve voice tap alone counts as that yes is the
-   owner's decision, recorded in `channel.json` as `eleven.tap_is_consent`. It is `false` until the owner says
-   so in chat; while it is `false` the `voice` job spends nothing (see its step 1).
+   never by a subagent, never for auditions. The owner's Approve voice tap is that yes for exactly one take of that
+   video (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`). If that flag is ever `false`
+   again, the `voice` job spends nothing (see its step 1).
 2. Subagents run on Opus 5.5 at high effort (`model: "opus"`, `effort: "high"`).
 3. Nothing is published without the owner's Approve & publish tap.
 4. This repository only. Keys and tokens are never written into files, commits, the board or chat.
@@ -118,12 +118,14 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
 4. **Texts and thumbnail.**
    - Title: under 40 characters, on a pattern from `docs/CHANNEL.md`, true, not giving away the payoff; two
      alternatives.
-   - Description: one sentence of story, the source list, then "Not affiliated with the companies mentioned.
-     Dialogue is dramatised.", then one line of 3-5 hashtags (`#shorts #business` plus the company).
+   - Description: one sentence of story, a blank line, then one line of 3-5 hashtags (`#shorts #business` plus
+     the company). No source list and no disclaimer line (owner's feedback; see `CLAUDE.md`).
    - Pinned comment: one or two sentences adding a sourced fact the video did not say. No question, no call to
      action. (Nobody can pin it automatically; the owner pastes it in YouTube Studio.)
-   - Thumbnail: the poster frame. `node tools/render.cjs videos/<slug> --stills 0`, then convert that still to
-     `videos/<slug>/thumbnail.jpg` (1080x1920, under 2 MB). Look at it at phone size.
+   - Thumbnail: a composed picture of its own (see "Thumbnails" in `CLAUDE.md`): the main players face to face with the
+     key object between them, sides shown by small picture signs such as table flags, no extra text. Draw it in
+     `videos/<slug>/thumbnail.js`, `node tools/render.cjs videos/<slug> --entry thumbnail.js --stills 0`, then convert
+     `build/stills_thumbnail/s_000.png` to `videos/<slug>/thumbnail.jpg` (1080x1920, under 2 MB). Look at it at phone size.
    - `videos/<slug>/post.json` (format in `publish/README.md`) with `"approved": false` and a provisional
      `publish_at` (the next free slot as in `publish` step 1, not reserved); `videos/<slug>/upload.md` with the
      title options and the pinned comment. Run `python3 publish/publish.py check`.
@@ -276,6 +278,9 @@ Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run i
    finance; older industrial giants and international brands), about 20 candidates each. Give each the taste
    notes, the full list of what exists, `docs/CHANNEL.md`, `docs/SCRIPTING.md` and "What makes an idea fit this
    channel" and "Hooks" from `ideas/IDEA_BOARD.md`. Each returns every field of `IDEA_BOARD.md`.
+   Owner, 2026-12-07: at least three quarters of every refill are events of the last two or three years
+   (search the news for them: firings, bans, lawsuits, collapses, record deals, fights with governments), mostly
+   AI, chips and big tech; hooks follow "Shocking, and true" in `ideas/IDEA_BOARD.md`.
 4. **Pick and check**: merge, remove repeats, check each finalist's key fact against its source, keep the best
    `count` (default 50), ranked.
 5. Write them with `batch` (`op: "set"`, `status: "new"`, `added`, `added_by: "Sketchy Business · new ideas

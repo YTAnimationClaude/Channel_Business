@@ -2,7 +2,10 @@
 // Everything is a pure function of time that returns an SVG string. No DOM state, no CSS animation,
 // so any frame can be rendered on its own and renders are repeatable.
 
-export const W = 1080, H = 1920, FPS = 30;
+export let W = 1080, H = 1920;
+export const FPS = 30;
+// Long-form videos are horizontal: stage.html calls this before the video module loads when script.json has "format": "wide".
+export function setFormat(w, h) { W = w; H = h; }
 
 // ---- house palette (see docs/STYLE.md) ----
 export const INK = '#1c1b22';        // every outline

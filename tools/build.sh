@@ -25,6 +25,10 @@ if [ -f "$V/narration/timings.json" ]; then
 elif [ ! -f "$B/timings.json" ] || [ "$(cat "$B/script.sha1" 2>/dev/null)" != "$HASH" ]; then
   echo "== narration (Kokoro)"; $PY tools/tts.py "$V" 2>&1 | grep -vi warn; echo "$HASH" > "$B/script.sha1"
 fi
+# Stutter check (owner, 2026-12-08: "it says the first letter of the new word, like a stutter"): no short piece of a word
+# left alone before a pause. It stops the build; re-cut the same take (HISTORY_ID=<id>, free), never a new take.
+# STUTTER_OK=1 only to rebuild a video already published.
+$PY tools/stray_check.py "$B/narration.wav" "$B/timings.json" || [ "${STUTTER_OK:-}" = 1 ] || { echo "STOP: the narration stutters (see above): re-cut the same take so no word is split by a pause; never a new take" >&2; exit 1; }
 
 # 2. frames + cue list
 if [ "$MODE" != "--audio" ] || [ ! -f "$B/video.mp4" ]; then

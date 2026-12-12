@@ -33,9 +33,14 @@
 <script type="module">
   const q = new URLSearchParams(location.search);
   const dir = q.get('video');                       // e.g. videos/001-nvidia-sega
+  const script = await (await fetch(`/${dir}/script.json?v=${Date.now()}`)).json();
+  const core = await import('/engine/core.js');
+  if (script.format === 'wide') core.setFormat(1920, 1080);        // long-form: 16:9
+  const stage = document.getElementById('stage');
+  stage.setAttribute('viewBox', `0 0 ${core.W} ${core.H}`); stage.setAttribute('width', core.W); stage.setAttribute('height', core.H);
+  stage.style.width = core.W + 'px'; stage.style.height = core.H + 'px';
   const mod = await import(`/${dir}/${q.get('entry') || 'video.js'}?v=${Date.now()}`);
   const { estimateTimings } = await import('/engine/video.js');
-  const script = await (await fetch(`/${dir}/script.json?v=${Date.now()}`)).json();
   let timings = null;
   try { const r = await fetch(`/${dir}/build/timings.json?v=${Date.now()}`); if (r.ok) timings = await r.json(); } catch (e) { timings = null; }
   if (!timings) timings = estimateTimings(script);
@@ -44,7 +49,7 @@
   await document.fonts.load(`400 40px "Caveat"`);
   await document.fonts.ready;
   const root = document.getElementById('root');
-  window.__meta = { fps: video.fps, frames: video.frames, duration: video.duration, cues: video.cues, scenes: video.scenes.map(s => ({ id: s.id, from: s.from, to: s.to })) };
+  window.__meta = { w: core.W, h: core.H, fps: video.fps, frames: video.frames, duration: video.duration, cues: video.cues, scenes: video.scenes.map(s => ({ id: s.id, from: s.from, to: s.to })) };
   window.renderFrame = (f) => { root.innerHTML = video.frame(f); return true; };
   window.renderTime = (t) => { root.innerHTML = video.at(t); return true; };
   window.renderFrame(0);

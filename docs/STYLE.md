@@ -3,7 +3,7 @@
 The look comes from studying the two videos in `reference/`: flat 2D cartoons with thick dark outlines,
 round-headed characters with line limbs, drawn sets with real furniture and props, hand-lettered signs and bubbles, and limited
 but constant motion. Everything here is our own artwork, drawn in code. Nothing is traced or copied from
-the references, and no real logos are reproduced.
+the references. Company logos are redrawn by hand in our style where they tell who is who (see Lettering).
 
 ## The frame (1080 x 1920, 30 fps)
 
@@ -56,7 +56,12 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   script) in yellow. The owner asked for straight captions in a uniform font; the engine does this.
 - In-picture lettering (signs, documents, labels, name tags): Patrick Hand (`font: 'print'`), capitals
   for signs. Speech bubbles: Caveat bold (`bubble()`). Stamps and big numbers: Permanent Marker (`font: 'marker'`).
-- Company names are hand-lettered in our fonts. We do not redraw trademarked logos or mascots.
+- Company names are hand-lettered in our fonts. **Company logos** (the owner, 2026-12-08, anthropic-claude-held-back: "add the
+  anthropic and open ai logos wherever you see fit"): the story's companies show their real logos, redrawn by hand in
+  `INK` outline in the video's `props/logos.js` (simplified shapes, never a copied image file), where they tell the viewer
+  whose place or product it is: the sign on the company's building or shop, the badge on its product, a plaque on its
+  office wall, a whiteboard corner. One logo per company per shot is plenty; never as the channel's own branding, never
+  implying a company endorses the video. Mascots and characters stay out.
 - **Little text in the picture** (the owner, 2026-12-06: "remove extra unnecessary text" such as "FOR CHINA",
   "OCT 2023", "TOO LATE"). The captions already carry every spoken word, so the picture does not repeat them: no
   date tags, no name or place tags with arrows, no floating labels or stamps that echo the caption. Show years,
@@ -64,6 +69,10 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   down). Keep lettering only where the picture cannot be read without it: the story's key document or screen
   (a blog post title, a stamped letter), the key amount once, a chart title, the name on the product itself.
 - Text on screen must be readable on a phone: nothing important under 40 px.
+- **Lettering sits fully on what carries it** (owner, 2026-12-08, samsung-phone-bonfire: "the writing on the headbands
+  ... is not fully on the headband"). Writing on a band, sash, sign, screen or label is centred inside its shape with a
+  margin on every side, and clipped to the shape (`clipPath`) so no letter hangs off an edge, also when the face turns,
+  the head tilts or the camera pushes in. Check every such still at full size.
 
 ## Motion
 
@@ -75,10 +84,17 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   every 8-10 seconds.
 - Entrances use `pop()` (overshoot) or a slide with `ease.out`; impacts get `shake()`. Nothing drifts in
   linearly.
+- No smoke at all (owner, 2026-12-10: "Smoke still looks bad just remove it completely"): no exhaust trails, smoke
+  banks, puffs, debris clouds or steam, neither circles nor ribbons. Rockets show their flame only. A past flight's
+  route, where the picture needs it, is a thin dashed flight-path line; a breakup or crash is a hot flash star with metal
+  shards flying off (`engine/props/flight.js`).
+- Flying things fly: a rocket, plane or car follows a curved path, leans into it and shudders. A failure is shown
+  happening (the flight plays, then it breaks), not as a finished, static picture. A flight path that must stay on a
+  poster frame replays (draws itself again behind the flying thing) when the narration names it.
 - Speech bubbles carry short paraphrases of what the narrator says. Dialogue is dramatised, never
   presented as a verbatim quote unless it is one.
 
 ## What we avoid
 
-Photos, stock footage, real logos, copied characters, gradients and glossy effects, tiny text, static
+Photos, stock footage, copied logo files, copied characters, gradients and glossy effects, tiny text, static
 slides, more than one idea per shot, anything important under the caption band or the Shorts UI.

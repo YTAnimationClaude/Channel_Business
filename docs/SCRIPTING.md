@@ -6,7 +6,9 @@ at about 185-210 words per minute with short, dry sentences).
 ## Shape (140-150 words, 45-52 seconds)
 
 1. **Hook, 0-3 s.** One sentence that would work as a title: a contradiction, a near-death, a big number
-   or "nobody believed". It must be true and the video must pay it off. The first frame is already a
+   or "nobody believed"; better still a choice framed as a tension, naming who decided ("Anthropic could have
+   beaten ChatGPT to launch. It chose not to."; two short sentences are fine). It must be true and the video must
+   pay it off. The first frame is already a
    finished, exciting picture.
 2. **Setup, 3-10 s.** Who, when, where, with one concrete image (three engineers, a Denny's booth).
 3. **Problem.** What went wrong, in pictures a twelve-year-old can follow. One technical idea at most.

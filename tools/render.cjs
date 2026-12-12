@@ -29,13 +29,15 @@ function serve() {
 }
 const ff = (a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status) process.exit(r.status); };
 
+const WIDE = JSON.parse(fs.readFileSync(path.join(ROOT, dir, 'script.json'), 'utf8')).format === 'wide';
+const FW = WIDE ? 1920 : 1080, FH = WIDE ? 1080 : 1920;   // "format": "wide" in script.json = horizontal long-form
 (async () => {
   const srv = await serve(), port = srv.address().port;
   const browser = await chromium.launch();
   const entry = opt('entry', 'video.js'), tag = entry === 'video.js' ? '' : '_' + path.basename(entry, '.js');
   const url = `http://127.0.0.1:${port}/engine/stage.html?video=${dir}&entry=${entry}`;
   const open = async () => {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: FW, height: FH }, deviceScaleFactor: 1 });
     page.on('pageerror', e => { console.error('PAGE ERROR:', e.message); });
     page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
     await page.goto(url);
@@ -60,12 +62,12 @@ const ff = (a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], {
     for (const t of times) {
       await page.evaluate(([t, guides]) => {
         window.renderTime(t);
-        if (guides) document.getElementById('root').innerHTML += '<rect x="65" y="290" width="825" height="1210" fill="none" stroke="#0ff" stroke-width="3" stroke-dasharray="14 10"/><rect x="0" y="1500" width="1080" height="420" fill="#f0f" opacity="0.18"/><rect x="890" y="0" width="190" height="1920" fill="#f0f" opacity="0.12"/><rect x="0" y="0" width="1080" height="290" fill="#f0f" opacity="0.12"/>';
+        if (guides && window.__meta.w === 1080) document.getElementById('root').innerHTML += '<rect x="65" y="290" width="825" height="1210" fill="none" stroke="#0ff" stroke-width="3" stroke-dasharray="14 10"/><rect x="0" y="1500" width="1080" height="420" fill="#f0f" opacity="0.18"/><rect x="890" y="0" width="190" height="1920" fill="#f0f" opacity="0.12"/><rect x="0" y="0" width="1080" height="290" fill="#f0f" opacity="0.12"/>';
       }, [t, guides]);
       await page.screenshot({ path: path.join(out, `s_${String(i++).padStart(3, '0')}.png`) });
     }
     const cols = parseInt(opt('cols', Math.min(times.length, 6)), 10), rows = Math.ceil(times.length / cols);
-    const w = Math.round(1080 * scale), h = Math.round(1920 * scale);
+    const w = Math.round(FW * scale), h = Math.round(FH * scale);
     ff(['-framerate', '1', '-i', path.join(out, 's_%03d.png'), '-vf', `scale=${w}:${h},tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', '-q:v', '3', path.join(build, `sheet${tag}.jpg`)]);
     console.log(`stills at t=${times.join(', ')}\nsheet: ${path.join(dir, `build/sheet${tag}.jpg`)} (full-size stills in build/stills${tag}/) (${cols}x${rows}, each ${w}x${h}); duration ${meta.duration.toFixed(2)}s; scenes: ${meta.scenes.map(s => s.id + '@' + s.from.toFixed(2)).join(' ')}`);
     await browser.close(); srv.close(); return;
@@ -77,18 +79,41 @@ const ff = (a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], {
   const frames = path.join(build, range ? 'preview_frames' + tag : 'frames'); fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
   const workers = parseInt(opt('workers', '4'), 10), pages = [page];
   while (pages.length < workers) pages.push(await open());
-  let next = f0, done = 0; const t0 = Date.now();
-  await Promise.all(pages.map(async (pg) => {
-    for (;;) {
-      const f = next++; if (f >= f1) break;
-      await pg.evaluate(f => window.renderFrame(f), f);
-      await pg.screenshot({ path: path.join(frames, `f_${String(f - f0).padStart(5, '0')}.png`) });
-      if (++done % 150 === 0) console.log(`  ${done}/${f1 - f0} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  let done = 0; const t0 = Date.now();
+  const ENC = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];
+  const renderSpan = async (a, b) => {          // frames a..b-1 -> f_00000.png ...
+    let next = a;
+    await Promise.all(pages.map(async (pg) => {
+      for (;;) {
+        const f = next++; if (f >= b) break;
+        await pg.evaluate(f => window.renderFrame(f), f);
+        await pg.screenshot({ path: path.join(frames, `f_${String(f - a).padStart(5, '0')}.png`) });
+        if (++done % 150 === 0) console.log(`  ${done}/${f1 - f0} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+      }
+    }));
+  };
+  const SEG = 1800;                              // one minute of frames per segment
+  if (!range && f1 - f0 > 2 * SEG) {
+    const parts = [];
+    for (let a = f0, k = 0; a < f1; a += SEG, k++) {
+      fs.rmSync(frames, { recursive: true, force: true }); fs.mkdirSync(frames, { recursive: true });
+      await renderSpan(a, Math.min(f1, a + SEG));
+      const part = path.join(build, `part_${String(k).padStart(3, '0')}.mp4`);
+      ff(['-framerate', String(meta.fps), '-i', path.join(frames, 'f_%05d.png'), ...ENC, part]); parts.push(part);
     }
-  }));
+    await browser.close(); srv.close();
+    fs.rmSync(frames, { recursive: true, force: true });
+    const list = path.join(build, 'parts.txt'); fs.writeFileSync(list, parts.map(p => `file '${p}'`).join('\n'));
+    writeCues();
+    ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', path.join(build, 'video.mp4')]);
+    for (const p of parts) fs.rmSync(p); fs.rmSync(list);
+    console.log(`rendered ${f1 - f0} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s -> ${path.join(dir, 'build/video.mp4')}`);
+    return;
+  }
+  await renderSpan(f0, f1);
   await browser.close(); srv.close();
   if (range) {
-    const w = Math.round(1080 * scale / 2) * 2, h = Math.round(1920 * scale / 2) * 2;
+    const w = Math.round(FW * scale / 2) * 2, h = Math.round(FH * scale / 2) * 2;
     ff(['-framerate', String(meta.fps), '-i', path.join(frames, 'f_%05d.png'), '-vf', `scale=${w}:${h}`, '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', path.join(build, `preview${tag}.mp4`)]);
     console.log('preview: ' + path.join(dir, `build/preview${tag}.mp4`));
   } else {

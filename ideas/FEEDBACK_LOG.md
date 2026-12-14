@@ -56,3 +56,6 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 
 ## 2026-12-12 (revise: nvidia-valeo-screen-share, feedback 2026-12-12T15:14Z)
 - "make the nike logo look like the real thing and put it on the shoes too": posted on the Nvidia/Valeo card, which has no Nike logo, so that video was not changed (most likely meant for nike-35-dollar-swoosh; the owner was asked on the card). Lesson kept for all videos: logos look like the real mark (silhouette, proportions, colour, checked side by side at phone size) and sit on the company's products where the real ones do. `CLAUDE.md`, `docs/STYLE.md` (Lettering).
+
+## 2026-12-14 (learn job: all board feedback and notes up to 2026-12-12T15:14Z)
+- Checked: the one feedback entry since the last run (nvidia-valeo-screen-share, 2026-12-12T15:14Z "make the nike logo look like the real thing and put it on the shoes too") has its lesson on `main` (commit 5b3d0bc) and in the idea's `lessons`; `CLAUDE.md` and `docs/STYLE.md` (Lettering) agree, no duplicate or contradicting rule. No new notes and no drop reasons since then.

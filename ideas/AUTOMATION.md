@@ -288,7 +288,7 @@ Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run i
 6. `update` `meta/refill`: `last_run`, `added`, `last_summary` (one sentence: how many, the mix); remove
    `running_since`, `worker`, `worker_started`. On failure still write `last_run` and the reason.
 
-### check: keep the pipeline moving (every 4 hours)
+### check: keep the pipeline moving (once a day) (owner, 2026-12-16: once a day, on Sonnet 5.5 at medium effort, to save tokens; until then every 4 hours on Opus)
 
 Every write reads the document first and passes `if_version`.
 

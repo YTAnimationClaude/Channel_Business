@@ -214,7 +214,7 @@ export default function (n) {
         s += at({ x: 560, y: 1335, s: 0.95 }, laptop({ screen: scr }));
         s += at({ x: 250, y: 1335, s: 0.9 }, cafeCup());
         // the barrier dropping on "America"
-        if (t > tAm - 0.25) s += at({ x: 1020, y: 1500, sx: -1 }, boomGate({ down: ramp(t, tAm - 0.25, tAm + 0.1, ease.in), len: 1120 }));
+        if (t > tAm - 0.25) s += at({ x: 1020, y: 1440, sx: -1 }, boomGate({ down: ramp(t, tAm - 0.25, tAm + 0.1, ease.in), len: 1120 }));
         return zcam({ zoom, fx: 560, fy: lerp(1120, 900, pull), dx: shake(t, tAm + 0.1, 7, 0.3) }, s);
       },
     });
@@ -235,7 +235,7 @@ export default function (n) {
         // colleague behind, staring
         s += at({ x: 870, y: 1250, s: 1.2 }, person(staff[0], { ...idle(t, 6), face: -0.6, lookX: -0.8, lookY: 0.3, mood: blocked ? 'surprised' : 'neutral', mouth: blocked ? 'o' : undefined, armL: 'chin', armR: 'hip' }));
         s += at({ x: 470, y: 1500, s: 1.95 }, person(staff[2], { ...idle(t, 5), legs: false, face: blocked ? -0.1 : 0.35, lookX: blocked ? -0.1 : 0.5, lookY: blocked ? 0 : 0.5, mood: blocked ? 'sad' : 'happy', mouth: blocked ? 'wavy' : undefined, sweat: t > tSt,
-          armL: blocked ? [-125, -335] : [-80, -170], armR: [80, -170], holdL: blocked ? at({ x: -44, y: 0 }, badge({ w: 104, h: 136, denied: ramp(t, tSt, tSt + 0.25) })) : '' }));
+          armL: blocked ? [-100, -335] : [-80, -170], armR: [80, -170], holdL: blocked ? at({ x: -14, y: 0 }, badge({ w: 104, h: 136, denied: ramp(t, tSt, tSt + 0.25), lanyard: false })) : '' }));
         s += at({ x: 540, y: 1330 }, desk(900, 380, { top: '#c9a477', front: '#a0764e' }));
         s += at({ x: 650, y: 1290, s: 0.95 }, laptop({ screen: blocked ? chatScreen({ state: 'off' }) : chatScreen({ t }) }));
         s += at({ x: 220, y: 1290, s: 0.6 }, plantPot(1, t));

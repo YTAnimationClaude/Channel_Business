@@ -29,7 +29,7 @@ export function poster(st = {}) {
   // the Anthropic engineer in the middle, her staff badge held up high
   s += at({ x: 650, y: 1490 + push, s: 1.06 }, person(staff[2], { ...idle(c, 5), face: lerp(-0.5, 0, shock), lookX: lerp(-0.6, 0, shock), lookY: shock > 0.5 ? 0 : -0.7,
     mood: shock > 0.5 ? 'surprised' : 'neutral', mouth: shock > 0.5 ? 'gasp' : undefined, wide: shock > 0.5, sweat: shock > 0.5,
-    armR: [150, -545], armL: 'hip', holdR: at({ x: 22, y: -6 }, badge({ w: 122, h: 158, denied: st.denied || 0 })) }));
+    armR: [150, -545], armL: 'hip', holdR: at({ x: 64, y: -6 }, badge({ w: 122, h: 158, denied: st.denied || 0, lanyard: false })) }));
   // Trump, left foreground, pointing up at the barrier
   const pt = st.point ?? 1;
   s += at({ x: 150, y: 1640, s: 1.36 }, trump({ ...idle(c, 1), face: 0.45, lookX: 0.7, lookY: -0.3, mood: 'smug', armR: [lerp(90, 176, pt), lerp(-150, -420, pt)], armL: 'hip' }));

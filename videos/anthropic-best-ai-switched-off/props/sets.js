@@ -220,9 +220,9 @@ export function passport({ color = '#7a2a34', w = 120, h = 168 } = {}) {
 }
 
 // An employee badge on a lanyard. Origin = clip at the top of the card. color = the strap.
-// denied 0..1 turns the card red with a cross.
-export function badge({ color = CLAY, w = 110, h = 144, denied = 0 } = {}) {
-  let s = path(`M${-w * 0.3},${-70} L0,-8 L${w * 0.3},${-70}`, { stroke: color, sw: 8, fill: 'none' });
+// denied 0..1 turns the card red with a cross; lanyard false when the badge is held up in the hand.
+export function badge({ color = CLAY, w = 110, h = 144, denied = 0, lanyard = true } = {}) {
+  let s = !lanyard ? '' : path(`M${-w * 0.3},${-70} L0,-8 L${w * 0.3},${-70}`, { stroke: color, sw: 8, fill: 'none' });
   s += rect(-w / 2, 0, w, h, { fill: '#fbf8f0', r: 12, sw: 6 }) + rect(-w / 2, 0, w, 30, { fill: color, stroke: 'none', r: 10 }) + rect(-w / 2, 0, w, h, { fill: 'none', r: 12, sw: 6 });
   s += rect(-16, -10, 32, 18, { fill: '#8d8a86', r: 4, sw: 3 });
   s += at({ x: 0, y: 84 }, anthropicMark(h * 0.36));

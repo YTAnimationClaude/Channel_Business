@@ -93,7 +93,7 @@ export default function (n) {
         const dark = ramp(t, tOff, tOff + 0.4);
         let s = machineHall({ t, floorY: 1300, lights: 1 - dark, logo: { x: 540, y: 260 } });
         const on = 1 - dark;
-        s += at({ x: 175, y: 1250, s: 0.62 }, modelTower({ t, label: 'FABLE 5', on, glow: on, face: on > 0.5 ? 'o' : 'sleep', look: 0.6 }));
+        s += at({ x: 140, y: 1250, s: 0.62 }, modelTower({ t, label: 'FABLE 5', on, glow: on, face: on > 0.5 ? 'o' : 'sleep', look: 0.6 }));
         s += at({ x: 905, y: 1250, s: 0.62 }, modelTower({ t: t + 1, label: 'MYTHOS 5', accent: MYTH, on, glow: on, face: on > 0.5 ? 'o' : 'sleep', look: -0.6 }));
         const BX = 640, BY = 840, BS = 0.85;
         s += at({ x: BX, y: BY, s: BS }, breakerSwitch({ down }));

@@ -159,3 +159,14 @@ slower money.
 - Not confused with: Feb 8, 2023 Bard telescope error (-7.7%, about $100 bn); 23 July 2026 drop (~$275 bn,
   previous dollar record, single source); August 2026 slide of more than $700 bn over weeks (Semafor/Bloomberg),
   not one day. This event is 29 Oct 2026 only.
+
+## Added after the review gate (2026-12-17, by the build worker)
+
+| # | Claim | Exact figure | Sources | Type |
+|---|---|---|---|---|
+| 23 | "For over twenty years, Google made most of its money one way" (search ads) | AdWords launched October 2000 (self-service keyword ads; premium sponsorships from August 2000), so 2000-2025 is about 25 years. Search ads are the largest part of Alphabet's revenue (Google Search & other $63.35 bn of $127.6 bn in Q3 2026, row 8/10; with network and YouTube ads, advertising is the majority) | Google Ads blog, "Happy 15th birthday, AdWords", Oct 2015, https://adwords.googleblog.com/2015/10/happy-15th-birthday-adwords.html ; Search Engine Land, "Google AdWords Turns 15", https://searchengineland.com/google-adwords-turns-15-a-look-back-at-the-origins-of-a-60-billion-business-234579 ; Internet News, 23 Oct 2000, https://www.internetnews.com/marketing/google-launches-self-service-ad-program/ | primary + secondary |
+| 24 | "Advertisers paid when you clicked" | Cost-per-click pricing (AdWords Select) since 20 Feb 2002: advertisers pay only when a user clicks the ad | Google press release, 20 Feb 2002, https://googlepress.blogspot.com/2002/02/google-introduces-new-pricing-for.html ; Search Engine Land, "2002 In Review: ... AdWords Go Cost-Per-Click", https://searchengineland.com/2002-in-review-google-powers-aol-adwords-go-cost-per-click-35315 | primary + secondary |
+
+Gate notes applied: the quote board shows no number before the fall (no invented pre-fall figure); the call's speech
+bubble says "AI Mode slowed our ad growth." (growth, not ads: search revenue still grew 12%); the chart's cliff is
+drawn as a fall of about a third of the line's height, not half.

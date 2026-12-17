@@ -49,16 +49,16 @@ export function crashSet(st) {
   s += `<circle cx="540" cy="520" r="520" fill="#ff4a3a" opacity="${0.18 + 0.1 * (st.flash || 0) + 0.04 * Math.sin(t * 6)}" filter="url(#glow)"/>`;
   s += at({ x: 540, y: 470 }, quoteBoard({ w: 860, h: 300, ticker: 'GOOGL', ch: -12.6, flash: 0.5 + 0.5 * (st.flash || 0) + 0.25 * Math.sin(t * 6) }));
     s += at({ x: 1010, y: 1240 }, plant({ h: 480, sway: Math.sin(t * 1.3) }));
-  // the culprit, behind the jar
-  if (st.bot > 0) {
-    const by = lerp(1000, 680, ramp(st.bot, 0, 1, ease.back));
-    s += at({ x: 850 + Math.sin(t * 2) * 6, y: by + Math.sin(t * 3) * 6, r: lerp(20, -6, st.bot) }, aiBot({ r: 150, t, mood: 'guilty', mouth: 'coin', look: -0.8, lookY: 0.3, armL: [-150, -40], armR: [170, 40], glow: 0.6 * (st.botGlow || 0) }));
-  }
   if (st.spot > 0) s += at({ x: 900, y: 170, r: 8 }, spotBeam({ len: 760, w0: 40, w1: 300, op: 0.25 * st.spot }));
   // the jar, cracked, and the heap
   s += heap();
   s += at({ x: JAR.x, y: JAR.y, s: JAR.s }, coinJar({ w: 300, h: 400, fill: 0.42 + 0.02 * Math.sin(t * 2) }) + crack(1));
   s += pour(t, { burst: st.burst || 0 });
+  // the culprit, climbing up the front of the jar
+  if (st.bot > 0) {
+    const by = lerp(1100, 770, ramp(st.bot, 0, 1, ease.back));
+    s += at({ x: 800 + Math.sin(t * 2) * 6, y: by + Math.sin(t * 3) * 6, r: lerp(20, -6, st.bot) }, aiBot({ r: 130, t, mood: 'guilty', mouth: 'coin', look: -0.8, lookY: 0.3, armL: [-150, -40], armR: [170, 40], glow: 0.6 * (st.botGlow || 0) }));
+  }
   // the boss
   const m = st.bossMood || 'surprised';
   s += at({ x: 250, y: 1266, s: 1.5 }, person(boss, { ...idle(t, 2), face: st.bossFace ?? 0.15, lookX: st.bossLook ?? 0.2, lookY: -0.4, mood: m, mouth: m === 'surprised' ? 'gasp' : (m === 'angry' ? 'frown' : 'o'), wide: true,

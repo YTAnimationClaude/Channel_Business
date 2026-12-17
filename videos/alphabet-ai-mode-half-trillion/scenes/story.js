@@ -54,7 +54,7 @@ export default function (n) {
   //    links" the pointer clicks the top ad and a coin pops out of it.
   {
     const from = n.start('L4') - 0.1, w = W_(from);
-    const tS = w('L4', 'searched'), tA = w('L4', 'advertisers'), tP = w('L4', 'paid'), tTop = w('L4', 'top');
+    const tS = w('L4', 'searched'), tA = w('L4', 'advertisers'), tP = w('L4', 'paid'), tTop = w('L4', 'clicked');
     out.push({
       id: 'links', from,
       sfx: [[tS - 0.1, 'type', 0.7], [tA, 'ding', 0.6], [tTop + 0.05, 'tick', 0.8], [tTop + 0.15, 'cash', 0.9]],
@@ -156,8 +156,9 @@ export default function (n) {
             if (lit) s += `<circle cx="${(x).toFixed(0)}" cy="${(y - 250 * sc).toFixed(0)}" r="${(70 * sc).toFixed(0)}" fill="#bcd4ff" opacity="0.22"/>`;
           }
         });
-        const z = keys(t, [[0, 2.3], [tY, 2.3], [tB + 0.1, 1.0, ease.inOut]]);
-        return cam({ zoom: z, fx: lerp(540, 540, 0), fy: lerp(720, 860, ramp(t, tY, tB + 0.1)) }, s);
+        // open on the front row's faces (kept above the caption band), then pull back to the whole crowd
+        const z = keys(t, [[0, 2.3], [tY, 2.3], [tB + 0.1, 1.0, ease.inOut]]), fy = keys(t, [[0, 941], [tY, 941], [tB + 0.1, 860, ease.inOut]]);
+        return cam({ zoom: z, fx: 540, fy }, s);
       },
     });
   }
@@ -188,8 +189,6 @@ export default function (n) {
         // the bot beside the AI page, shrugging on "less"
         const shrug = t > tL;
         s += at({ x: 990, y: 720 + Math.sin(t * 3) * 6, s: 0.55 }, aiBot({ r: 120, t, mood: shrug ? 'guilty' : 'happy', mouth: shrug ? 'o' : 'smile', look: -0.7, armL: shrug ? [-190, -90] : [-160, 70], armR: shrug ? [190, -90] : [160, 70] }));
-        // the boss peeks in from the left, worried
-        s += at({ x: 70, y: 1480, s: 1.45 }, person(boss, { ...idle(t, 2), face: 0.6, lookX: 1, lookY: -0.2, mood: t > tL ? 'worried' : 'neutral', legs: false, armL: 'down', armR: t > tL ? 'chin' : 'down', sweat: t > tL ? t : 0 }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06) + 0.04 * k, fx: 560, fy: 820 }, s);
       },
     });
@@ -234,7 +233,7 @@ export default function (n) {
       sfx: [[0.05, 'ring', 0.4], [tO, 'tick', 0.4], [tSd, 'pop', 0.7], [tSl, 'fail', 0.45], [tG, 'scribble', 0.6]],
       render(t, ctx) {
         let s = officeRoom({ wall: '#3b4466', wall2: '#343c5c', floor: '#4a4040', floorY: 1240 });
-        s += at({ x: 150, y: 470 }, bigWindow(240, 380, { sky: '#1b2140', cols: 2, glare: false, view: at({ x: -120, y: 210 }, skyline(240, 210, { seed: 5, far: '#2f3658', near: '#262c4a' })) }));
+        s += at({ x: 150, y: 470 }, bigWindow(240, 380, { sky: '#1b2140', cols: 2, glare: false, view: at({ x: -120, y: 210 }, skyline(240, 210, { seed: 5, far: '#2f3658', near: '#262c4a', tower: false })) }));
         s += at({ x: 250, y: 300 }, rect(-30, -20, 60, 40, { fill: 'none', stroke: 'none' }));
         // the wall screen with four analysts
         const sx = 740, sy = 520, sw = 480, sh = 350;
@@ -253,9 +252,9 @@ export default function (n) {
         s += at({ x: 540, y: 1150 }, execDesk(1060, 360, { top: '#5a4a3a', front: '#463a2e' }));
         s += at({ x: 560, y: 1116 }, speakerPhone({ r: 110, lit: talking ? 0.6 + 0.4 * Math.sin(t * 12) : 0.3 }));
         if (talking) s += at({ x: 560, y: 1060 }, soundWaves(t, { n: 3, r0: 30, gap: 26, color: '#7cd67c' }));
-        s += at({ x: 900, y: 1104 }, deskLamp({ on: 1 })) + at({ x: 200, y: 1112 }, mug({ color: GC.blue, steam: t }));
+        s += at({ x: 900, y: 1104 }, deskLamp({ on: 1 })) + at({ x: 200, y: 1112 }, mug({ color: GC.blue }));
         s += `<circle cx="900" cy="1000" r="200" fill="#ffe9a8" opacity="0.18" filter="url(#glow)"/>`;
-        if (t > tSd) s += at({ s: pop(t, tSd, 0.3), x: 760, y: 880 }, bubble('AI Mode slowed\nour search ads.', 0, 0, { size: 60, tx: 40, ty: 140 }));
+        if (t > tSd) s += at({ s: pop(t, tSd, 0.3), x: 760, y: 880 }, bubble('AI Mode slowed\nour ad growth.', 0, 0, { size: 60, tx: 40, ty: 140 }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.07), fx: 520, fy: 800 }, s);
       },
     });
@@ -290,7 +289,7 @@ export default function (n) {
         if (suck > 0) for (let i = 0; i < 6; i++) { const u = ((t - tD) * 1.6 + i / 6) % 1, side = i % 2 ? 1 : -1; s += at({ x: 540 + side * u * 360, y: 1000 - Math.sin(u * Math.PI) * 220 - u * 100, r: u * 200 * side, s: 1 - u * 0.5 }, cashBrick(100)); }
         // the boss watching it go, holding his head
         const gone = t > tD + 0.5;
-        s += at({ x: 160, y: 1460, s: 1.5 }, person(boss, { ...idle(t, 2), face: 0.5, lookX: 0.8, lookY: -0.3, mood: gone ? 'worried' : 'neutral', mouth: gone ? 'o' : undefined, legs: false, armL: 'down', armR: gone ? 'face' : 'chest' }));
+        s += at({ x: 235, y: 1460, s: 1.5 }, person(boss, { ...idle(t, 2), face: 0.5, lookX: 0.8, lookY: -0.3, mood: gone ? 'worried' : 'neutral', mouth: gone ? 'o' : undefined, legs: false, armL: 'down', armR: gone ? 'face' : 'chest' }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 540, fy: 900 }, at({ y: shake(t, tSp, 10, 0.35) }, s));
       },
     });
@@ -337,7 +336,7 @@ export default function (n) {
         let s = rect(-100, -100, W + 200, H + 200, { fill: '#2a2e44', stroke: 'none' });
         s += at({ x: -100, y: 250 }, screenWall(1280, { rows: 1, cols: 6, t, red: t > tF ? 1 : 0 }));
         s += rect(-100, 1240, W + 200, H, { fill: '#4a4458', stroke: 'none' }) + rect(-100, 1216, W + 200, 30, { fill: '#5a546a' });
-        const ch = t < tF ? 0.4 : -12.6 * ramp(t, tF, tN + 0.1, ease.out);
+        const ch = t < tN - 0.05 ? null : -12.6;
         s += at({ x: 540, y: 640, s: 1 + 0.06 * Math.sin(clamp((t - tN) / 0.3) * Math.PI) }, quoteBoard({ w: 880, h: 320, ticker: 'GOOGL', ch, flash: t > tF ? 0.6 + 0.4 * Math.sin(t * 9) : 0 }));
         // the big red arrow plunges from the board into the floor on "fell" and cracks it on the number
         if (t > tF - 0.05) {
@@ -354,7 +353,7 @@ export default function (n) {
           if (run > 0.05) for (let k = 0; k < 3; k++) { const u = clamp((t - tR - k * 0.1) / 1.2); s += at({ x: x + dir * u * 200 + k * 30, y: 1000 - Math.sin(u * 3) * 120 + u * 200, r: u * 200 }, rect(-28, -36, 56, 72, { fill: '#fffdf6', sw: 4 })); }
         });
         // the Google boss walks in after them and stares at the arrow
-        if (t > tR + 0.5) { const e = ramp(t, tR + 0.5, tF + 0.3, ease.out); s += at({ x: lerp(1250, 860, e), y: 1300, s: 1.25 }, person(boss, { ...idle(t, 2), face: -0.5, lookX: -0.8, lookY: -0.3, mood: t > tN ? 'surprised' : 'worried', mouth: t > tN ? 'gasp' : 'wavy', wide: t > tN, stride: e < 1 ? Math.sin(t * 12) * 0.7 : 0, armL: t > tN ? 'head' : 'down', armR: t > tN ? 'head' : 'down', sweat: t })); }
+        if (t > tR + 0.5) { const e = ramp(t, tR + 0.5, tF + 0.3, ease.out); s += at({ x: lerp(-200, 170, e), y: 1300, s: 1.1 }, person(boss, { ...idle(t, 2), face: 0.5, lookX: 0.8, lookY: -0.3, mood: t > tN ? 'surprised' : 'worried', mouth: t > tN ? 'gasp' : 'wavy', wide: t > tN, stride: e < 1 ? Math.sin(t * 12) * 0.7 : 0, armL: t > tN ? 'head' : 'down', armR: t > tN ? 'head' : 'down', sweat: t })); }
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 540, fy: 760 }, at({ x: shake(t, tN, 12, 0.4) }, s));
       },
     });
@@ -398,15 +397,14 @@ export default function (n) {
         for (let i = 0; i < 12; i++) s += line(-100, 600 + i * 120, W + 100, 610 + i * 120, { sw: 3, stroke: '#7a5c3e', op: 0.6 });
         s += rect(-100, 506, W + 200, 30, { fill: '#5f9a46', sw: 6 });
         const pit = (x, w_, bottom) => path(`M${x - w_ / 2},520 L${x - w_ / 2 + 20},${bottom} L${x + w_ / 2 - 20},${bottom} L${x + w_ / 2},520 Z`, { fill: '#3f2e22', sw: 7 });
-        s += pit(300, 360, 1060) + pit(770, 360, 1500);
+        s += pit(300, 360, 900) + pit(770, 360, 1180);
         s += at({ x: 300, y: 430 }, googleSign({ w: 320, h: 100 })) + line(300, 480, 300, 516, { sw: 10 });
         s += at({ x: 770, y: 430 }, nvidiaSign({ w: 340, h: 100 })) + line(770, 480, 770, 516, { sw: 10 });
         // the bosses at the bottom of their pits
-        s += at({ x: 300, y: 1060, s: 0.95 }, person(boss, { ...idle(t, 2), face: 0.6, lookX: 1, lookY: 0, mood: t > tM ? 'surprised' : 'sad', mouth: t > tM ? 'o' : undefined, armL: 'down', armR: 'down' }));
-        s += at({ x: 770, y: 1500, s: 0.95 }, person(rival, { ...idle(t, 6), face: -0.3, lookX: -0.6, lookY: -0.6, mood: 'happy', mouth: 'smile', armR: t > tN ? (Math.sin(t * 10) > 0 ? 'wave' : 'up') : 'down', armL: 'down' }));
+        s += at({ x: 300, y: 900, s: 0.8 }, person(boss, { ...idle(t, 2), face: 0.6, lookX: 1, lookY: 0, mood: t > tM ? 'surprised' : 'sad', mouth: t > tM ? 'o' : undefined, armL: 'down', armR: 'down' }));
+        s += at({ x: 770, y: 1180, s: 0.8 }, person(rival, { ...idle(t, 6), face: -0.3, lookX: -0.6, lookY: -0.6, mood: 'happy', mouth: 'smile', armR: t > tN ? (Math.sin(t * 10) > 0 ? 'wave' : 'up') : 'down', armL: 'down' }));
         // tilt down on "Nvidia", back up a little at the end
-        const fy = keys(t, [[0, 820], [tN - 0.1, 820], [tN + 0.5, 1120], [tD, 1120], [ctx.dur, 1060]]);
-        return cam({ zoom: push(t, ctx.dur, 1.0, 1.04), fx: 540, fy }, s);
+        return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.05), fx: 540, fy: 800 }, at({ x: 0, y: shake(t, tM, 6, 0.3) }, s));
       },
     });
   }

@@ -68,4 +68,4 @@ repository secret**. Never paste them into chat or a file.
 - `publish/config.json`: this channel's YouTube channel id, time zone, category
 - `publish/stage_media.sh`: puts a finished video on `media/<slug>`
 - `.github/workflows/publish.yml`: runs on approval, every 6 hours, or by hand (`run`, `verify`, `uploads`)
-- `ideas/youtube_uploads.sh`: prints every video on the channel (uses the workflow's read-only `uploads` mode)
+- `ideas/youtube_uploads.sh`: prints every video on the channel (uses the workflow's read-only `uploads` mode); with `MODE=stats` it adds views, likes and comments

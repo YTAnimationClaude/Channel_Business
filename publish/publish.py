@@ -81,6 +81,17 @@ class YouTube:
             if not page:
                 return out
 
+    def list_stats(self, me):
+        """[{id, title, privacy, when, duration, views, likes, comments}] (views and so on are 0 until YouTube reports them)"""
+        rows = self.list_uploads(me)
+        for i in range(0, len(rows), 50):
+            got = {v["id"]: v.get("statistics", {}) for v in
+                   self.get("/videos?part=statistics&id=" + ",".join(r["id"] for r in rows[i:i + 50])).get("items", [])}
+            for r in rows[i:i + 50]:
+                st = got.get(r["id"], {})
+                r.update(views=int(st.get("viewCount", 0)), likes=int(st.get("likeCount", 0)), comments=int(st.get("commentCount", 0)))
+        return rows
+
     def upload(self, post, video_path, when, now):
         y = post["youtube"]
         status = {"selfDeclaredMadeForKids": bool(y.get("made_for_kids", False)), "containsSyntheticMedia": bool(y.get("synthetic_media", False))}
@@ -344,9 +355,23 @@ def uploads():
     return 0
 
 
+def stats():
+    """One line per video with its public numbers, for the autopilot's review (ideas/AUTOMATION.md)."""
+    try:
+        yt = YouTube()
+    except NotSetUp as e:
+        print(f"youtube: not set up ({e})")
+        return 0
+    rows = yt.list_stats(yt.locked_me())
+    for u in rows:
+        print("\t".join(["STAT", u["id"], u["when"], u["privacy"], u["duration"], str(u["views"]), str(u["likes"]), str(u["comments"]), u["title"]]))
+    print(f"{len(rows)} videos")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
-    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads, "golive": golive}.get(cmd)
+    fn = {"check": check, "run": run, "verify": verify, "uploads": uploads, "stats": stats, "golive": golive}.get(cmd)
     if not fn:
         sys.exit(__doc__)
     try:

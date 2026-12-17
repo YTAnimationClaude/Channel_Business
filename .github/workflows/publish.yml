@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos; golive = make the video named in slug public now"
+        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos; stats = the same list with views, likes and comments; golive = make the video named in slug public now"
         type: choice
-        options: [run, verify, uploads, golive]
+        options: [run, verify, uploads, stats, golive]
         default: run
       slug:
         description: "golive only: the video to make public now"
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.event.inputs.mode == 'uploads' && format('publish-uploads-{0}', github.run_id) || 'publish' }}
+  group: ${{ (github.event.inputs.mode == 'uploads' || github.event.inputs.mode == 'stats') && format('publish-uploads-{0}', github.run_id) || 'publish' }}
   cancel-in-progress: false
 
 jobs:

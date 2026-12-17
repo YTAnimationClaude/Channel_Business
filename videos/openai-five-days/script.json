@@ -1,0 +1,82 @@
+{
+ "title": "The Week OpenAI Almost Broke",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "OpenAI's board fired its CEO over a *video* *call.*",
+   "say": "Open AI's board fired its C-E-O over a video call.",
+   "gap": 0.24
+  },
+  {
+   "id": "L2",
+   "text": "It was *November 2023.* ChatGPT had *100 million* weekly users.",
+   "say": "It was November twenty twenty-three. Chat G-P-T had a hundred million weekly users.",
+   "gap": 0.16
+  },
+  {
+   "id": "L3",
+   "text": "But the board said it *no longer had confidence* in its CEO, Sam Altman.",
+   "gap": 0.14,
+   "say": "But the board said it no longer had confidence in its C-E-O, Sam Altman."
+  },
+  {
+   "id": "L4",
+   "text": "Microsoft, its biggest backer, got about *one minute's* warning.",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "That same day, the company's president *quit* too.",
+   "gap": 0.22
+  },
+  {
+   "id": "L6",
+   "text": "On Sunday, Altman walked into his own office... with a *guest* *badge.*",
+   "gap": 0.18
+  },
+  {
+   "id": "L7",
+   "text": "That night, the board picked another CEO. The *third* in *three* days.",
+   "say": "That night, the board picked another C-E-O. The third in three days.",
+   "gap": 0.2
+  },
+  {
+   "id": "L8",
+   "text": "Hours later, *Microsoft* said it would hire Altman.",
+   "gap": 0.14
+  },
+  {
+   "id": "L9",
+   "text": "So his staff wrote a letter: bring him back, or we *quit.*",
+   "gap": 0.12
+  },
+  {
+   "id": "L10",
+   "text": "More than *700* of about *770* employees signed it.",
+   "say": "More than seven hundred, of about seven hundred seventy employees, signed it.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "Even a board member who helped fire him *signed*... and said he *regretted* it.",
+   "gap": 0.24
+  },
+  {
+   "id": "L12",
+   "text": "By day *five,* Altman was *back* in charge.",
+   "gap": 0.2
+  },
+  {
+   "id": "L13",
+   "text": "And most of the board that fired him was *gone.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L14",
+   "text": "It all started when...",
+   "gap": 0.0
+  }
+ ]
+}

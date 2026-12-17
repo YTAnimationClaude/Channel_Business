@@ -62,6 +62,11 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   whose place or product it is: the sign on the company's building or shop, the badge on its product, a plaque on its
   office wall, a whiteboard corner. One logo per company per shot is plenty; never as the channel's own branding, never
   implying a company endorses the video. Mascots and characters stay out.
+  **A logo must look like the real mark** (the owner, 2026-12-12, on the Nike swoosh: "make the nike logo look like the real
+  thing and put it on the shoes too"): its true silhouette, proportions and colour, drawn from a careful look at the
+  real mark, not a loose guess (the swoosh's thick rounded heel tapering to a sharp upturned tip). Compare it side by
+  side with the real one at phone size before the draft is finished. And the company's own products carry it where
+  the real ones do (the swoosh on the side of the shoe, the badge on the car's grille), not only the sign or the box.
 - **Little text in the picture** (the owner, 2026-12-06: "remove extra unnecessary text" such as "FOR CHINA",
   "OCT 2023", "TOO LATE"). The captions already carry every spoken word, so the picture does not repeat them: no
   date tags, no name or place tags with arrows, no floating labels or stamps that echo the caption. Show years,

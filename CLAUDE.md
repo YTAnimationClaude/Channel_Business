@@ -18,6 +18,14 @@ and written down in this repository as they go.
    shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
 5. Keys and tokens are never written into files, commits or chat.
 
+**Autopilot (owner, 2026-12-17, in chat):** the channel posts by itself, three videos a day, 8 hours apart, with no
+taps from the owner, and reviews its own numbers every 3 days with "full changing powers". While
+`autopilot.enabled` is `true` in `channel.json`: rule 1 and 2, the pilot's approval stands in for the Approve voice
+tap (exactly one ElevenLabs take per video, nothing else; free Kokoro when credits run low); "do not publish"
+below, the pilot's approval stands in for Approve & publish, only after the gate; all automatic sessions run on
+Opus 5.5 at high effort. The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot",
+`auto` and `review`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
+
 ## What this repository is (decided 2026-12-06)
 
 The channel is **Sketchy Business** (the owner's choice on 2026-12-06; the working name before was "Napkin
@@ -39,6 +47,7 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 | `ideas/IDEA_BOARD.md` | the Idea Board: link, idea fields, what fits the channel, hooks |
 | `ideas/AUTOMATION.md` | the automatic jobs the board starts (build, revise, voice, publish, learn, refill, check) |
 | `ideas/DISPATCHER.md` | how queued jobs become worker sessions |
+| `ideas/PERFORMANCE.md` | the channel's numbers at every review and what was changed because of them |
 | `publish/README.md` | the YouTube publishing hub and its one-time setup |
 
 ## Working rules for sessions
@@ -88,6 +97,18 @@ on the artifact). What the owner decided for it:
   posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
   the setup session asked the owner whether to keep them).
 - **One video per slot, always (owner, 2026-12-08: "every channel to occupy the slots, always 1 slot per video"):** every slot holds exactly one video and every video takes exactly one slot. The publishing hub refuses to upload a second video on a slot another video holds (`youtube.slot_conflict` in its `published.json`); give that video the next free slot. A video held by YouTube's daily upload limit keeps its slot (the hub tries again every 2 hours, earliest slot first) and is held for the next free slot if its slot passes, never released late in a burst.
+
+## Learned from the numbers
+
+Written by the pilot's `review` every 3 days (`ideas/AUTOMATION.md`); every build reads it. One dated line per
+change: what changed, the numbers behind it, when it is judged again.
+
+- 2026-12-17 (first review, 5 videos, public numbers only): **titles name the famous company and the famous rival or
+  product as a clash or a choice** ("Why Anthropic Let ChatGPT Go First" 14.1 views/hour, "The Week OpenAI Almost
+  Broke" 14.3, against SpaceX 9.7, Samsung 7.0). Rule in `docs/CHANNEL.md`, Packaging. Judged again on 2026-12-20.
+- 2026-12-17: **Ideas:** recent (2022 or later) AI and big-tech power stories first; pre-2000 classics last (the two
+  AI stories of 2022-2023 lead; Samsung 1995 is the weakest normal video). The board's ranking already does this; `refill`
+  keeps at most one older classic in ten new ideas. Judged again on 2026-12-20.
 
 ## Learned from the owner's feedback
 
@@ -140,7 +161,7 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   biggest true number or the most extreme true act, the famous name first, stated as a clash or a reversal
   ("X fired its founder. Eleven days later it begged him back."). True wording always; shock comes from the
   fact, never from exaggeration. `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill).
-- **Company logos in the picture (2026-12-08, anthropic-claude-held-back: "add the anthropic and open ai logos wherever you see fit"):** this replaces the first brief's "no real logos". The story's companies show their real logos, redrawn by hand in `INK` outline in `videos/<slug>/props/logos.js`, where they tell whose place or product it is (the company's building or shop sign, the badge on its product, a plaque on its office wall), about one per company per shot, never as the channel's branding or implying endorsement. The first frame shows the main company's logo when it fits. `docs/STYLE.md`, Lettering.
+- **Company logos in the picture (2026-12-08, anthropic-claude-held-back: "add the anthropic and open ai logos wherever you see fit"):** this replaces the first brief's "no real logos". The story's companies show their real logos, redrawn by hand in `INK` outline in `videos/<slug>/props/logos.js`, where they tell whose place or product it is (the company's building or shop sign, the badge on its product, a plaque on its office wall), about one per company per shot, never as the channel's branding or implying endorsement. The first frame shows the main company's logo when it fits. **Logos look like the real mark (2026-12-12: "make the nike logo look like the real thing and put it on the shoes too"):** true silhouette, proportions and colour, checked side by side with the real mark at phone size, and the company's products carry it where the real ones do (the swoosh on the shoes), not only the sign. `docs/STYLE.md`, Lettering.
 - **Lettering sits fully on its band, sign or screen (2026-12-08, samsung-phone-bonfire: "the writing on the headbands at 0:25 is
   not fully on the headband"):** centred inside the shape with a margin, clipped to it, checked at full size in every pose.
   `docs/STYLE.md`, Lettering.

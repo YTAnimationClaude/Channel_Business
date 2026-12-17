@@ -1,0 +1,94 @@
+{
+ "title": "Google vs Its Own AI",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Google lost *half a trillion* dollars in *one day.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L2",
+   "text": "Part of the blame? Google's own *AI.*",
+   "say": "Part of the blame? Google's own A-I.",
+   "gap": 0.26
+  },
+  {
+   "id": "L3",
+   "text": "For *twenty years,* Google made its money the same way.",
+   "gap": 0.14
+  },
+  {
+   "id": "L4",
+   "text": "You searched, and advertisers paid for the *top links.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "Then, in *2025,* Google launched *AI Mode.*",
+   "say": "Then, in twenty twenty-five, Google launched A-I Mode.",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "No page of links. It just *wrote* you the answer.",
+   "gap": 0.16
+  },
+  {
+   "id": "L7",
+   "text": "Within a year, a *billion* people a month used it.",
+   "gap": 0.18
+  },
+  {
+   "id": "L8",
+   "text": "But its answers earned *less* from ads than the old links.",
+   "gap": 0.24
+  },
+  {
+   "id": "L8b",
+   "text": "More searches than *ever.* Slower *money.*",
+   "gap": 0.26
+  },
+  {
+   "id": "L9",
+   "text": "In *October 2026,* Google said AI Mode had *slowed* its search ad growth.",
+   "say": "In October twenty twenty-six, Google said A-I Mode had slowed its search ad growth.",
+   "gap": 0.16
+  },
+  {
+   "id": "L10",
+   "text": "And that quarter, it spent *$51 billion* on AI data centers.",
+   "say": "And that quarter, it spent fifty-one billion dollars on A-I data centers.",
+   "gap": 0.14
+  },
+  {
+   "id": "L11",
+   "text": "More than *half* of what it spent in all of 2025.",
+   "say": "More than half of what it spent in all of twenty twenty-five.",
+   "gap": 0.24
+  },
+  {
+   "id": "L12",
+   "text": "The next day, investors ran. The stock fell *12.6%.*",
+   "say": "The next day, investors ran. The stock fell twelve point six percent.",
+   "gap": 0.14
+  },
+  {
+   "id": "L13",
+   "text": "Its *worst* day since going public in *2004.*",
+   "say": "Its worst day since going public in two thousand four.",
+   "gap": 0.18
+  },
+  {
+   "id": "L14",
+   "text": "Only *Nvidia* had ever lost more in a single day.",
+   "gap": 0.22
+  },
+  {
+   "id": "L15",
+   "text": "Which is how...",
+   "gap": 0.0
+  }
+ ]
+}

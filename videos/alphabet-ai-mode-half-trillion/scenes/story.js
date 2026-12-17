@@ -157,7 +157,7 @@ export default function (n) {
           }
         });
         // open on the front row's faces (kept above the caption band), then pull back to the whole crowd
-        const z = keys(t, [[0, 2.3], [tY, 2.3], [tB + 0.1, 1.0, ease.inOut]]), fy = keys(t, [[0, 1001], [tY, 1001], [tB + 0.1, 900, ease.inOut]]);
+        const z = keys(t, [[0, 1.9], [tY, 1.9], [tB + 0.1, 1.0, ease.inOut]]), fy = keys(t, [[0, 980], [tY, 980], [tB + 0.1, 900, ease.inOut]]);
         return cam({ zoom: z, fx: 540, fy }, s);
       },
     });
@@ -207,7 +207,7 @@ export default function (n) {
         // the chart panel
         s += rect(92, 332, 896, 760, { r: 24, fill: 'rgba(0,0,0,0.25)', stroke: 'none' }) + rect(80, 320, 896, 760, { r: 24, fill: '#1b1e2b', sw: 8 });
         for (let i = 1; i < 5; i++) s += line(110, 320 + i * 150, 946, 320 + i * 150, { sw: 3, stroke: '#3a3f55' });
-        const x0 = 140, x1 = 860, y0 = 1010;
+        const x0 = 140, x1 = 690, y0 = 1010;
         const ps = ramp(t, 0, tE + 0.2, ease.linear), pm = ramp(t, 0.2, tM + 0.3, ease.linear);
         const sPt = u => [lerp(x0, x1, u), y0 - 60 - Math.pow(u, 1.8) * 560], mPt = u => [lerp(x0, x1, u), y0 - 40 - (u < 0.55 ? u * 480 : 264 + (u - 0.55) * 120)];
         const curve = (f, p) => { let d = ''; for (let i = 0; i <= 40; i++) { const u = (i / 40) * p, [x, y] = f(u); d += (i ? ' L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return d; };
@@ -217,7 +217,7 @@ export default function (n) {
         s += at({ x: sx, y: sy, s: 1 + 0.3 * Math.sin(clamp((t - tE) / 0.4) * Math.PI) }, circle(0, 0, 44, { fill: '#ffffff', sw: 6 }) + circle(-5, -5, 18, { sw: 6 }) + line(8, 8, 22, 22, { sw: 7 }));
         s += at({ x: mx, y: my, s: 1 + 0.3 * Math.sin(clamp((t - tSl) / 0.4) * Math.PI) }, flyCoin(40, 0));
         // the boss
-        s += at({ x: 870, y: 1300, s: 1.35 }, person(boss, { ...idle(t, 2), face: -0.5, lookX: -0.8, lookY: -0.6, mood: t > tSl ? 'worried' : 'surprised', mouth: t > tSl ? 'wavy' : 'o', armR: t > tSl ? 'head' : 'hip', armL: 'down', sweat: t > tSl ? t : 0 }));
+        s += at({ x: 870, y: 1300, s: 1.25 }, person(boss, { ...idle(t, 2), face: -0.5, lookX: -0.8, lookY: -0.6, mood: t > tSl ? 'worried' : 'surprised', mouth: t > tSl ? 'wavy' : 'o', armR: t > tSl ? 'head' : 'hip', armL: 'down', sweat: t > tSl ? t : 0 }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 520, fy: 760 }, s);
       },
     });
@@ -254,7 +254,7 @@ export default function (n) {
         if (talking) s += at({ x: 560, y: 1060 }, soundWaves(t, { n: 3, r0: 30, gap: 26, color: '#7cd67c' }));
         s += at({ x: 900, y: 1104 }, deskLamp({ on: 1 })) + at({ x: 200, y: 1112 }, mug({ color: GC.blue }));
         s += `<circle cx="900" cy="1000" r="200" fill="#ffe9a8" opacity="0.18" filter="url(#glow)"/>`;
-        if (t > tSd) s += at({ s: pop(t, tSd, 0.3), x: 760, y: 880 }, bubble('AI Mode slowed\nour ad growth.', 0, 0, { size: 60, tx: 40, ty: 140 }));
+        if (t > tSd) s += at({ s: pop(t, tSd, 0.3), x: 760, y: 880 }, bubble('AI Mode\nearns us less.', 0, 0, { size: 60, tx: 40, ty: 140 }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.07), fx: 520, fy: 800 }, s);
       },
     });
@@ -345,11 +345,11 @@ export default function (n) {
           if (t > tN) s += path('M540,1190 L470,1206 L420,1192 M540,1190 L610,1210 L670,1196 M540,1190 L520,1216', { sw: 6, op: ramp(t, tN, tN + 0.1) });
         }
         // traders: idle at their desks, then they bolt out on "ran"
-        const pos = [[150, -1], [400, -1], [680, 1], [930, 1]];
+        const pos = [[200, -1], [410, -1], [630, 1], [850, 1]];
         pos.forEach(([x, dir], i) => {
           const run = ramp(t, tR - 0.1 + i * 0.05, tR + 0.6 + i * 0.05, ease.in);
           const xx = x + dir * run * 900;
-          s += at({ x: xx, y: 1300 + (run > 0 ? -Math.abs(Math.sin(t * 14 + i)) * 20 : 0), s: 1.15 }, person(traders[i], { ...idle(t, i + 5), face: run > 0 ? dir * 0.8 : 0, lookX: run > 0 ? dir : 0, lookY: run > 0 ? 0 : -0.6, mood: t > tNx ? 'surprised' : 'neutral', mouth: t > tR - 0.2 ? 'gasp' : undefined, wide: t > tR - 0.2, stride: run > 0 ? Math.sin(t * 16 + i) : 0, armL: run > 0 ? 'up' : 'phone', armR: run > 0 ? 'up' : 'down', sweat: t, lean: run > 0 ? dir * 10 : 0 }));
+          s += at({ x: xx, y: 1300 + (run > 0 ? -Math.abs(Math.sin(t * 14 + i)) * 20 : 0), s: 1.0 }, person(traders[i], { ...idle(t, i + 5), face: run > 0 ? dir * 0.8 : 0, lookX: run > 0 ? dir : 0, lookY: run > 0 ? 0 : -0.6, mood: t > tNx ? 'surprised' : 'neutral', mouth: t > tR - 0.2 ? 'gasp' : undefined, wide: t > tR - 0.2, stride: run > 0 ? Math.sin(t * 16 + i) : 0, armL: run > 0 ? 'up' : 'phone', armR: run > 0 ? 'up' : 'down', sweat: t, lean: run > 0 ? dir * 10 : 0 }));
           if (run > 0.05) for (let k = 0; k < 3; k++) { const u = clamp((t - tR - k * 0.1) / 1.2); s += at({ x: x + dir * u * 200 + k * 30, y: 1000 - Math.sin(u * 3) * 120 + u * 200, r: u * 200 }, rect(-28, -36, 56, 72, { fill: '#fffdf6', sw: 4 })); }
         });
         // the Google boss walks in after them and stares at the arrow
@@ -370,11 +370,11 @@ export default function (n) {
       render(t, ctx) {
         let s = rect(-100, -100, W + 200, H + 200, { fill: '#e8e2d4', stroke: 'none' });
         const cliff = ramp(t, tW, tW + 0.35, ease.in);
-        s += at({ x: 540, y: 880 }, cliffChart({ w: 960, h: 720, p: ramp(t, 0, tW - 0.05, ease.linear) * 0.0 + 1, cliff, t }));
+        s += at({ x: 480, y: 880 }, cliffChart({ w: 960, h: 720, p: ramp(t, 0, tW - 0.05, ease.linear) * 0.0 + 1, cliff, t }));
         s += rect(-100, 1240, W + 200, H, { fill: '#9c8f7c', stroke: 'none' }) + rect(-100, 1216, W + 200, 30, { fill: '#b0a28c' });
         // the boss on the peak (the panel's top-right) then falling
         const fall = ramp(t, tW + 0.1, tW + 0.6, ease.in);
-        const bx = lerp(890, 840, fall), by = lerp(640, 1150, fall);
+        const bx = lerp(830, 780, fall), by = lerp(640, 1150, fall);
         s += at({ x: bx, y: by, s: 0.62, r: -fall * 70 }, person(boss, { ...idle(t, 2), face: 0, lookY: fall > 0 ? -0.6 : 0.2, mood: fall > 0 ? 'surprised' : 'happy', mouth: fall > 0 ? 'gasp' : 'smile', wide: fall > 0, armL: fall > 0 ? 'cheer' : 'hip', armR: fall > 0 ? 'cheer' : 'hip' }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 700, fy: 700 }, at({ x: shake(t, tW + 0.35, 10, 0.35) }, s));
       },

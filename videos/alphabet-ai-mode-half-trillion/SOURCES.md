@@ -168,5 +168,5 @@ slower money.
 | 24 | "Advertisers paid when you clicked" | Cost-per-click pricing (AdWords Select) since 20 Feb 2002: advertisers pay only when a user clicks the ad | Google press release, 20 Feb 2002, https://googlepress.blogspot.com/2002/02/google-introduces-new-pricing-for.html ; Search Engine Land, "2002 In Review: ... AdWords Go Cost-Per-Click", https://searchengineland.com/2002-in-review-google-powers-aol-adwords-go-cost-per-click-35315 | primary + secondary |
 
 Gate notes applied: the quote board shows no number before the fall (no invented pre-fall figure); the call's speech
-bubble says "AI Mode slowed our ad growth." (growth, not ads: search revenue still grew 12%); the chart's cliff is
+bubble says "AI Mode earns us less." (a dramatised paraphrase, not a quote, of Schindler's "lower monetization we were seeing in AI Mode", row 17; it does not say search revenue fell, which grew 12%); the chart's cliff is
 drawn as a fall of about a third of the line's height, not half.

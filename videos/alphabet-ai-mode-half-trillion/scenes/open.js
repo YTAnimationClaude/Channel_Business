@@ -102,9 +102,9 @@ export default function (n) {
         const turned = t > tA - 0.1;
         const st = { t: T, bot, botGlow: ramp(t, tA, tA + 0.3), spot: ramp(t, tA - 0.05, tA + 0.15), bossFace: turned ? 0.6 : 0.15, bossLook: turned ? 1 : 0.2, bossMood: turned ? 'angry' : 'surprised', point: turned };
         let s = crashSet(st);
-        if (t > tA) s += at({ x: 990, y: 560, s: pop(t, tA + 0.05) }, sparkle(34)) + at({ x: 640, y: 520, s: pop(t, tA + 0.15) }, sparkle(24));
-        const z = lerp(1.06, 1.22, ramp(t, 0, ctx.dur, ease.inOut));
-        return zoomAt({ zoom: z, fx: 700, fy: 820 }, at({ x: shake(t, tA, 7, 0.3) }, s));
+        if (t > tA) s += at({ x: 990, y: 560, s: pop(t, tA + 0.05) }, sparkle(34)) + at({ x: 660, y: 660, s: pop(t, tA + 0.15) }, sparkle(24));
+        const z = lerp(1.03, 1.08, ramp(t, 0, ctx.dur, ease.inOut));
+        return zoomAt({ zoom: z, fx: 580, fy: 820 }, at({ x: shake(t, tA, 7, 0.3) }, s));
       },
     });
   }

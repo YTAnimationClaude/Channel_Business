@@ -6,11 +6,13 @@ The board is the page where the owner reviews video ideas (Keep, ★ Priority, D
 voice and the final video, and asks for changes. Sessions work on its database with the `ArtifactData` tool
 (ToolSearch `select:ArtifactData`; every call takes the board's `url`). It was built on 2026-12-06 to work like
 the owner's other channel boards (same stages, buttons, fields and job queue); since 2026-12-07 the page is the
-owner's shared Idea Board page (owner: "same as the others") and the shared dispatcher serves it.
+owner's shared Idea Board page (owner: "same as the others"); since 2026-12-17 a daily round serves it (owner:
+"replace hourly dispatchers with once a day round"), no dispatcher.
 
 - This file: the ideas themselves.
-- `ideas/AUTOMATION.md`: the automatic jobs (build, revise, voice, publish, learn, refill, check).
-- `ideas/DISPATCHER.md`: how jobs get started.
+- `ideas/AUTOMATION.md`: the automatic jobs (build, revise, voice, publish, learn, refill) and the daily `round`
+  that starts them.
+- `ideas/DISPATCHER.md`: how the daily round is started.
 - `ideas/idea-board.html`: the page. To change it, edit the file and publish it with the Artifact tool, `url` =
   the board's url (read the artifact first in a new session), without changing `capabilities` (`{"db": {}, "assets": {}}`; `assets` lets workers upload review videos and thumbnails).
 

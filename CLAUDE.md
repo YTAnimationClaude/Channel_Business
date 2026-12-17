@@ -15,16 +15,25 @@ and written down in this repository as they go.
 3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always.
 4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh. The
    one exception, approved by the owner on 2026-12-07 ("same as the others"): the board page is the owner's
-   shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
+   shared Idea Board page, and the board's daily round is started by the owner's shared scheduled tasks
+   (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`; until 2026-12-17 the shared dispatcher).
 5. Keys and tokens are never written into files, commits or chat.
 
 **Autopilot (owner, 2026-12-17, in chat):** the channel posts by itself, three videos a day, 8 hours apart, with no
 taps from the owner, and reviews its own numbers every 3 days with "full changing powers". While
 `autopilot.enabled` is `true` in `channel.json`: rule 1 and 2, the pilot's approval stands in for the Approve voice
 tap (exactly one ElevenLabs take per video, nothing else; free Kokoro when credits run low); "do not publish"
-below, the pilot's approval stands in for Approve & publish, only after the gate; all automatic sessions run on
-Opus 5.5 at high effort. The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot",
-`auto` and `review`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
+below, the pilot's approval stands in for Approve & publish, only after the gate. **Daily round and learner
+(owner, 2026-12-17: "remove dispatchers completely ... replace hourly dispatchers with once a day round", "dont
+make them run every day on the same session otherwise they read too much cache every time", "Everyone should have
+a learner that every 3 days learns from feedback, also for the agents"):** a fresh `round` session at 09:13 CET
+each day starts the work (it replaced the hourly dispatcher, the three-times-a-day pilot and the daily check), a
+build session carries its video through the gate and the one take to YouTube in the same session, and `learn`
+every 3 days learns from the owner's feedback and the numbers and may improve the agents' own instructions. Every
+session that makes, voices, publishes, learns or researches runs on Opus 5.5 at high effort; only the round, which
+starts sessions and settles cards by plain rules, runs on Sonnet 5.5 at medium effort (the owner's shared round
+contract). The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot", `round` and
+`learn`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
 
 ## What this repository is (decided 2026-12-06)
 
@@ -45,8 +54,8 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 | `docs/SCENE-BRIEF.md` | the brief handed to anyone (subagent) who builds shots |
 | `docs/research/` | the research behind the rules |
 | `ideas/IDEA_BOARD.md` | the Idea Board: link, idea fields, what fits the channel, hooks |
-| `ideas/AUTOMATION.md` | the automatic jobs the board starts (build, revise, voice, publish, learn, refill, check) |
-| `ideas/DISPATCHER.md` | how queued jobs become worker sessions |
+| `ideas/AUTOMATION.md` | the automatic jobs (build, revise, voice, publish, learn, refill) and the daily `round` that starts them |
+| `ideas/DISPATCHER.md` | how the daily round is started (no dispatcher since 2026-12-17) |
 | `ideas/PERFORMANCE.md` | the channel's numbers at every review and what was changed because of them |
 | `publish/README.md` | the YouTube publishing hub and its one-time setup |
 
@@ -68,8 +77,9 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 - Videos started from the Idea Board follow `ideas/AUTOMATION.md`: folder `videos/<slug>/` (the idea's slug, no
   number), branch `short-<slug>`, new props in `videos/<slug>/props/`, delivery on the board.
 - Do not publish, schedule or post anything. Deliver the MP4 to the owner in the session. The one path to
-  YouTube is the board's `publish` job, which runs only after the owner's own Approve & publish tap on that
-  video (the owner asked on 2026-12-06 for every feature of the other boards, publishing included).
+  YouTube is the board's `publish` steps (`ideas/AUTOMATION.md`), which run only after the owner's own Approve &
+  publish tap on that video (the owner asked on 2026-12-06 for every feature of the other boards, publishing
+  included; under autopilot, the pilot's approval after the gate).
 - Commit to `main` and push when a video or a pipeline change is finished. `build/`, `.venv/` and `models/`
   stay out of git; the final MP4 goes in `videos/NNN-slug/` if it is under 95 MB.
 
@@ -83,12 +93,14 @@ on the artifact). What the owner decided for it:
   automatic new ideas.
 - **Same as the other channels (owner, 2026-12-07: "same as the others"):** the board page is the owner's shared
   Idea Board page (copied from the other channels, set up for this board in its `BOARD` line), and the board is
-  served by the owner's **shared "Idea Board dispatcher"** (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`,
-  BOARDS key `sketchybusiness`), like the other channels. The board keeps its two reviews: Approve voice, then
-  Final check. The channel's own launcher and scheduled task were retired the same day.
+  served like the other channels: since 2026-12-17 by a **daily round** (09:13 CET, `ideas/AUTOMATION.md`, `round`;
+  owner: "replace hourly dispatchers with once a day round"), started by the owner's shared scheduled tasks
+  (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`, key `sketchybusiness`); from 2026-12-07 to 2026-12-17 by the
+  shared hourly "Idea Board dispatcher". The board keeps its two reviews: Approve voice, then Final check (both
+  passed by the pilot under autopilot). The channel's own launcher and scheduled task were retired on 2026-12-07.
 - Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, the owner
-  decides whether to switch them to Fable 5.2 (the shared dispatcher starts every board's workers on one fixed
-  model, so that would need a per-board rule added to its prompt in `Giuse002/Shorts_History`).
+  decides whether to switch them to Fable 5.2 (the round starts every worker on Opus 5.5 high, `round` step 6 in
+  `ideas/AUTOMATION.md`, so that would be a change there).
 - Decided: (a) **the owner's Approve voice tap is the yes for exactly one ElevenLabs take of that video**
   (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`); any other ElevenLabs use still needs a
   yes in chat (standing rule 2). (b) 2026-12-06: the channel's ElevenLabs voice is **Will** (`eleven.voice_id` in
@@ -100,7 +112,7 @@ on the artifact). What the owner decided for it:
 
 ## Learned from the numbers
 
-Written by the pilot's `review` every 3 days (`ideas/AUTOMATION.md`); every build reads it. One dated line per
+Written by the `learn` job every 3 days (`ideas/AUTOMATION.md`; until 2026-12-17 the pilot's `review`); every build reads it. One dated line per
 change: what changed, the numbers behind it, when it is judged again.
 
 - 2026-12-17 (first review, 5 videos, public numbers only): **titles name the famous company and the famous rival or

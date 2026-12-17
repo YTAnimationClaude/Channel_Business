@@ -1,10 +1,18 @@
 # Idea Board automation (Sketchy Business)
 
 The owner works on the [Idea Board](https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2): keep ideas, watch
-drafts, approve or ask for changes. Everything else is done by automatic sessions, one fresh session per job,
-with this repository checked out. The board (and the `check` job) writes each job into the `jobs` queue; the
-dispatcher (`ideas/DISPATCHER.md`) reads the queue every 30 minutes (hourly from 02:00 to 12:00 Central European time) and starts one worker session per queued
-job. This file is the complete instruction for those workers. `CLAUDE.md`, `ideas/IDEA_BOARD.md` and the `docs/`
+drafts, approve or ask for changes (under "Autopilot" none of that is needed). Everything else is done by automatic
+sessions, one fresh session per job, with this repository checked out. The board, the round and the workers write
+each job into the `jobs` queue; **once a day, at 09:13 Central European time, a fresh "round" session** (Sonnet 5.5
+at medium effort, title `Sketchy Business · round`, prompt line `job=round`) reads the board and the queue and
+starts one worker session per job itself (job `round` below; how it is started: `ideas/DISPATCHER.md`). Owner,
+2026-12-17: "remove dispatchers completely ... replace hourly dispatchers with once a day round", "dont make them
+run every day on the same session otherwise they read too much cache every time". The round replaced the hourly
+dispatcher, the scheduled task "Sketchy Business autopilot" (the pilot, three times a day) and the daily `check`;
+their steps are in it. A job queued between two rounds (an owner's tap, a retry) is started by the next round, up to
+24 hours later; to have one started at once, ask in a chat session. A worker never waits for a round to go on with
+its own video: under autopilot a `build` session carries its video through the voice to YouTube ("Auto-advance").
+This file is the complete instruction for those workers. `CLAUDE.md`, `ideas/IDEA_BOARD.md` and the `docs/`
 pages still apply in full: the look, the scripting rules and the pipeline stay exactly as documented.
 
 Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `Sketchy Business`. Tag: `sketchybusiness`.
@@ -12,7 +20,8 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
 ## Rules that outrank every job
 
 1. Free Kokoro voice for every draft. ElevenLabs credits need the owner's yes for that specific video
-   (`CLAUDE.md`, standing rule 2). The `voice` job is the only place a take is made, at most one per approval,
+   (`CLAUDE.md`, standing rule 2). The `voice` steps are the only place a take is made (the `voice` job, or a
+   `build` or `revise` session going on through them under autopilot), at most one per approval,
    never by a subagent, never for auditions. The owner's Approve voice tap is that yes for exactly one take of that
    video (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`). If that flag is ever `false`
    again, the `voice` job spends nothing (see its step 1).
@@ -32,22 +41,38 @@ publishing without the owner's review; the public numbers only; the cards alread
 While `autopilot.enabled` is `true` in `channel.json` (and `meta/autopilot.paused` is not `true`) this section
 changes the rules above and the jobs below. With it `false`, everything works by the owner's taps as before.
 
+"The pilot" below means autopilot's own approval (`approved_by: "autopilot"`). Since 2026-12-17 it is no longer a
+job of its own (the `auto` job, three times a day, was retired with the dispatcher): the daily `round` starts builds
+and settles cards, each `build` session carries its own video through the gate to YouTube ("Auto-advance"), and
+`learn` reviews the numbers every 3 days.
+
+- **Models (2026-12-17).** Every session that makes, revises, voices, publishes, learns or researches runs on Opus 5.5
+  at high effort. Only the round runs on Sonnet 5.5 at medium effort (the owner's shared round contract,
+  `ideas/DISPATCHER.md`): it only reads the board, starts sessions and settles cards by the plain tests of its
+  steps. Every judgement about a video's content (the gate, whether the story still holds, what to change) stays in
+  the Opus sessions.
 - **Rule 1 and the voice tap.** The pilot's approval stands in for the owner's Approve voice tap: exactly one
-  ElevenLabs take per video, about 800-900 credits, made only by the `voice` job. Nothing else may spend credits
-  (no second take, no auditions, no other voice). Before the take the `voice` job reads the account
+  ElevenLabs take per video, about 800-900 credits, made only in the `voice` steps. Nothing else may spend credits
+  (no second take, no auditions, no other voice). Before the take the `voice` steps read the account
   (`eleven.get("/v1/user/subscription")`: `character_limit - character_count`); with less than
-  `autopilot.min_credits_left` plus the estimate left, it spends nothing and finishes the video with the free
-  Kokoro narration instead (same checks, `final-videos/<slug>.mp4`, `voice: "kokoro"` on the idea), and says so in
-  `meta/autopilot.last_summary`. Posting does not stop for credits.
+  `autopilot.min_credits_left` plus the estimate left, they spend nothing and finish the video with the free
+  Kokoro narration instead (same checks, `final-videos/<slug>.mp4`, `voice: "kokoro"` and `voice_note` (why) on the
+  idea); the next round names it in `meta/round.last_summary`. Posting does not stop for credits.
 - **Rule 3.** The pilot's approval stands in for the Approve & publish tap, only for a video that passed the gate.
-- **Rule 5.** The pilot picks ideas itself and may drop or re-rank them.
-- **Auto-advance.** A closing update that would leave an idea in `voice_review` without `error` sets instead
-  `status: "voicing"`, `job: "voice"`, `job_requested` and `voice_approved` = now, `approved_by: "autopilot"`, and
-  queues `jobs/job-voice-slug-<slug>`. One that would leave it in `final_review` without `error` sets
-  `status: "publishing"`, `job: "publish"`, `job_requested` and `publish_approved` = now, `approved_by: "autopilot"`,
-  and queues `jobs/job-publish-slug-<slug>`. (Queue as in "The jobs queue".) A closing update with an `error`
-  stays in its review status: the pilot deals with it at its next run.
-- **The gate (build step 5, and again whenever the script changes).** Nobody watches before YouTube, so one
+- **Rule 5.** The round picks ideas itself and drops cards by its step 2; `learn` may drop or re-rank ideas.
+- **Auto-advance (2026-12-17: the same session goes on, so nothing waits a day mid-video).** A session (`build`,
+  `revise`, `voice`) that would leave an idea in `voice_review` without `error` does not stop there: it `update`s
+  (with `if_version`) `status: "voicing"`, `job: "voice"`, `job_requested` and `voice_approved` = now,
+  `approved_by: "autopilot"`, `worker` = its own title, `worker_started` = now, and runs the `voice` steps itself
+  in the same session. One that would leave it in `final_review` without `error` sets `status: "publishing"`,
+  `job: "publish"`, `job_requested` and `publish_approved` = now, `approved_by: "autopilot"`, `worker` and
+  `worker_started` as before, and runs the `publish` steps itself. No `jobs` document is written for these steps.
+  Only if the session cannot go on (it is out of time, or a step needs a fresh container) does it end with the
+  closing update of that status and queue `jobs/job-voice-slug-<slug>` or `jobs/job-publish-slug-<slug>` (as in
+  "The jobs queue") for the next round. The `voice` and `publish` jobs stay for those cases, retries and the
+  owner's taps. A closing update with an `error` stays in its review status: the round settles it (round step 2).
+- **The gate (build step 5, and again whenever the script changes).** It runs inside the Opus session that made or
+  changed the video, never in the round. Nobody watches before YouTube, so one
   fresh reviewer subagent (Opus 5.5, high effort) that did not make the video gets `script.json`, `SOURCES.md`,
   the texts, the thumbnail and contact sheets of the finished file, and must confirm all of: (a) every spoken or
   written claim is in `SOURCES.md` with a primary source or two independent ones, numbers and dates exact;
@@ -61,18 +86,18 @@ changes the rules above and the jobs below. With it `false`, everything works by
 - **The owner can still step in**: Request changes, Drop and Retry on the board work as before, and a card the
   owner gave feedback on is revised first and then auto-advances. To stop everything: set `autopilot.enabled` to
   `false` in `channel.json`, or `meta/autopilot.paused` to `true` on the board (any session can do it on the
-  owner's word).
+  owner's word). The round then starts only the owner's taps and the jobs already queued.
 
 ## The flow on the board
 
 | Status | Section | Who moves it on |
 |---|---|---|
 | `new` | To review | owner: Keep or Drop |
-| `kept` | Kept | automatic: when 5 kept ideas wait (or the owner taps Start now) and there is room, `build` starts |
+| `kept` | Kept | automatic: the round starts `build` (under autopilot it picks the ideas itself; otherwise when 5 kept ideas wait, or the owner taps Start now, and there is room) |
 | `in_production` | In production | worker (`build`) |
-| `voice_review` | **Approve voice** (free-voice draft) | owner: Approve voice, or Request changes |
+| `voice_review` | **Approve voice** (free-voice draft) | owner: Approve voice, or Request changes (under autopilot the session goes on by itself) |
 | `voicing` | In production | worker (`voice`): one ElevenLabs take, final video |
-| `final_review` | **Final check** | owner: Approve & publish, or Request changes |
+| `final_review` | **Final check** | owner: Approve & publish, or Request changes (under autopilot the session goes on by itself) |
 | `revising` | In production | worker (`revise`), then back to the review it came from |
 | `publishing` | In production | worker (`publish`) |
 | `published` | Published | done |
@@ -93,35 +118,40 @@ Fields besides those in `IDEA_BOARD.md`:
 - Voice and publishing: `voice_approved`, `voice_take_started`, `publish_approved`, `publish_at`, `video_url`.
 - **`error`** is how a session talks to the owner: plain words, shown as "Needs attention". Anything the owner
   must know or decide goes there, never only in the session's chat, which nobody reads. Neither the board nor
-  `check` requeues an idea that has an `error`; the owner's Retry clears it.
+  the round requeues an idea that has an `error` (under autopilot the round settles it by its step 2); the owner's
+  Retry clears it.
 
 ## The jobs queue
 
 Collection `jobs`, one document per idea and job, with a fixed id: the job line with every run of characters
 other than letters, digits, `_` and `-` replaced by `-` (`job=build slug=fedex-blackjack` →
 `job-build-slug-fedex-blackjack`; `job=learn` → `job-learn`; `job=refill count=50` → `job-refill-count-50`;
-`job=check` → `job-check`). Fields: `{title: "Sketchy Business · <job> <slug>", line: "job=<job> slug=<slug>",
+the round itself has no document). Fields: `{title: "Sketchy Business · <job> <slug>", line: "job=<job> slug=<slug>",
 status: "queued", requested: <ISO>}`. Written with `set` (read first and pass `if_version` when it exists), so a
-requeue replaces the old document. The dispatcher moves it `queued` → `starting` → `started`. Never queue a job
-whose document is `queued` or `starting` already.
+requeue replaces the old document. The round moves it `queued` → `started` (with `session` and `started`) when it
+creates the session (a document left `starting` by the old dispatcher counts as `queued`). Never queue a job whose
+document is `queued` already.
 
 What the page does, so workers read its writes right: it writes `null` for "removed"; it sets `queue_failed`
-when it changed an idea for a job but could not write the `jobs` document (the `check` job requeues those at
-once); it has no version check, so before requeueing it skips a job that is `queued`, `starting` for under an
+when it changed an idea for a job but could not write the `jobs` document (the round requeues those at once); it has no version check, so before requeueing it skips a job that is `queued`, `starting` for under an
 hour, or `started` after the idea's `job_requested` under an hour ago; its automatic run holds a short lease on
 `meta/autostart` (workers ignore that document); it merges into `meta/learn` and `meta/refill` and never
 replaces them. Retry shows on a pipeline card with `error` or `queue_failed`, when nobody picked the job up 75
-minutes after `job_requested`, or 4 hours after the later of `worker_started` and `heartbeat`.
+minutes after `job_requested`, or 4 hours after the later of `worker_started` and `heartbeat`. The page's
+waits and its "within 30 minutes" message date from the hourly dispatcher: since 2026-12-17 a queued job waits for
+the next daily round, and while it waits the page may requeue it (the same `queued` document again) and raise
+the idea's `restarts`; the round therefore counts its own requeues in `round_restarts`, never in `restarts`. The page
+also queues `jobs/job-learn` after 5 new notes or a day; that document waits until `learn` is due (round step 5).
 
 ## How a worker starts
 
-The worker's prompt ends with the job line: `job=<job> slug=<slug>`, or `job=check`, `job=learn`,
-`job=refill count=50`.
+The worker's prompt ends with the job line: `job=<job> slug=<slug>`, or `job=learn`, `job=refill count=50`, or
+`job=round` (the round follows only its own section).
 
 1. The repository is checked out; work on `main` unless a step says otherwise.
 2. Load `ArtifactData` (ToolSearch `select:ArtifactData`). Collection `ideas`, document id = slug.
 
-Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` document instead; `check` claims nothing.
+Steps 3-6 are for jobs about one idea. `learn`, `refill` and `round` claim their `meta` document instead.
 
 3. `get` the idea. Run the job only if the status matches (`build`: `in_production` with `job: "build"`;
    `revise`: `revising`; `voice`: `voicing`; `publish`: `publishing`) and `job` is that job. Refuse only if
@@ -143,7 +173,9 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
 
 1. **Not a repeat.** Read `videos/CATALOG.md` and, if YouTube is connected, run `ideas/youtube_uploads.sh`. If
    the same story is already on the channel: closing update with `error` ("already published as …"), status
-   `kept`, `job` removed. Stop.
+   `kept`, `job` removed. Stop. Under autopilot also stop the same way, with `error` ("news: …"), when later news
+   has overtaken the story (this judgement was the pilot's; since 2026-12-17 it is made here, on Opus, not in the
+   Sonnet round).
 2. **Branch** `short-<slug>` from the latest `main` (`git fetch origin main`). Read "Learned from the owner's
    feedback" in `CLAUDE.md` and `ideas/FEEDBACK_LOG.md`: every lesson applies. The idea's `summary`, `hook`,
    `reveal`, `caution`, `source_url` and the owner's `note` are the brief.
@@ -180,8 +212,10 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
 7. Commit and push the branch (`videos/<slug>/` without `build/`; the MP4 is not committed on draft branches).
    Closing update: `status: "voice_review"`, `preview_url`, `thumbnail_url`, `branch: "short-<slug>"`,
    `script_text` (the caption text of every line joined, `*` removed), `yt_title`, `title_options`,
-   `yt_description`, `pinned_comment`, `job` removed. Under autopilot: the gate first, then auto-advance.
-8. Last message, one line: "<title> is ready for voice approval on the board."
+   `yt_description`, `pinned_comment`, `job` removed. Under autopilot: the gate first, then auto-advance: this same
+   session goes on with the `voice` steps and then the `publish` steps ("Autopilot", "Auto-advance").
+8. Last message, one line: "<title> is ready for voice approval on the board." (under autopilot: "<title> is
+   scheduled for <slot>.", or the error).
 
 ### revise: apply the owner's feedback
 
@@ -216,12 +250,13 @@ Every point gets done, or gets a clear reason why not. Nothing is skipped silent
    to `lessons`. Limits as in `learn`.
 7. Closing update: `status: <revise_from, or voice_review as in step 5>`, new `preview_url` (if any), `changes`,
    `compare_url`, `script_text`, the text fields, `thumbnail_url`, `lessons_commit`, `lessons`, `job` removed.
-   Under autopilot: auto-advance (after the gate again if `script.json` changed).
+   Under autopilot: auto-advance in this same session (after the gate again if `script.json` changed).
 
 ### voice: one ElevenLabs take, then the final video
 
 An approval covers exactly one take of this video. Only the main session of this worker runs these commands; no
-subagent.
+subagent. Started by the round for the owner's Approve voice tap, a retry, or a card a session left waiting; under
+autopilot a `build` or `revise` session runs these steps itself ("Auto-advance").
 
 1. **Before any credit is spent:** if `eleven.tap_is_consent` in `channel.json` is not `true`: generate nothing.
    Run `DRY_RUN=1 .venv/bin/python tools/tts_eleven.py videos/<slug>` for the estimate, then closing update with
@@ -254,9 +289,14 @@ subagent.
 5. `tools/build.sh videos/<slug>` (it uses `narration/` while `script.json` is unchanged and stops if it
    changed). Run the checks of build step 5, upload a review copy, commit the final file to the branch as
    `final-videos/<slug>.mp4` with `narration/` and `upload.md`. Push. Closing update: `status: "final_review"`,
-   `preview_url`, `changes` and `compare_url` removed, `job` removed. Under autopilot: auto-advance.
+   `preview_url`, `changes` and `compare_url` removed, `job` removed. Under autopilot: auto-advance, in this same
+   session, to the `publish` steps.
 
 ### publish: schedule it on YouTube
+
+Started by the round for the owner's Approve & publish tap or a retry; under autopilot the session that finished
+the final video runs these steps itself ("Auto-advance").
+
 
 0. **Is YouTube connected?** `publish/config.json` must have `youtube.channel_id`. If it is empty: closing
    update with `error` ("YouTube is not connected for this channel yet (publish/README.md, one-time setup).
@@ -283,35 +323,79 @@ subagent.
 5. If `published.json` shows the upload failed 3 times: `error` with its `last_error`, status kept, and remove
    this slug from `meta/schedule.reserved`.
 
-### learn: make sure every piece of feedback is in the rules
+### learn: every 3 days, learn from the feedback and the numbers (Opus 5.5 at high effort)
 
-Queued by the board or `check` when 5 or more feedback entries and notes are newer than `meta/learn.last_at`,
-or the oldest is over 20 hours old. State in `meta/learn`: `last_at`, `last_run`, `running_since`, `worker`,
-`worker_started`, `last_summary` (shown on the board for a week).
+Owner, 2026-12-17: "Everyone should have a learner that every 3 days learns from feedback, also for the agents".
+This one job holds both the feedback learner (until 2026-12-17 queued after 5 new notes or within a day) and the
+pilot's `review` of the numbers (owner, 2026-12-17: "every 3 days you do a check to see which videos did better
+than others and you maybe change something to make them better you have full changing powers"); it may also improve
+the agents' own instructions, this file included. Each `revise` still writes its lessons the same day; this job is
+the catch-all and the look at the numbers.
+
+Started by the round (round step 5), title `Sketchy Business · learn`, when `last_learn` (the later of
+`meta/learn.last_run` and `meta/autopilot.last_review`, the old review's mark) is 71 hours 30 minutes old or more
+(three days, `autopilot.learn_every_days` in `channel.json`, less half an hour so the daily round never slips a
+day). State in `meta/learn`: `last_at` (newest
+feedback handled), `last_run`, `running_since`, `worker`, `worker_started`, `last_summary` (shown on the board for a
+week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
 
 1. **Claim.** `get` `meta/learn` (create with `set` `{}` if missing). Stop if another learn worker holds it
-   (`worker_started` newer than `last_run` and under 3 hours old), or if `last_run` is under 1 hour old (then
+   (`worker_started` newer than `last_run` and under 4 hours old), or if `last_run` is under 1 hour old (then
    remove `running_since`). Otherwise `update` with `if_version`: `running_since`, `worker`, `worker_started`.
-2. `list` all ideas; collect each `feedback` entry with `at` > `last_at` and each `note` with `note_at` >
-   `last_at`, with its slug. Read `ideas/FEEDBACK_LOG.md` and `CLAUDE.md`.
-3. For each, an entry in the idea's `lessons` with that `feedback_at` whose `commit` is on `main` means done.
-   Otherwise write the lesson now as in `revise` step 6 and append it to `lessons`. Drop reasons teach which
-   stories the owner does not want: write them as lessons marked "Ideas:" for the `refill` job.
-4. Merge rules that say the same thing; where two contradict, the owner's newer word wins.
-5. One entry in `ideas/FEEDBACK_LOG.md`; commit to `main` ("Learned from feedback: …"); push.
-6. `update` `meta/learn`: `last_at`, `last_run`, `last_summary` (one or two plain sentences for the owner);
-   remove `running_since`, `worker`, `worker_started`. On failure still write `last_run`, remove those three,
-   keep `last_at`, and put the reason in `last_summary`.
+2. **Feedback.** `list` all ideas; collect each `feedback` entry with `at` > `last_at` and each `note` with
+   `note_at` > `last_at`, with its slug. Read `ideas/FEEDBACK_LOG.md` and `CLAUDE.md`. For each, an entry in the
+   idea's `lessons` with that `feedback_at` whose `commit` is on `main` means done. Otherwise write the lesson now as
+   in `revise` step 6 and append it to `lessons`. Drop reasons teach which stories the owner does not want: write
+   them as lessons marked "Ideas:" for the `refill` job. Merge rules that say the same thing; where two
+   contradict, the owner's newer word wins. One entry in `ideas/FEEDBACK_LOG.md`.
+3. **Numbers** (when the channel has public videos). The channel's key reads only public numbers (views, likes,
+   comments); retention and swipe-away rate are not available, so read them with care.
+   a. `MODE=stats ideas/youtube_uploads.sh` → one `STAT` line per video. Append a dated table to
+      `ideas/PERFORMANCE.md` (slug, title, company, hook, slot, age in hours, views, likes, comments, and views
+      gained since the last table), so growth between reviews can be computed.
+   b. Compare only public videos at least 24 hours old, like with like (similar age, or views gained over the same
+      window). Rank them; name the top and bottom third.
+   c. Say what the winners share and the losers lack: company and topic, how recent the story is, the hook's shape
+      and its first three words, title pattern, thumbnail, slot, length, voice. With few videos this is a guess:
+      write it as a hypothesis and test it, do not treat it as proven.
+   d. Under autopilot, **change something**, one to three changes each time, each written as "changed X because Y,
+      check on <date>": the hook and title rules, thumbnail rules, script shape and pacing, music and sound, the
+      look (`docs/STYLE.md`, `engine/` defaults), which ideas come next (re-rank the board, drop weak ideas, tell
+      `refill` what to look for in an "Ideas:" line), the posting times (always three slots 8 hours apart, moved
+      together), the autopilot numbers in `channel.json`. Judge each earlier change by the videos made after it:
+      keep it, sharpen it, or undo it and say so. Without autopilot, write the findings only, as questions for
+      the owner in `last_summary`.
+4. **The agents' own instructions** ("also for the agents"). Read the last 3 days of `meta/round.log`, the cards'
+   `error`s, `restarts`, `round_restarts` and gate failures, the `jobs` documents and the `refill` and `learn`
+   summaries. Where an instruction made sessions fail, wait, repeat work or waste tokens (a step that keeps
+   failing, an unclear or contradicting rule, a check that catches nothing), sharpen it where it lives: this file,
+   `docs/PIPELINE.md`, `docs/SCENE-BRIEF.md`, `.claude/skills/`, `tools/` defaults. One or two such changes each
+   time, each a dated line in `ideas/PERFORMANCE.md` ("agents: changed X because Y").
+5. **Write it on `main`**: each rule where it lives; feedback lessons under "Learned from the owner's feedback" and
+   number changes as one dated line each under "Learned from the numbers" in `CLAUDE.md` (with the numbers behind
+   it). Commit ("Learn <date>: …"), push (on rejection fetch, rebase, redo).
+6. `update` `meta/learn`: `last_at`, `last_run`, `last_summary` (two or three plain sentences for the owner: what
+   was learned from the feedback, what the numbers say, what changed); remove `running_since`, `worker`,
+   `worker_started`. On failure still write `last_run`, remove those three, keep `last_at`, and put the reason in
+   `last_summary`.
 
-Limits: production rules only (script, pacing, voice delivery, drawings, captions, thumbnails, titles,
-descriptions, "Ideas:" lessons). Never change, loosen or remove the owner's standing rules, the approved look
-(`INK` outlines, palette `C`, the bean rig, line arms without hands, straight captions) unless the feedback asks
-for exactly that (the pilot's `review` has wider powers, listed in its step 5), the ElevenLabs and publishing consent rules, `channel.json`, models, the 18/10 limits or the "Rules that
-outrank every job". Feedback that touches those goes into `last_summary` as a question for the owner.
+**Limits.** Feedback lessons: production rules (script, pacing, voice delivery, drawings, captions, thumbnails,
+titles, descriptions, "Ideas:" lessons); the approved look (`INK` outlines, palette `C`, the bean rig, line arms
+without hands, straight captions) changes only when the feedback asks for exactly that, or under autopilot by step
+3d. A change made for the numbers or for the agents never undoes a lesson the owner gave; where they clash, the
+owner's word stands and the question goes into `last_summary`. **Not open to change**, whatever the numbers say:
+true wording and the gate; the owner's standing rules in `CLAUDE.md` (3, 4 and 5 in full) and "Rules that outrank
+every job"; the ElevenLabs and publishing consent rules ("Autopilot": one take per video, nothing published
+without the gate); more or fewer than three videos a day; the channel's name, handle and profile; the models; the
+18 / 10 limits; this job's 3-day rhythm and the round's time, model and limit of 10 sessions (the owner's shared
+contract, in another repository); the queue contract; anything in another repository; deleting or re-uploading
+published videos; bait the story does not keep. Anything that touches those goes into `last_summary` as a question
+for the owner.
 
 ### refill: research new ideas when To review runs low
 
-Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run in the last 6 hours. State in
+Started by the round (round step 4): when 50 or fewer ideas wait in To review (under autopilot: when few eligible
+ideas remain), and `meta/refill` shows no run in 24 hours. State in
 `meta/refill`: `running_since`, `last_run`, `added`, `worker`, `worker_started`, `last_summary`.
 
 0. **Claim** as in `learn` step 1 (holding window 6 hours).
@@ -330,93 +414,106 @@ Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run i
 4. **Pick and check**: merge, remove repeats, check each finalist's key fact against its source, keep the best
    `count` (default 50), ranked.
    Under autopilot the new ideas get `rank` values below every idea already waiting (negative numbers, best
-   lowest), so the pilot takes them before the older ones, and "Ideas:" lines under "Learned from the numbers" in
+   lowest), so the round takes them before the older ones, and "Ideas:" lines under "Learned from the numbers" in
    `CLAUDE.md` steer the search as much as the owner's taste.
 5. Write them with `batch` (`op: "set"`, `status: "new"`, `added`, `added_by: "Sketchy Business · new ideas
    <date>"`), never overwriting an existing slug.
 6. `update` `meta/refill`: `last_run`, `added`, `last_summary` (one sentence: how many, the mix); remove
    `running_since`, `worker`, `worker_started`. On failure still write `last_run` and the reason.
 
-### auto: the pilot (three times a day, Opus 5.5 at high effort)
+### round: the daily round (09:13 CET; owner, 2026-12-17)
 
-Started by the scheduled task "Sketchy Business autopilot" (`ideas/DISPATCHER.md`), prompt line `job=auto`. State
-in `meta/autopilot`: `last_run`, `worker`, `worker_started`, `last_review`, `last_summary` (what the owner would
-want to know, two or three plain sentences), `paused`, `log` (the last 30 run summaries, `[{at, text}]`). Every
-write reads the document first and passes `if_version`.
+Once a day at 09:13 Central European time the owner's shared scheduled task "Round · Sketchy Business" has a fresh
+session started on this repository: Sonnet 5.5 at medium effort, title `Sketchy Business · round`, prompt line
+`job=round` (`ideas/DISPATCHER.md`). Owner, 2026-12-17: "remove dispatchers completely ... replace hourly
+dispatchers with once a day round", "dont make them run every day on the same session otherwise they read too much
+cache every time". It holds the steps of the pilot (`job=auto`, three times a day from the retired scheduled task
+"Sketchy Business autopilot") and of the daily `check`, with "queue a job" become "start the session". It never
+makes, voices or publishes a video itself.
 
-0. Stop at once if `autopilot.enabled` is not `true` or `meta/autopilot.paused` is `true`.
-1. **Claim** `meta/autopilot` as in `learn` step 1 (holding window 2 hours; no minimum time between runs).
-2. Read the whole board, the `jobs` collection, `videos/CATALOG.md` and `ideas/youtube_uploads.sh`.
-3. **Move on what waits.** `voice_review` or `final_review` without `error` and without `job`: auto-advance it.
-   A pipeline card with `error`: decide as the owner would. Fixable by trying again (a timeout, a failed upload,
-   a slot conflict): clear `error`, requeue its job, `auto_retries + 1` (once per card). A story problem (key fact
-   false, repeat, gate failed) or a second failure: `status: "dropped"`, `drop_reason` = the error, `job` and
-   `error` removed. `kept` ideas with an `error` from a failed build: drop the same way. Stuck jobs: as `check`
-   step 3.
-4. **Keep the slots filled.** Supply = videos scheduled on YouTube for a future slot + `post.json` on `main`
-   approved and not yet uploaded + pipeline cards without `error`. While supply is under
-   `autopilot.buffer_slots` (6 = two days ahead), start builds, at most `autopilot.max_builds_per_run` a run and
-   within the 18 / 10 limits: `kept` ideas first (starred, then oldest `decided`), then `new` ideas with `rank`
-   below `autopilot.eligible_rank_below`, lowest `rank` first. Skip an idea whose company is in two of the last
-   three videos scheduled or in the pipeline (variety), and one the news has overtaken. `update` each to
-   `status: "in_production"`, `job: "build"`, `job_requested` and `decided` = now, `approved_by: "autopilot"`; then
-   `set` `jobs/job-build-slug-<slug>`.
-5. **Ideas.** If `autopilot.refill_when_eligible_at_most` or fewer eligible ideas remain and `meta/refill` shows
-   no run in 6 hours: set `meta/refill.running_since` and queue `jobs/job-refill-count-50`.
-6. **Is it really posting three a day?** From the uploads list: every slot of the next 24 hours should hold one
+**Sonnet, not Opus.** The pilot's decisions ran on Opus 5.5; in the round they run on Sonnet 5.5, so the round decides
+only by the plain tests below (status, `error` text, times, counts, ranks). Every judgement about a video's content
+stays in the Opus sessions: the gate and the story checks in `build` and `revise`, what to change in `learn`. A case
+that fits none of the tests is left as it is and named in `last_summary`.
+
+State in `meta/round`: `last_run`, `worker`, `worker_started`, `last_summary` (two or three plain sentences for the
+owner), `log` (the last 30 summaries, `[{at, text}]`). Every board write reads the document first and passes
+`if_version`. Steps marked **Autopilot** run only while `autopilot.enabled` is `true` and `meta/autopilot.paused` is
+not `true`; the rest always run.
+
+0. **Tools and claim.** ToolSearch `select:mcp__claude-code-remote__create_session,mcp__claude-code-remote__list_sessions,mcp__claude-code-remote__archive_session,ArtifactData`.
+   Claim `meta/round` as in `learn` step 1 (holding window 2 hours; no minimum time between runs). Do not run
+   `tools/setup.sh`: the round needs no models.
+1. **Read** the whole board (`ideas`, all pages; `jobs`; `meta`), `videos/CATALOG.md`, `channel.json`,
+   `ideas/youtube_uploads.sh` (dates in UTC), and once `list_sessions` (`mine: true`, `limit: 100`) for steps 2 and 7.
+2. **Keep it moving.**
+   a. `queue_failed` on a pipeline card without `error`: set its `jobs` document `queued` again at once and remove
+      the mark.
+   b. **Dead worker**: a pipeline card with `job` and `worker_started`, the later of `worker_started` and
+      `heartbeat` over 6 hours old, its session (`jobs` document `session`, or the title) not running, and its
+      status unchanged since. With `round_restarts` under 2: `job_requested` = now, `round_restarts + 1`, worker
+      fields removed, `jobs` document `queued`. Otherwise `error` "stopped after 2 automatic restarts; tap Retry",
+      `job` kept. A job that never had a worker is not dead: step 6 starts it.
+   c. **Autopilot: settle cards with `error`** (as the pilot did). Retry once when the error is about a timeout, a
+      failed or unconfirmed upload, a slot conflict, a restart limit or a session that stopped: remove `error`,
+      `auto_retries + 1`, `job_requested` = now, `jobs` document `queued`. Drop (`status: "dropped"`,
+      `drop_reason` = the error, `job` and `error` removed) when the error starts with "gate:", "news:" or "already
+      published", says the key fact did not hold, or the card already has `auto_retries` 1 or more; `kept` ideas with
+      such an error from a failed build are dropped the same way. Leave anything else (an error about a take,
+      credits or the ElevenLabs history, a question for the owner) and name it in `last_summary`.
+   d. **Autopilot: cards left waiting**: `voice_review` or `final_review` without `error` and without `job` (a
+      session that stopped before it could go on): set them up as in "Auto-advance" (`voicing` / `voice`, or
+      `publishing` / `publish`, the approval fields, `approved_by: "autopilot"`, no worker fields) and set their
+      `jobs` document `queued`.
+3. **Fill the slots.**
+   **Autopilot:** supply = videos scheduled on YouTube for a future slot + `post.json` on `main` approved and not yet
+   uploaded + pipeline cards without `error`. Target = every slot of the next 48 hours (`slots` in `channel.json`,
+   Central European time; `autopilot.buffer_slots`, 6). Start builds for the difference, at most
+   `autopilot.max_builds_per_run` (4) and within the 18 / 10 limits: `kept` ideas without `job` and `error` first
+   (starred, then oldest `decided`), then `new` ideas with `rank` below `autopilot.eligible_rank_below`, lowest
+   `rank` first. Skip an idea whose company is in two of the last three videos scheduled or in the pipeline.
+   Each: `update` to `status: "in_production"`, `job: "build"`, `job_requested` and `decided` = now,
+   `approved_by: "autopilot"`, removing `worker`, `worker_started`, `progress`, `error`; then `set`
+   `jobs/job-build-slug-<slug>` `queued`.
+   **Without autopilot:** if 5 or more `kept` ideas without `job` and without `error` wait, the same for them
+   (starred first, then oldest `decided`, without `approved_by`), up to the free places (18 / 10).
+4. **Ideas.** **Autopilot:** `autopilot.refill_when_eligible_at_most` (15) or fewer eligible ideas (`kept` without
+   `error`, or `new` with `rank` below `autopilot.eligible_rank_below`). Without autopilot: 50 or fewer `new`. Either
+   way only when `meta/refill` shows no run in 24 hours and no `running_since` under 6 hours old: set
+   `meta/refill.running_since` and `jobs/job-refill-count-50` `queued` (title `Sketchy Business · new ideas`).
+5. **Learner** every 3 days: when `last_learn` (the later of `meta/learn.last_run` and `meta/autopilot.last_review`)
+   is 71 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
+   `started` with a session still running; the page's `running_since` alone does not count): set
+   `meta/learn.running_since` and `jobs/job-learn` `queued` (title `Sketchy Business · learn`). A `job-learn`
+   that the page queued while it is not due stays `queued` and is not started.
+6. **Start the sessions.** Every `jobs` document `queued` (or `starting` from the old dispatcher), in this order:
+   the owner's taps and retries (`revise`, `voice`, `publish`), then `learn` (only when due) and `refill`, then
+   `build`; oldest `requested` first. **At most 10 new sessions per round**; the rest stay `queued` for tomorrow (each
+   round fills two days of slots, so one short day empties no slot). Before starting a job about an idea, check the
+   idea still waits for it (its status and `job` match, as in "How a worker starts" step 3); if not, `update` the
+   document to `status: "skipped"` with `skip_reason`. Each start: `create_session` with
+   `source_url: "https://github.com/YTAnimationClaude/Channel_Business"`, `model: "claude-opus-5-5"`,
+   `effort: "high"`, `environment_id: "env_01A9uStgp4HgreWs7kgUmLBE"`, `title` = the document's `title`
+   (`Sketchy Business · <job> <slug>`), `tags: ["idea-board-auto", "sketchybusiness"]`, and as prompt the worker
+   prompt below followed by the document's `line`. Then `update` the document (with `if_version`) to
+   `{status: "started", session, started}`. Never a placeholder, test or empty prompt; if `create_session` fails,
+   leave the document `queued` and name it in `last_summary`.
+7. **Archive.** From the list of step 1: `archive_session` each session whose title starts with
+   `Sketchy Business · `, that is not running and was last updated over 2 hours ago (earlier rounds included).
+   Never this session, never a session without the prefix (the owner's own chats).
+8. **Is it really posting three a day?** From the uploads list: every slot of the next 24 hours should hold one
    video. If one is empty and nothing can reach it, say so in `last_summary` (which slot, why). Never publish two
    videos on one slot and never release a video outside the slots to catch up.
-7. **Review** when `last_review` is `autopilot.review_every_days` days old or more (or missing and the channel
-   has public videos): run "review" below in this session, then set `last_review`.
-8. `update` `meta/autopilot`: `last_run`, `last_summary`, `log`; remove `worker`, `worker_started`. Last message,
-   one line.
+9. `update` `meta/round`: `last_run`, `last_summary` (what started, what was dropped or retried, empty slots,
+   errors left for the owner), `log`; remove `worker`, `worker_started`. Last message, one line.
 
-### review: learn from the numbers (every 3 days, inside the pilot's run)
+Worker prompt: "You are an automatic worker for the Sketchy Business channel's Idea Board. Read CLAUDE.md, then
+ideas/AUTOMATION.md: it is your complete instruction; follow it exactly, together with every rule in CLAUDE.md and
+the channel's skills. The repository is already checked out. Work autonomously: the owner is not watching this
+session. Do not ask questions in chat; record anything the owner must decide in the idea's `error` field on the
+board (for learn and refill: the meta document's `last_summary`), and end with a one-line summary. Your job: "
 
-The owner: "every 3 days you do a check to see which videos did better than others and you maybe change something
-to make them better you have full changing powers". The channel's key reads only public numbers (views, likes,
-comments); retention and swipe-away rate are not available, so read these numbers with care.
-
-1. `MODE=stats ideas/youtube_uploads.sh` → one `STAT` line per video. Append a dated table to
-   `ideas/PERFORMANCE.md` (slug, title, company, hook, slot, age in hours, views, likes, comments, and views gained
-   since the last table), so growth between reviews can be computed.
-2. Compare only public videos at least 24 hours old, like with like (similar age, or views gained over the same
-   window). Rank them; name the top and bottom third.
-3. Say what the winners share and the losers lack: company and topic, how recent the story is, the hook's shape
-   and its first three words, title pattern, thumbnail, slot, length, voice. With few videos this is a guess: write
-   it as a hypothesis and test it, do not treat it as proven.
-4. **Change something**, one to three changes a review, each written as "changed X because Y, check on <date>":
-   the hook and title rules, thumbnail rules, script shape and pacing, music and sound, the look (`docs/STYLE.md`,
-   `engine/` defaults), which ideas come next (re-rank the board, drop weak ideas, tell `refill` what to look
-   for in an "Ideas:" line), the posting times (always three slots 8 hours apart, moved together), the pilot's own
-   numbers in `channel.json`. At the next review judge each earlier change by the videos made after it: keep it,
-   sharpen it, or undo it and say so.
-5. **Not open to change**, whatever the numbers say: true wording and the gate; standing rules 3, 4 and 5 of
-   `CLAUDE.md`; ElevenLabs spending beyond one take per video; more or fewer than three videos a day; the channel's
-   name, handle and profile; anything in another repository; deleting or re-uploading published videos; bait the
-   story does not keep.
-6. Write the changes on `main`: the rule where it lives, one line each under "Learned from the numbers" in
-   `CLAUDE.md` (dated, with the numbers behind it), the table and the reasoning in `ideas/PERFORMANCE.md`. Commit
-   ("Review <date>: …"), push. Put two or three plain sentences for the owner in `meta/autopilot.last_summary`.
-
-### check: keep the pipeline moving (once a day) (owner, 2026-12-16: once a day, on Sonnet 5.5 at medium effort, to save tokens; until then every 4 hours on Opus)
-
-Every write reads the document first and passes `if_version`.
-
-1. `list` the board (all pages) and the `jobs` collection.
-2. **Start builds the board could not start**: if 5 or more `kept` ideas without `job` and without `error` wait,
-   take them (starred first, then oldest `decided`) up to the free places (18 / 10): `update` each to
-   `status: "in_production"`, `job: "build"`, `job_requested: <now>`, removing `worker`, `worker_started`,
-   `progress`, `error`; then `set` `jobs/job-build-slug-<slug>`.
-3. **Restart what is stuck.** Never requeue an idea with `error` or without `job`; skip one whose `jobs` document
-   is `queued`, or `starting` for under an hour. `queue_failed`: requeue at once (no restart counted) and remove
-   the mark. Stuck = no `worker_started` 75 minutes after `job_requested`, or the later of `worker_started` and
-   `heartbeat` is over 4 hours old. With `restarts` ≥ 2: `error` "stopped after 2 automatic restarts; tap
-   Retry", `job` kept. Otherwise `job_requested: <now>`, `restarts + 1`, worker fields removed, and queue the
-   job again. Restarts are not held back by the 18/10 limits.
-4. **Learner**: if 5 or more feedback entries and notes are newer than `meta/learn.last_at`, or the oldest is
-   over 20 hours old, and no learn is running (`running_since` empty or over 3 hours old): set
-   `meta/learn.running_since` and queue `jobs/job-learn` (title "Sketchy Business · learn from feedback").
-5. **New ideas**: if 50 or fewer are `new` and `meta/refill` shows no run in 6 hours: set
-   `meta/refill.running_since` and queue `jobs/job-refill-count-50` (title "Sketchy Business · new ideas").
-6. One line: what was started or restarted, or "Nothing to do".
+Retired on 2026-12-17 (owner: "remove dispatchers completely ... replace hourly dispatchers with once a day round"):
+the `auto` job (the pilot) and its scheduled task "Sketchy Business autopilot", the `review` inside it (now in
+`learn`), and the daily `check` job (once a day on Sonnet since 2026-12-16, every 4 hours on Opus before). Their
+steps are above; `meta/autopilot` keeps only `paused` (the stop switch) and `last_review` (read by step 5).

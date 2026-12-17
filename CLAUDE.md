@@ -18,6 +18,14 @@ and written down in this repository as they go.
    shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
 5. Keys and tokens are never written into files, commits or chat.
 
+**Autopilot (owner, 2026-12-17, in chat):** the channel posts by itself, three videos a day, 8 hours apart, with no
+taps from the owner, and reviews its own numbers every 3 days with "full changing powers". While
+`autopilot.enabled` is `true` in `channel.json`: rule 1 and 2, the pilot's approval stands in for the Approve voice
+tap (exactly one ElevenLabs take per video, nothing else; free Kokoro when credits run low); "do not publish"
+below, the pilot's approval stands in for Approve & publish, only after the gate; all automatic sessions run on
+Opus 5.5 at high effort. The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot",
+`auto` and `review`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
+
 ## What this repository is (decided 2026-12-06)
 
 The channel is **Sketchy Business** (the owner's choice on 2026-12-06; the working name before was "Napkin
@@ -39,6 +47,7 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 | `ideas/IDEA_BOARD.md` | the Idea Board: link, idea fields, what fits the channel, hooks |
 | `ideas/AUTOMATION.md` | the automatic jobs the board starts (build, revise, voice, publish, learn, refill, check) |
 | `ideas/DISPATCHER.md` | how queued jobs become worker sessions |
+| `ideas/PERFORMANCE.md` | the channel's numbers at every review and what was changed because of them |
 | `publish/README.md` | the YouTube publishing hub and its one-time setup |
 
 ## Working rules for sessions
@@ -88,6 +97,11 @@ on the artifact). What the owner decided for it:
   posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
   the setup session asked the owner whether to keep them).
 - **One video per slot, always (owner, 2026-12-08: "every channel to occupy the slots, always 1 slot per video"):** every slot holds exactly one video and every video takes exactly one slot. The publishing hub refuses to upload a second video on a slot another video holds (`youtube.slot_conflict` in its `published.json`); give that video the next free slot. A video held by YouTube's daily upload limit keeps its slot (the hub tries again every 2 hours, earliest slot first) and is held for the next free slot if its slot passes, never released late in a burst.
+
+## Learned from the numbers
+
+Written by the pilot's `review` every 3 days (`ideas/AUTOMATION.md`); every build reads it. One dated line per
+change: what changed, the numbers behind it, when it is judged again. Nothing yet (autopilot started 2026-12-17).
 
 ## Learned from the owner's feedback
 

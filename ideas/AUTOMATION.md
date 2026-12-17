@@ -21,6 +21,48 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
 4. This repository only. Keys and tokens are never written into files, commits, the board or chat.
 5. Never move an idea out of `new`; never keep, drop or delete ideas. The owner decides.
 
+## Autopilot (owner, 2026-12-17)
+
+The owner asked in chat on 2026-12-17 for a fully automatic channel: "posting 3 vidoes a day … i dont even have to
+press keep, 8 hours apart", with a check "every 3 days … to see which videos did better than others" and "full
+changing powers, you can change whatever you want", always on Opus 5.5, and answered "Yes please start now and use
+the metrice you have access to" to the setup session's list (one ElevenLabs take per video without a tap;
+publishing without the owner's review; the public numbers only; the cards already waiting go out too).
+
+While `autopilot.enabled` is `true` in `channel.json` (and `meta/autopilot.paused` is not `true`) this section
+changes the rules above and the jobs below. With it `false`, everything works by the owner's taps as before.
+
+- **Rule 1 and the voice tap.** The pilot's approval stands in for the owner's Approve voice tap: exactly one
+  ElevenLabs take per video, about 800-900 credits, made only by the `voice` job. Nothing else may spend credits
+  (no second take, no auditions, no other voice). Before the take the `voice` job reads the account
+  (`eleven.get("/v1/user/subscription")`: `character_limit - character_count`); with less than
+  `autopilot.min_credits_left` plus the estimate left, it spends nothing and finishes the video with the free
+  Kokoro narration instead (same checks, `final-videos/<slug>.mp4`, `voice: "kokoro"` on the idea), and says so in
+  `meta/autopilot.last_summary`. Posting does not stop for credits.
+- **Rule 3.** The pilot's approval stands in for the Approve & publish tap, only for a video that passed the gate.
+- **Rule 5.** The pilot picks ideas itself and may drop or re-rank them.
+- **Auto-advance.** A closing update that would leave an idea in `voice_review` without `error` sets instead
+  `status: "voicing"`, `job: "voice"`, `job_requested` and `voice_approved` = now, `approved_by: "autopilot"`, and
+  queues `jobs/job-voice-slug-<slug>`. One that would leave it in `final_review` without `error` sets
+  `status: "publishing"`, `job: "publish"`, `job_requested` and `publish_approved` = now, `approved_by: "autopilot"`,
+  and queues `jobs/job-publish-slug-<slug>`. (Queue as in "The jobs queue".) A closing update with an `error`
+  stays in its review status: the pilot deals with it at its next run.
+- **The gate (build step 5, and again whenever the script changes).** Nobody watches before YouTube, so one
+  fresh reviewer subagent (Opus 5.5, high effort) that did not make the video gets `script.json`, `SOURCES.md`,
+  the texts, the thumbnail and contact sheets of the finished file, and must confirm all of: (a) every spoken or
+  written claim is in `SOURCES.md` with a primary source or two independent ones, numbers and dates exact;
+  (b) nothing unproven about a real person or company is stated as fact (allegations are worded as reports, with
+  who said it), no private person is named or drawn, living people are not mocked beyond a loose caricature;
+  (c) monetisation safety of `docs/CHANNEL.md`; (d) it is not a repeat; (e) the picture reaches
+  `videos/001-nvidia-sega/` and every lesson in `CLAUDE.md`. Fix what it finds and ask a fresh reviewer again.
+  Fails twice on (a)-(d): closing update with `error` ("gate: …"), status `kept`, `job` removed; that story is
+  not published. The owner's "don't worry too much about fact checking" (long-form, 2026-12-08) does not loosen
+  (a) and (b) for videos nobody reviews.
+- **The owner can still step in**: Request changes, Drop and Retry on the board work as before, and a card the
+  owner gave feedback on is revised first and then auto-advances. To stop everything: set `autopilot.enabled` to
+  `false` in `channel.json`, or `meta/autopilot.paused` to `true` on the board (any session can do it on the
+  owner's word).
+
 ## The flow on the board
 
 | Status | Section | Who moves it on |
@@ -138,7 +180,7 @@ Steps 3-6 are for jobs about one idea. `learn` and `refill` claim their `meta` d
 7. Commit and push the branch (`videos/<slug>/` without `build/`; the MP4 is not committed on draft branches).
    Closing update: `status: "voice_review"`, `preview_url`, `thumbnail_url`, `branch: "short-<slug>"`,
    `script_text` (the caption text of every line joined, `*` removed), `yt_title`, `title_options`,
-   `yt_description`, `pinned_comment`, `job` removed.
+   `yt_description`, `pinned_comment`, `job` removed. Under autopilot: the gate first, then auto-advance.
 8. Last message, one line: "<title> is ready for voice approval on the board."
 
 ### revise: apply the owner's feedback
@@ -174,6 +216,7 @@ Every point gets done, or gets a clear reason why not. Nothing is skipped silent
    to `lessons`. Limits as in `learn`.
 7. Closing update: `status: <revise_from, or voice_review as in step 5>`, new `preview_url` (if any), `changes`,
    `compare_url`, `script_text`, the text fields, `thumbnail_url`, `lessons_commit`, `lessons`, `job` removed.
+   Under autopilot: auto-advance (after the gate again if `script.json` changed).
 
 ### voice: one ElevenLabs take, then the final video
 
@@ -185,7 +228,8 @@ subagent.
    `error` ("Voice approved on the board. An ElevenLabs take of this video costs about <N> credits and needs
    your yes in chat: tell Claude in a session on this repository 'yes, ElevenLabs take for <slug>'."), status
    `voice_review`, `job` removed. Stop. (A chat session that gets that yes runs steps 2-5 itself, by hand.)
-   If `channel.json` has no `eleven.voice_id`, closing update with `error` ("No
+   Under autopilot a `voice_approved` with `approved_by: "autopilot"` counts as the tap; check the credits left
+   first (see "Autopilot"). If `channel.json` has no `eleven.voice_id`, closing update with `error` ("No
    ElevenLabs voice has been chosen for this channel yet. Tell Claude in chat which voice to use, then tap
    Approve voice again."), status `voice_review`, `job` removed. Stop. Otherwise check out the `branch`, merge
    `origin/main`, read the lessons. If a lesson merged since the draft changes the spoken words: do not
@@ -204,11 +248,13 @@ subagent.
    re-cut for free with `HISTORY_ID=<id>`. Note the credits in `upload.md`.
 4. Read the "heard:" line and listen-check by transcript. A real problem (wrong or garbled word, over 59 s
    even after the tool's tempo step): no second take; closing update `voice_review`, `job` removed, `error`
-   (the problem; "tap Approve voice again to pay for a new take, or Request changes").
+   (the problem; "tap Approve voice again to pay for a new take, or Request changes"). Under autopilot: first
+   re-cut the same take for free (`HISTORY_ID`); if the problem is in the take itself, finish with the free
+   Kokoro narration as in "Autopilot" and note it on the idea. Still no second take.
 5. `tools/build.sh videos/<slug>` (it uses `narration/` while `script.json` is unchanged and stops if it
    changed). Run the checks of build step 5, upload a review copy, commit the final file to the branch as
    `final-videos/<slug>.mp4` with `narration/` and `upload.md`. Push. Closing update: `status: "final_review"`,
-   `preview_url`, `changes` and `compare_url` removed, `job` removed.
+   `preview_url`, `changes` and `compare_url` removed, `job` removed. Under autopilot: auto-advance.
 
 ### publish: schedule it on YouTube
 
@@ -260,7 +306,7 @@ or the oldest is over 20 hours old. State in `meta/learn`: `last_at`, `last_run`
 Limits: production rules only (script, pacing, voice delivery, drawings, captions, thumbnails, titles,
 descriptions, "Ideas:" lessons). Never change, loosen or remove the owner's standing rules, the approved look
 (`INK` outlines, palette `C`, the bean rig, line arms without hands, straight captions) unless the feedback asks
-for exactly that, the ElevenLabs and publishing consent rules, `channel.json`, models, the 18/10 limits or the "Rules that
+for exactly that (the pilot's `review` has wider powers, listed in its step 5), the ElevenLabs and publishing consent rules, `channel.json`, models, the 18/10 limits or the "Rules that
 outrank every job". Feedback that touches those goes into `last_summary` as a question for the owner.
 
 ### refill: research new ideas when To review runs low
@@ -283,10 +329,75 @@ Queued when 50 or fewer ideas wait in To review and `meta/refill` shows no run i
    AI, chips and big tech; hooks follow "Shocking, and true" in `ideas/IDEA_BOARD.md`.
 4. **Pick and check**: merge, remove repeats, check each finalist's key fact against its source, keep the best
    `count` (default 50), ranked.
+   Under autopilot the new ideas get `rank` values below every idea already waiting (negative numbers, best
+   lowest), so the pilot takes them before the older ones, and "Ideas:" lines under "Learned from the numbers" in
+   `CLAUDE.md` steer the search as much as the owner's taste.
 5. Write them with `batch` (`op: "set"`, `status: "new"`, `added`, `added_by: "Sketchy Business · new ideas
    <date>"`), never overwriting an existing slug.
 6. `update` `meta/refill`: `last_run`, `added`, `last_summary` (one sentence: how many, the mix); remove
    `running_since`, `worker`, `worker_started`. On failure still write `last_run` and the reason.
+
+### auto: the pilot (three times a day, Opus 5.5 at high effort)
+
+Started by the scheduled task "Sketchy Business autopilot" (`ideas/DISPATCHER.md`), prompt line `job=auto`. State
+in `meta/autopilot`: `last_run`, `worker`, `worker_started`, `last_review`, `last_summary` (what the owner would
+want to know, two or three plain sentences), `paused`, `log` (the last 30 run summaries, `[{at, text}]`). Every
+write reads the document first and passes `if_version`.
+
+0. Stop at once if `autopilot.enabled` is not `true` or `meta/autopilot.paused` is `true`.
+1. **Claim** `meta/autopilot` as in `learn` step 1 (holding window 2 hours; no minimum time between runs).
+2. Read the whole board, the `jobs` collection, `videos/CATALOG.md` and `ideas/youtube_uploads.sh`.
+3. **Move on what waits.** `voice_review` or `final_review` without `error` and without `job`: auto-advance it.
+   A pipeline card with `error`: decide as the owner would. Fixable by trying again (a timeout, a failed upload,
+   a slot conflict): clear `error`, requeue its job, `auto_retries + 1` (once per card). A story problem (key fact
+   false, repeat, gate failed) or a second failure: `status: "dropped"`, `drop_reason` = the error, `job` and
+   `error` removed. `kept` ideas with an `error` from a failed build: drop the same way. Stuck jobs: as `check`
+   step 3.
+4. **Keep the slots filled.** Supply = videos scheduled on YouTube for a future slot + `post.json` on `main`
+   approved and not yet uploaded + pipeline cards without `error`. While supply is under
+   `autopilot.buffer_slots` (6 = two days ahead), start builds, at most `autopilot.max_builds_per_run` a run and
+   within the 18 / 10 limits: `kept` ideas first (starred, then oldest `decided`), then `new` ideas with `rank`
+   below `autopilot.eligible_rank_below`, lowest `rank` first. Skip an idea whose company is in two of the last
+   three videos scheduled or in the pipeline (variety), and one the news has overtaken. `update` each to
+   `status: "in_production"`, `job: "build"`, `job_requested` and `decided` = now, `approved_by: "autopilot"`; then
+   `set` `jobs/job-build-slug-<slug>`.
+5. **Ideas.** If `autopilot.refill_when_eligible_at_most` or fewer eligible ideas remain and `meta/refill` shows
+   no run in 6 hours: set `meta/refill.running_since` and queue `jobs/job-refill-count-50`.
+6. **Is it really posting three a day?** From the uploads list: every slot of the next 24 hours should hold one
+   video. If one is empty and nothing can reach it, say so in `last_summary` (which slot, why). Never publish two
+   videos on one slot and never release a video outside the slots to catch up.
+7. **Review** when `last_review` is `autopilot.review_every_days` days old or more (or missing and the channel
+   has public videos): run "review" below in this session, then set `last_review`.
+8. `update` `meta/autopilot`: `last_run`, `last_summary`, `log`; remove `worker`, `worker_started`. Last message,
+   one line.
+
+### review: learn from the numbers (every 3 days, inside the pilot's run)
+
+The owner: "every 3 days you do a check to see which videos did better than others and you maybe change something
+to make them better you have full changing powers". The channel's key reads only public numbers (views, likes,
+comments); retention and swipe-away rate are not available, so read these numbers with care.
+
+1. `MODE=stats ideas/youtube_uploads.sh` → one `STAT` line per video. Append a dated table to
+   `ideas/PERFORMANCE.md` (slug, title, company, hook, slot, age in hours, views, likes, comments, and views gained
+   since the last table), so growth between reviews can be computed.
+2. Compare only public videos at least 24 hours old, like with like (similar age, or views gained over the same
+   window). Rank them; name the top and bottom third.
+3. Say what the winners share and the losers lack: company and topic, how recent the story is, the hook's shape
+   and its first three words, title pattern, thumbnail, slot, length, voice. With few videos this is a guess: write
+   it as a hypothesis and test it, do not treat it as proven.
+4. **Change something**, one to three changes a review, each written as "changed X because Y, check on <date>":
+   the hook and title rules, thumbnail rules, script shape and pacing, music and sound, the look (`docs/STYLE.md`,
+   `engine/` defaults), which ideas come next (re-rank the board, drop weak ideas, tell `refill` what to look
+   for in an "Ideas:" line), the posting times (always three slots 8 hours apart, moved together), the pilot's own
+   numbers in `channel.json`. At the next review judge each earlier change by the videos made after it: keep it,
+   sharpen it, or undo it and say so.
+5. **Not open to change**, whatever the numbers say: true wording and the gate; standing rules 3, 4 and 5 of
+   `CLAUDE.md`; ElevenLabs spending beyond one take per video; more or fewer than three videos a day; the channel's
+   name, handle and profile; anything in another repository; deleting or re-uploading published videos; bait the
+   story does not keep.
+6. Write the changes on `main`: the rule where it lives, one line each under "Learned from the numbers" in
+   `CLAUDE.md` (dated, with the numbers behind it), the table and the reasoning in `ideas/PERFORMANCE.md`. Commit
+   ("Review <date>: …"), push. Put two or three plain sentences for the owner in `meta/autopilot.last_summary`.
 
 ### check: keep the pipeline moving (once a day) (owner, 2026-12-16: once a day, on Sonnet 5.5 at medium effort, to save tokens; until then every 4 hours on Opus)
 

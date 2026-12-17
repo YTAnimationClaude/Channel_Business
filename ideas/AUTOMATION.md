@@ -104,7 +104,9 @@ and settles cards, each `build` session carries its own video through the gate t
 
 "In the pipeline" = `in_production`, `voice_review`, `voicing`, `final_review`, `revising`, `publishing`. Limits
 for **automatic builds** only: at most **18** in the pipeline until published, at most **10** being worked on at
-once (`in_production`, `voicing`, `revising`, `publishing`). Jobs the owner starts with a tap are never held back.
+once (`in_production`, `voicing`, `revising`, `publishing`). Cards with an `error` count toward neither limit nor
+toward the supply of round step 3 (a failed card never blocks the channel). Jobs the owner starts with a tap are
+never held back.
 
 Fields besides those in `IDEA_BOARD.md`:
 - Job control: `job` (`build`, `revise`, `voice`, `publish`), `job_requested`, `worker`, `worker_started`,
@@ -138,10 +140,13 @@ hour, or `started` after the idea's `job_requested` under an hour ago; its autom
 `meta/autostart` (workers ignore that document); it merges into `meta/learn` and `meta/refill` and never
 replaces them. Retry shows on a pipeline card with `error` or `queue_failed`, when nobody picked the job up 75
 minutes after `job_requested`, or 4 hours after the later of `worker_started` and `heartbeat`. The page's
-waits and its "within 30 minutes" message date from the hourly dispatcher: since 2026-12-17 a queued job waits for
+waits date from the hourly dispatcher (its messages say "at the next daily round" since 2026-12-17): a queued job waits for
 the next daily round, and while it waits the page may requeue it (the same `queued` document again) and raise
 the idea's `restarts`; the round therefore counts its own requeues in `round_restarts`, never in `restarts`. The page
 also queues `jobs/job-learn` after 5 new notes or a day; that document waits until `learn` is due (round step 5).
+The page also writes `running_since` into `meta/learn` and `meta/refill` whenever it is open and thinks one is due,
+so the round never reads `running_since` to decide whether a learner or refill ran: only `worker_started`,
+`last_run` and the round's own `last_started` count.
 
 ## How a worker starts
 
@@ -302,7 +307,11 @@ the final video runs these steps itself ("Auto-advance").
    update with `error` ("YouTube is not connected for this channel yet (publish/README.md, one-time setup).
    The final video is on branch short-<slug> as final-videos/<slug>.mp4. Tap Retry once it is connected."),
    status and `job` kept. Stop. If `main` already has `videos/<slug>/post.json` with `"approved": true` or a
-   `published.json`, keep its `publish_at` and go to step 4.
+   `published.json`, keep its `publish_at` and go to step 4, unless its `published.json` shows
+   `youtube.needs_new_slot` (YouTube's daily upload limit held it past its slot) or `youtube.slot_conflict` (another
+   video holds the slot): then pick the next free slot as in step 1, reserve it (removing this slug's old entry),
+   change only `publish_at` in that `post.json` on `main` (commit "New slot for <slug>: <publish_at>", push) and
+   go to step 4.
 1. **Slot.** The next free slot among `slots` in `channel.json` (Central European time, `Europe/Berlin`; skip a
    slot less than 30 minutes away; compare instants, not clock text). Taken when: the channel has a video
    published or scheduled then (`ideas/youtube_uploads.sh`, dates in UTC); a `post.json` on `main` has that
@@ -314,12 +323,14 @@ the final video runs these steps itself ("Auto-advance").
    no MP4, no `build/`), set `"approved": true` and the real `publish_at` in `post.json`, add the row to
    `videos/CATALOG.md`, run `python3 publish/publish.py check`, commit, push. The workflow uploads the video
    and YouTube releases it at the slot.
-4. Wait for `videos/<slug>/published.json` on `main` to show `youtube.done` (`git fetch` every 30 s, up to 30
-   minutes). Then closing update: `status: "published"`, `video_url`, `publish_at`, `job` removed. If
-   `youtube.thumbnail` starts with "refused": also `error` ("Published, but YouTube did not take the thumbnail:
-   …; set it in YouTube Studio"). After 30 minutes without `youtube.done`: `error` ("The upload is not
-   confirmed after 30 minutes; look at Actions → Publish videos, then tap Retry"), status and `job` kept, slot
-   kept.
+4. Wait for `videos/<slug>/published.json` on `main` to show `youtube.done` (`git fetch` every 30 s, up to 90
+   minutes: the hub uploads one video after another when many arrive together). Then closing update:
+   `status: "published"`, `video_url`, `publish_at`, `job` removed. If `youtube.thumbnail` starts with "refused":
+   also `error` ("Published, but YouTube did not take the thumbnail: …; set it in YouTube Studio"). If it shows
+   `needs_new_slot` or `slot_conflict`, do as step 0 says and wait again. After 90 minutes without
+   `youtube.done` (or with `quota_waits`: YouTube's daily upload limit): **not an error**, the video is with the hub.
+   Closing update: `status: "published"`, `publish_at`, `upload_note` ("With the hub, not confirmed yet; the daily
+   round checks it"), `job` removed, no `video_url`, slot kept. The round finishes it (round step 2e).
 5. If `published.json` shows the upload failed 3 times: `error` with its `last_error`, status kept, and remove
    this slug from `meta/schedule.reserved`.
 
@@ -332,12 +343,14 @@ than others and you maybe change something to make them better you have full cha
 the agents' own instructions, this file included. Each `revise` still writes its lessons the same day; this job is
 the catch-all and the look at the numbers.
 
-Started by the round (round step 5), title `Sketchy Business · learn`, when `last_learn` (the later of
-`meta/learn.last_run` and `meta/autopilot.last_review`, the old review's mark) is 71 hours 30 minutes old or more
+Started by the round (round step 5), title `Sketchy Business · learn`, when `last_learn` (the latest of
+`meta/learn.last_started`, which the round writes when it STARTS a learn session, `meta/learn.last_run` and
+`meta/autopilot.last_review`, the old review's mark) is 71 hours 30 minutes old or more
 (three days, `autopilot.learn_every_days` in `channel.json`, less half an hour so the daily round never slips a
 day). State in `meta/learn`: `last_at` (newest
-feedback handled), `last_run`, `running_since`, `worker`, `worker_started`, `last_summary` (shown on the board for a
-week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
+feedback handled), `last_started` (written by the round when it starts this session, so the rhythm is counted from
+start to start and never slips to every 4 days), `last_run`, `running_since`, `worker`, `worker_started`,
+`last_summary` (shown on the board for a week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
 
 1. **Claim.** `get` `meta/learn` (create with `set` `{}` if missing). Stop if another learn worker holds it
    (`worker_started` newer than `last_run` and under 4 hours old), or if `last_run` is under 1 hour old (then
@@ -382,8 +395,9 @@ week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
 ### refill: research new ideas when To review runs low
 
 Started by the round (round step 4): when 50 or fewer ideas wait in To review (under autopilot: when few eligible
-ideas remain), and `meta/refill` shows no run in 24 hours. State in
-`meta/refill`: `running_since`, `last_run`, `added`, `worker`, `worker_started`, `last_summary`.
+ideas remain), and `meta/refill` shows no run in 24 hours (round step 4). State in
+`meta/refill`: `running_since` (also written by the page; not read by the round), `last_started` (written by the
+round when it starts the session), `last_run`, `added`, `worker`, `worker_started`, `last_summary`.
 
 0. **Claim** as in `learn` step 1 (holding window 6 hours).
 1. **Know everything that exists**: the whole board (every status), `videos/CATALOG.md`, and
@@ -429,8 +443,11 @@ owner), `log` (the last 30 summaries, `[{at, text}]`). Every board write reads t
 not `true`; the rest always run.
 
 0. **Tools and claim.** ToolSearch `select:mcp__claude-code-remote__create_session,mcp__claude-code-remote__list_sessions,mcp__claude-code-remote__archive_session,ArtifactData`.
-   Claim `meta/round` as in `learn` step 1 (holding window 2 hours; no minimum time between runs). Do not run
-   `tools/setup.sh`: the round needs no models.
+   Claim `meta/round` as in `learn` step 1, with a holding window of **12 hours** and no minimum time between
+   runs: stop with one line if `worker_started` is newer than `last_run` (or there is no `last_run`) and under 12
+   hours old (another round claimed it, so a round started twice never starts everything twice); otherwise
+   `update` with `if_version` `worker`, `worker_started` = now (if the version check fails, re-read and decide
+   again). Do not run `tools/setup.sh`: the round needs no models.
 1. **Read** the whole board (`ideas`, all pages; `jobs`; `meta`), `videos/CATALOG.md`, `channel.json`,
    `ideas/youtube_uploads.sh` (dates in UTC), and once `list_sessions` (`mine: true`, `limit: 100`) for steps 2 and 7.
 2. **Keep it moving.**
@@ -440,18 +457,48 @@ not `true`; the rest always run.
       `heartbeat` over 6 hours old, its session (`jobs` document `session`, or the title) not running, and its
       status unchanged since. With `round_restarts` under 2: `job_requested` = now, `round_restarts + 1`, worker
       fields removed, `jobs` document `queued`. Otherwise `error` "stopped after 2 automatic restarts; tap Retry",
-      `job` kept. A job that never had a worker is not dead: step 6 starts it.
+      `job` kept. A job that never had a worker and is still `queued` is not dead: step 6 starts it.
+      **Never started**: a `jobs` document `started` over 6 hours ago, with no worker claim on its idea after
+      `started` (`worker_started` missing or older than the document's `started`) and its session not running
+      (refused, or left pending when too many sessions ran at once): set the document `queued` again (with
+      `if_version`) and, for a job about an idea, `job_requested` = now and `round_restarts + 1` on the card (it counts
+      as one try; at 2 or more, the `error` of this step instead). A `learn` or `refill` document like that is set
+      `queued` again and started only by steps 4 and 5.
    c. **Autopilot: settle cards with `error`** (as the pilot did). Retry once when the error is about a timeout, a
       failed or unconfirmed upload, a slot conflict, a restart limit or a session that stopped: remove `error`,
       `auto_retries + 1`, `job_requested` = now, `jobs` document `queued`. Drop (`status: "dropped"`,
       `drop_reason` = the error, `job` and `error` removed) when the error starts with "gate:", "news:" or "already
       published", says the key fact did not hold, or the card already has `auto_retries` 1 or more; `kept` ideas with
-      such an error from a failed build are dropped the same way. Leave anything else (an error about a take,
-      credits or the ElevenLabs history, a question for the owner) and name it in `last_summary`.
+      such an error from a failed build are dropped the same way. **Never drop a card whose video is with the hub**
+      (`videos/<slug>/post.json` on `main` with `"approved": true`): its error is settled by step 2e (a held video or
+      a slot conflict gets a new slot; an upload that is not confirmed yet is only waiting), or, if the hub gave up
+      (3 failed attempts), it is left for the owner and named in `last_summary`. Leave anything else (an error about a
+      take, credits or the ElevenLabs history, a question for the owner) and name it in `last_summary`.
    d. **Autopilot: cards left waiting**: `voice_review` or `final_review` without `error` and without `job` (a
       session that stopped before it could go on): set them up as in "Auto-advance" (`voicing` / `voice`, or
       `publishing` / `publish`, the approval fields, `approved_by: "autopilot"`, no worker fields) and set their
       `jobs` document `queued`.
+   e. **Hand-offs and the schedule, one video per slot** (owner, 2026-12-08: "every channel to occupy the slots,
+      always 1 slot per video"; as Follow That Dollar's round). `git pull -q origin main` first. For every video
+      approved on `main` (`post.json` with `"approved": true`) that is not yet on YouTube, read its
+      `published.json`:
+      - `youtube.done` on a card without `video_url` (a `publish` session that stopped waiting, `upload_note`):
+        `update` the card with `video_url`, `status: "published"`, `upload_note` and `error` removed.
+      - `youtube.needs_new_slot` (its slot passed while YouTube's daily upload limit held it; the hub never uploads
+        it public late) or `youtube.slot_conflict` (another video holds its slot): pick the next free slot exactly as
+        in `publish` step 1, reserve it in `meta/schedule` (removing this slug's old entry), change only
+        `publish_at` in that video's own `post.json` on `main` (commit "New slot for <slug>: <publish_at>", push;
+        `git pull --rebase` and retry on a race) and write `publish_at` on the card, removing an `error` about the
+        slot or the upload. Such a card is never dropped and never counted as a failure.
+      - `youtube.attempts` 3 without `done`: leave it with `error` = its `last_error` for the owner.
+      - Nothing yet, or `quota_waits`: it is waiting; leave it.
+      Then tidy `meta/schedule.reserved` (with `if_version`): remove entries more than a day in the past. For each
+      reserved slot less than 12 hours away whose video has not reached the hub (no approved `post.json` on `main`)
+      and whose card has an `error`, was dropped, or has no worker running: remove that entry, and if a video is
+      approved on `main` but not yet on YouTube (no `youtube.done`, no `needs_new_slot`) with a later `publish_at`,
+      move the one with the latest `publish_at` into the freed slot: change only `publish_at` in its `post.json` on
+      `main` (commit "Fill empty slot <publish_at> with <slug>", push), move its entry in `meta/schedule.reserved`
+      and write `publish_at` on its card. Never change any other part of a `post.json`, never a `published.json`.
 3. **Fill the slots.**
    **Autopilot:** supply = videos scheduled on YouTube for a future slot + `post.json` on `main` approved and not yet
    uploaded + pipeline cards without `error`. Target = every slot of the next 48 hours (`slots` in `channel.json`,
@@ -466,25 +513,34 @@ not `true`; the rest always run.
    (starred first, then oldest `decided`, without `approved_by`), up to the free places (18 / 10).
 4. **Ideas.** **Autopilot:** `autopilot.refill_when_eligible_at_most` (15) or fewer eligible ideas (`kept` without
    `error`, or `new` with `rank` below `autopilot.eligible_rank_below`). Without autopilot: 50 or fewer `new`. Either
-   way only when `meta/refill` shows no run in 24 hours and no `running_since` under 6 hours old: set
-   `meta/refill.running_since` and `jobs/job-refill-count-50` `queued` (title `Sketchy Business · new ideas`).
-5. **Learner** every 3 days: when `last_learn` (the later of `meta/learn.last_run` and `meta/autopilot.last_review`)
-   is 71 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
+   way only when no refill session actually started in the last 24 hours: `meta/refill.last_started` (the round's),
+   `worker_started` and `last_run` (the refill worker's) all missing or over 24 hours old. The page's `running_since`
+   is not read: the page writes it whenever it is open. Then set `meta/refill.running_since` and
+   `jobs/job-refill-count-50` `queued` (title `Sketchy Business · new ideas`); step 6 writes `last_started` when it
+   starts the session.
+5. **Learner** every 3 days: when `last_learn` (the latest of `meta/learn.last_started`, `meta/learn.last_run` and
+   `meta/autopilot.last_review`) is 71 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
    `started` with a session still running; the page's `running_since` alone does not count): set
-   `meta/learn.running_since` and `jobs/job-learn` `queued` (title `Sketchy Business · learn`). A `job-learn`
-   that the page queued while it is not due stays `queued` and is not started.
+   `meta/learn.running_since` and `jobs/job-learn` `queued` (title `Sketchy Business · learn`); when step 6 starts
+   it, it writes `meta/learn.last_started` = now (with `if_version`), so the next learner is due 3 days after this
+   one STARTED, not after it finished. A `job-learn` that the page queued while it is not due stays `queued` and is
+   not started.
 6. **Start the sessions.** Every `jobs` document `queued` (or `starting` from the old dispatcher), in this order:
    the owner's taps and retries (`revise`, `voice`, `publish`), then `learn` (only when due) and `refill`, then
-   `build`; oldest `requested` first. **At most 10 new sessions per round**; the rest stay `queued` for tomorrow (each
-   round fills two days of slots, so one short day empties no slot). Before starting a job about an idea, check the
+   `build`; oldest `requested` first (a due `learn` and `refill` always get their places before builds). **How
+   many:** first count the account's sessions that are running now (`list_sessions`, `mine: true`, `limit: 100`:
+   status running or pending), then start at most min(10, 18 − that count) new sessions this round (the account
+   refuses more than about 20 at once); the rest stay `queued` for tomorrow (each round fills two days of slots, so
+   one short day empties no slot; a start that was refused or left pending is requeued by step 2b). Before starting a job about an idea, check the
    idea still waits for it (its status and `job` match, as in "How a worker starts" step 3); if not, `update` the
    document to `status: "skipped"` with `skip_reason`. Each start: `create_session` with
    `source_url: "https://github.com/YTAnimationClaude/Channel_Business"`, `model: "claude-opus-5-5"`,
    `effort: "high"`, `environment_id: "env_01A9uStgp4HgreWs7kgUmLBE"`, `title` = the document's `title`
    (`Sketchy Business · <job> <slug>`), `tags: ["idea-board-auto", "sketchybusiness"]`, and as prompt the worker
    prompt below followed by the document's `line`. Then `update` the document (with `if_version`) to
-   `{status: "started", session, started}`. Never a placeholder, test or empty prompt; if `create_session` fails,
-   leave the document `queued` and name it in `last_summary`.
+   `{status: "started", session, started}`; for `learn` and `refill` also `update` `meta/learn` or `meta/refill`
+   with `last_started` = now. Never a placeholder, test or empty prompt; if `create_session` fails (too many
+   sessions), start nothing more, leave the documents `queued` and name it in `last_summary`.
 7. **Archive.** From the list of step 1: `archive_session` each session whose title starts with
    `Sketchy Business · `, that is not running and was last updated over 2 hours ago (earlier rounds included).
    Never this session, never a session without the prefix (the owner's own chats).

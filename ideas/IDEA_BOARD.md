@@ -44,7 +44,7 @@ e.g. `fedex-blackjack`): it is also the video's folder `videos/<slug>/` and bran
 voice) → `voicing` → `final_review` (owner: Approve & publish) → `publishing` → `published`. Request changes
 sends it through `revising` and back.
 
-- Only the owner moves an idea out of `new`, and only the owner drops or restores ideas.
+- Only the owner moves an idea out of `new`, and only the owner drops or restores ideas, except the round under autopilot (`ideas/AUTOMATION.md`, "Autopilot", rule 5) and the learner (job `learn`; owner, 2026-12-17: "whatever they want full power"), which may keep, drop with a written reason (`dropped_by: "learn"`, `drop_reason`), restore, rewrite, re-rank or add ideas.
 - Claude sets `new` when adding ideas and the pipeline statuses as each job finishes.
 - Never delete documents: the board is the record of what was considered.
 - The page cannot remove a field, so it writes `null`. A `null` field counts as a missing field everywhere.

@@ -28,7 +28,7 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
 2. Subagents run on Opus 5.5 at high effort (`model: "opus"`, `effort: "high"`).
 3. Nothing is published without the owner's Approve & publish tap.
 4. This repository only. Keys and tokens are never written into files, commits, the board or chat.
-5. Never move an idea out of `new`; never keep, drop or delete ideas. The owner decides.
+5. Never move an idea out of `new`; never keep, drop or delete ideas. The owner decides, except the round under autopilot and the `learn` job, which has full power over ideas (owner, 2026-12-17: "whatever they want full power"; `learn`, "Full power"). Nobody deletes ideas.
 
 ## Autopilot (owner, 2026-12-17)
 
@@ -59,7 +59,7 @@ and settles cards, each `build` session carries its own video through the gate t
   Kokoro narration instead (same checks, `final-videos/<slug>.mp4`, `voice: "kokoro"` and `voice_note` (why) on the
   idea); the next round names it in `meta/round.last_summary`. Posting does not stop for credits.
 - **Rule 3.** The pilot's approval stands in for the Approve & publish tap, only for a video that passed the gate.
-- **Rule 5.** The round picks ideas itself and drops cards by its step 2; `learn` may drop or re-rank ideas.
+- **Rule 5.** The round picks ideas itself and drops cards by its step 2; `learn` may keep, drop with a written reason, restore, rewrite, re-rank or add ideas, with or without autopilot (full power, owner 2026-12-17).
 - **Auto-advance (2026-12-17: the same session goes on, so nothing waits a day mid-video).** A session (`build`,
   `revise`, `voice`) that would leave an idea in `voice_review` without `error` does not stop there: it `update`s
   (with `if_version`) `status: "voicing"`, `job: "voice"`, `job_requested` and `voice_approved` = now,
@@ -358,19 +358,17 @@ week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
    c. Say what the winners share and the losers lack: company and topic, how recent the story is, the hook's shape
       and its first three words, title pattern, thumbnail, slot, length, voice. With few videos this is a guess:
       write it as a hypothesis and test it, do not treat it as proven.
-   d. Under autopilot, **change something**, one to three changes each time, each written as "changed X because Y,
+   d. **Change** whatever the evidence supports (a few strong changes beat many small ones; "Full power" below), each written as "changed X because Y,
       check on <date>": the hook and title rules, thumbnail rules, script shape and pacing, music and sound, the
       look (`docs/STYLE.md`, `engine/` defaults), which ideas come next (re-rank the board, drop weak ideas, tell
-      `refill` what to look for in an "Ideas:" line), the posting times (always three slots 8 hours apart, moved
-      together), the autopilot numbers in `channel.json`. Judge each earlier change by the videos made after it:
-      keep it, sharpen it, or undo it and say so. Without autopilot, write the findings only, as questions for
-      the owner in `last_summary`.
+      `refill` what to look for in an "Ideas:" line), the posting times and how many videos a day, the autopilot numbers in `channel.json`. Judge each earlier change by the videos made after it:
+      keep it, sharpen it, or undo it and say so.
 4. **The agents' own instructions** ("also for the agents"). Read the last 3 days of `meta/round.log`, the cards'
    `error`s, `restarts`, `round_restarts` and gate failures, the `jobs` documents and the `refill` and `learn`
    summaries. Where an instruction made sessions fail, wait, repeat work or waste tokens (a step that keeps
    failing, an unclear or contradicting rule, a check that catches nothing), sharpen it where it lives: this file,
-   `docs/PIPELINE.md`, `docs/SCENE-BRIEF.md`, `.claude/skills/`, `tools/` defaults. One or two such changes each
-   time, each a dated line in `ideas/PERFORMANCE.md` ("agents: changed X because Y").
+   `docs/PIPELINE.md`, `docs/SCENE-BRIEF.md`, `.claude/skills/`, `tools/` defaults. As many such changes as
+   needed, each a dated line in `ideas/PERFORMANCE.md` ("agents: changed X because Y").
 5. **Write it on `main`**: each rule where it lives; feedback lessons under "Learned from the owner's feedback" and
    number changes as one dated line each under "Learned from the numbers" in `CLAUDE.md` (with the numbers behind
    it). Commit ("Learn <date>: …"), push (on rejection fetch, rebase, redo).
@@ -379,18 +377,7 @@ week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
    `worker_started`. On failure still write `last_run`, remove those three, keep `last_at`, and put the reason in
    `last_summary`.
 
-**Limits.** Feedback lessons: production rules (script, pacing, voice delivery, drawings, captions, thumbnails,
-titles, descriptions, "Ideas:" lessons); the approved look (`INK` outlines, palette `C`, the bean rig, line arms
-without hands, straight captions) changes only when the feedback asks for exactly that, or under autopilot by step
-3d. A change made for the numbers or for the agents never undoes a lesson the owner gave; where they clash, the
-owner's word stands and the question goes into `last_summary`. **Not open to change**, whatever the numbers say:
-true wording and the gate; the owner's standing rules in `CLAUDE.md` (3, 4 and 5 in full) and "Rules that outrank
-every job"; the ElevenLabs and publishing consent rules ("Autopilot": one take per video, nothing published
-without the gate); more or fewer than three videos a day; the channel's name, handle and profile; the models; the
-18 / 10 limits; this job's 3-day rhythm and the round's time, model and limit of 10 sessions (the owner's shared
-contract, in another repository); the queue contract; anything in another repository; deleting or re-uploading
-published videos; bait the story does not keep. Anything that touches those goes into `last_summary` as a question
-for the owner.
+**Full power (owner, 2026-12-17: "the learner should change anything at any tume so all the videos ideas also if that is the case that its decided by it whatever they want full power").** This replaces the earlier limits and the "Not open to change" list. At any run the learner may change anything about future videos and the board, on the feedback, the numbers or its own judgement, with or without autopilot: the rules, format, look (`INK`, palette `C`, the bean rig and the rest of `docs/STYLE.md`), voice, pace, length, hooks and titles, thumbnails, descriptions, the posting times and videos per day, the autopilot numbers in `channel.json`, the round's numbers and thresholds (the 18 / 10 limits, sessions per round, the gate's procedure, this job's rhythm), its own and every agent's instructions (this file and its "Rules that outrank every job", `CLAUDE.md` and its standing rules, `docs/`, `.claude/skills/`, `tools/` and `engine/` defaults); and the ideas themselves: re-rank, rewrite (`title`, `hook`, `summary`), keep, restore, drop with a written reason (`status: "dropped"`, `dropped_by: "learn"`, `drop_reason`, `decided`, `updated`, with `if_version`) or add new ones. Videos not yet scheduled follow a change from their next step; an instruction the owner gives in chat after a run wins over that run's changes. **The only limits (safety floor):** never write keys, tokens or secrets anywhere; never edit `published.json`, `publish/` or `.github/` (the shared publishing hub); never touch a video already published or scheduled on YouTube (no deleting or re-uploading either); never more than one ElevenLabs take per video and no other credit use (the learner itself never calls ElevenLabs); nothing against YouTube's policies (no misleading metadata: a hook, title or thumbnail the video does not back up; no harassment: nothing unproven about a real person or company stated as fact, no private person named or drawn, the gate's points (a) and (b) in substance). Ideas are dropped, never deleted, so `refill` never repeats them. The round's start time and model are set by the owner's shared launcher in another repository, which serves every channel: a change to them goes into `last_summary` as a request.
 
 ### refill: research new ideas when To review runs low
 

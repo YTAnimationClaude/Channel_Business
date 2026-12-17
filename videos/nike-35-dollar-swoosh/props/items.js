@@ -162,8 +162,8 @@ export function goldRing({ r = 62, shine = 0 } = {}) {
   s += ellipse(0, -r, r, r, { fill: 'none', stroke: INK, sw: 30 }) + ellipse(0, -r, r, r, { fill: 'none', stroke: '#e3b341', sw: 18 });
   s += path(`M${-r * 0.7},${-r * 1.7} A${r},${r} 0 0 1 ${r * 0.5},${-r * 1.86}`, { stroke: '#fff3b8', sw: 6 });
   // crest: a small gold Swoosh with a diamond set where the sweep starts
-  s += at({ x: 0, y: -2 * r - 6, s: 0.28 }, path(SWOOSH, { fill: '#e3b341', sw: 20 }) + path('M-150,40 L150,-40', { stroke: '#fff3b8', sw: 10, op: 0.8 }));
-  s += at({ x: -26, y: -2 * r - 14 }, poly([[0, -16], [14, -2], [0, 16], [-14, -2]], { fill: '#dff4ff', sw: 5 }) + line(-14, -2, 14, -2, { sw: 3, op: 0.5 }));
+  s += at({ x: 8, y: -2 * r - 14, s: 0.46 }, path(SWOOSH, { fill: '#e3b341', sw: 13 }) + path('M-150,40 L150,-40', { stroke: '#fff3b8', sw: 8, op: 0.8 }));
+  s += at({ x: -50, y: -2 * r - 4 }, poly([[0, -16], [14, -2], [0, 16], [-14, -2]], { fill: '#dff4ff', sw: 5 }) + line(-14, -2, 14, -2, { sw: 3, op: 0.5 }));
   // sparkle
   const sp = 0.6 + 0.4 * Math.sin(shine * 6);
   s += at({ x: -60, y: -2 * r - 50, s: sp }, path('M0,-26 Q4,-4 26,0 Q4,4 0,26 Q-4,4 -26,0 Q-4,-4 0,-26 Z', { fill: '#fffbe6', sw: 4 }));

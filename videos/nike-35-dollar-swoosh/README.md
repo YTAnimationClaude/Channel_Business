@@ -2,7 +2,7 @@
 
 Idea Board build, branch `short-nike-35-dollar-swoosh`.
 
-- **Title:** Nike's $35 Logo (options: The $35 Sketch Nike Didn't Love · How a Student Drew Nike's Logo)
+- **Title:** Nike's $35 Logo (options: The $35 Logo Knight Didn't Love · How a Student Drew Nike's Logo)
 - **Story:** in 1971 Phil Knight's shoe company needed a logo; he hired Portland State design student Carolyn Davidson
   (whom he had overheard saying she couldn't afford an oil painting class) at $2 an hour; out of time, he picked her
   curvy checkmark ("I don't love it, but maybe it will grow on me"); her bill was $35. In 1983 he gave her a gold swoosh

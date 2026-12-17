@@ -183,7 +183,7 @@ The *Shoe Dog* passage as quoted secondhand adds staff reactions: "It looks like
 - **BRS office, 1971:** small, cramped and cluttered. Shoe boxes stacked high, a desk phone, a typewriter, a wall calendar for the deadline. A conference table where the sketches were spread out for Knight and a couple of staff.
 - **The first Swoosh shoe:** black leather soccer boot with a white Swoosh and studs.
 - **1983 scene:** a small gold ring shaped like a Swoosh with one diamond, and a plain envelope of stock certificates.
-- **Brand note:** draw the Swoosh as a generic curved tick only. Per the channel rules, no real logo lockups or the NIKE wordmark.
+- **Brand note (updated 2026-12-17, owner's feedback of 2026-12-12 and `docs/STYLE.md`, Lettering):** the Swoosh has the real mark's silhouette, redrawn by hand. Carolyn's 1971 drafts show it as pencil sketches; from L12 ("It grew") it is the finished filled mark where Nike's own things carry it: red on the side of the white running shoe, black on the runner's shirt and two marks on the stadium banner, white on the 1983 cake, gold on the ring; also the shoe in the thumbnail. The shoes made before the logo was picked keep an empty spot. No NIKE wordmark lockup.
 
 ## Script check (what the video says, against the claims above)
 
@@ -206,5 +206,9 @@ The *Shoe Dog* passage as quoted secondhand adds staff reactions: "It looks like
 | L15 | Not bad, considering... | loop line |
 
 On-screen lettering: the "$35" tag (poster), the invoice ("INVOICE", "LOGO DESIGN", "TOTAL $35"), the share certificates
-("NIKE, INC.", "SHARES"). The Swoosh is drawn only as a rough grey pencil tick with hatching, never as a finished logo, and
-the NIKE wordmark is never drawn.
+("NIKE, INC.", "SHARES"), the accounting chalkboard (a T-account of made-up ledger figures, $1,200 / $450 / $880 / $95 /
+$310 / $2,040, shown only as classroom texture, not as a claim). The Swoosh: see Brand note (pencil sketches, then the
+finished mark from L12). The NIKE wordmark is never drawn.
+Texts (2026-12-17 gate): description "…paid a design student $35 for a mark he didn't even love" (claim 4, 5: the $35
+paid for her hours and several designs; Knight is the one who didn't love it); pinned comment = candidate 1 below the
+claims (first use June 18, 1971; USPTO registration January 22, 1974).

@@ -85,7 +85,7 @@ export default function (n) {
         const lt = t - tC, zoom = tween(lt, 0, ctx.dur - tC, 1.06, 1.0, ease.out);
         const bk = (i) => pop(t, tBb + Math.abs(i) * 0.07, 0.3);
         let banner = '';
-        for (let i = -3; i <= 3; i++) { const k = bk(i); if (k > 0) banner += at({ x: i * 290, y: 0, s: k }, tick(0.42)); }
+        for (const i of [-1, 1]) { const k = bk(i); if (k > 0) banner += at({ x: i * 300, y: 0, s: k }, tick(0.42)); }   // two marks: one logo idea per shot, not a wallpaper
         let s = trackSet({ t, banner, crowd: 1 });
         s += runner(540, 1470, 1.4, 1);
         s += speedLines(380, 1200, 0.8, 4, 140);
@@ -118,7 +118,7 @@ export default function (n) {
           const dk = pop(t, tDi - 0.05, 0.3);
           if (dk > 0) {
             for (const [dx, dy, r, ph] of [[-260, -720, 50, 0], [250, -660, 38, 1.5], [200, -900, 28, 3], [-200, -480, 30, 2.2]]) s += at({ x: 540 + dx, y: 1180 + dy, s: dk * (0.7 + 0.3 * Math.sin(t * 7 + ph)) }, twinkle(r));
-            s += at({ x: 540 - 26 * 2.4, y: 1180 - 160 * 2.4 - (2 * 62 + 14) * 2.4, s: dk * 2.2, r: t * 40 }, twinkle(34, '#ffffff'));
+            s += at({ x: 540 - 50 * 2.4, y: 1180 - 160 * 2.4 - (2 * 62 + 4) * 2.4, s: dk * 2.2, r: t * 40 }, twinkle(34, '#ffffff'));
           }
           return zcam({ zoom, fx: 540, fy: 860, dx: shake(t, tDi, 6, 0.3) }, s);
         }

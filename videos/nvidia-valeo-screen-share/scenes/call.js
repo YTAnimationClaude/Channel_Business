@@ -8,6 +8,7 @@ import { labelTag, sparkle, wallCalendar } from '../../../engine/props/stagecraf
 import { keyboard } from '../../../engine/props/tech.js';
 import { UI, callApp, APP_W, APP_H, SHARE, TILE, desktop, codeWindow, slideWindow, flatMonitor, shareBanner, callBar, phoneCam, snapshot, folderIcon } from '../props/call.js';
 import { engineer, engineerBadge, valeoA, valeoB, valeoC, valeoD, nvMate } from '../cast.js';
+import { nvidiaEye, nvidiaSign, valeoSign } from '../props/logos.js';
 
 const push = (zoom, fx, fy, ...kids) => zoomAt({ zoom, fx, fy }, ...kids);
 
@@ -23,7 +24,7 @@ export function sharedDesk(t, { slide = 0, code = 1, hiPath = 0, glow = 0, ring 
   }
   if (ring > 0) {
     // hand-drawn red marker loop around the path bar
-    const cx = CODE.x + 250, cy = CODE.y + 91, rx = 232 * (1 + ringPulse * 0.06), ry = 50 * (1 + ringPulse * 0.1);
+    const cx = CODE.x + 250, cy = CODE.y + 91, rx = 232 * (1 + ringPulse * 0.06), ry = 36 * (1 + ringPulse * 0.1);
     const len = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) * 1.12;
     const d = `M${cx - rx * 0.2},${cy - ry * 1.05} C${cx + rx * 0.7},${cy - ry * 1.25} ${cx + rx * 1.08},${cy - ry * 0.5} ${cx + rx},${cy + ry * 0.15} C${cx + rx * 0.9},${cy + ry * 1.1} ${cx - rx * 0.4},${cy + ry * 1.2} ${cx - rx * 0.95},${cy + ry * 0.5} C${cx - rx * 1.15},${cy - ry * 0.3} ${cx - rx * 0.7},${cy - ry * 1.1} ${cx + rx * 0.15},${cy - ry * 1.15}`;
     inner += `<path d="${d}" fill="none" stroke="${C.red}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${len.toFixed(0)}" stroke-dashoffset="${(len * (1 - ring)).toFixed(1)}"/>`;
@@ -47,7 +48,7 @@ export function tiles(t, { shock = 1, engTalk = 0, engMood = 'happy', seed = 0 }
 // ---------------------------------------------------------------- 1. HOOK
 // The call on a big monitor in a dim office. Frame 0 is the poster: the stray window is already ringed in red.
 const MON = { x: 540, base: 1205, w: 984, h: 768 };
-export function drawHook(t, { ringP = 1, tagP = 1, nvTag = 0, onePulse = 0, shareHi = 0, engTalk = 0, still = false } = {}) {
+export function drawHook(t, { ringP = 1, onePulse = 0, shareHi = 0, engTalk = 0, still = false } = {}) {
   const T = still ? 0 : t;
   let s = bg('#46506e');
   // wall: soft stripes, shelf with binders on the left, a window with night sky on the right
@@ -65,16 +66,8 @@ export function drawHook(t, { ringP = 1, tagP = 1, nvTag = 0, onePulse = 0, shar
   const app = callApp({ share: sharedDesk(T, { slide: 0, code: 1, ring: ringP, ringPulse: onePulse, glow: onePulse * 0.8 }), tiles: tiles(T, { shock: 1, engTalk }).map(x => x), shareHi, sharing: true });
   s += at({ x: MON.x, y: MON.base }, flatMonitor(MON.w, MON.h, { content: at({ x: (iw - APP_W * sc) / 2, y: (ih - APP_H * sc) / 2, s: sc }, app), body: '#24232b' }));
   // desk things: lamp, mug, plant edge
-  s += at({ x: 70, y: MON.base, s: 0.9 }, deskLamp({ on: 1 })) + at({ x: 990, y: MON.base + 4, s: 0.9 }, mug({ color: '#76b82a', steam: T }));
-  // tag "ONE WINDOW" + arrow to the ring
-  const tg = tagP;
-  if (tg > 0) {
-    s += at({ x: 790, y: 350, s: tg * (1 + onePulse * 0.12), r: -4 }, labelTag('ONE WINDOW', { size: 62, fill: C.red }));
-    s += path('M905,400 C930,450 880,500 790,522', { sw: 9, op: tg }) + path('M790,522 l30,-20 M790,522 l32,10', { sw: 9, op: tg });
-  }
+  s += at({ x: 70, y: MON.base, s: 0.9 }, deskLamp({ on: 1 })) + at({ x: 990, y: MON.base + 4, s: 1.05 }, mug({ color: '#fbf8f0' }) + at({ y: -40, s: 0.42 }, nvidiaEye(100)));
   if (onePulse > 0) s += at({ x: 820, y: 470, s: onePulse, r: t * 90 }, sparkle(34));
-  // "NVIDIA ENGINEER" tag under his tile
-  if (nvTag > 0) s += at({ x: 1000, y: 1140, s: nvTag }, text('NVIDIA ENGINEER ↑', 0, 0, { size: 64, font: 'hand', weight: 700, fill: '#fff', outline: INK, ow: 10, anchor: 'end' }));
   return s;
 }
 
@@ -88,11 +81,10 @@ function drawShare(t, w) {
   s += rect(700, 90, 360, 300, { fill: '#bfe3f2', r: 8 });
   s += poly([[700, 390], [700, 300], [760, 250], [820, 300], [820, 390]], { fill: '#d9603b', sw: 5 }) + poly([[830, 390], [830, 280], [900, 230], [970, 280], [970, 390]], { fill: '#c98f62', sw: 5 }) + rect(985, 260, 70, 130, { fill: '#e3ded2', sw: 5 });
   s += line(880, 90, 880, 390, { sw: 6 }) + line(700, 240, 1060, 240, { sw: 6 }) + rect(686, 384, 388, 22, { fill: C.grey1, r: 6 });
-  // Nvidia banner on the wall (hand-lettered name)
-  s += at({ x: 960, y: 520, r: 3 }, rect(-110, -55, 220, 110, { fill: '#2a2932', r: 10 }) + text('NVIDIA', 0, 18, { size: 50, font: 'marker', fill: UI.nv }));
-  // calendar: MARCH pops on "March", 2022 on "2022"
-  const cm = pop(t, w('L5', 'March') - 0.05), cy = pop(t, w('L5', '2022') - 0.05);
-  s += at({ x: 150, y: 450, s: 0.9 + 0.1 * cm }, wallCalendar({ w: 220, h: 250, header: cm > 0 ? 'MARCH' : 'FEB', big: cy > 0.5 ? '2022' : '', color: C.red, bigSize: 72 }));
+  // Nvidia sign on the wall
+  s += at({ x: 960, y: 520, r: 2 }, nvidiaSign({ w: 300, h: 100 }));
+  // a wall clock
+  s += at({ x: 160, y: 430, s: 0.8 }, wallClock(t * 6, { r: 100 }));
   // desk
   const DY = 1180;
   s += rect(-60, DY - 16, W + 120, 40, { fill: '#c9b38f', r: 6 }) + rect(-60, DY + 24, W + 120, H, { fill: '#a8916c', stroke: 'none' }) + line(-60, DY + 24, W + 60, DY + 24);
@@ -149,7 +141,6 @@ function drawMinimize(t, w) {
   // "minimized" whoosh lines near the taskbar
   const wl = popInOut(t, mn + 0.1, mn + 0.6, 0.1);
   if (wl > 0) out += at({ op: wl }, path('M380,820 l-60,40 M440,830 l-40,50 M320,800 l-80,20', { stroke: '#fff', sw: 8 }));
-  if (hiPath > 0) out += at({ x: fx + 60, y: fy + lift + 200, s: pop(t, vd + 0.05), r: -5 }, labelTag('VALEO DOCS?!', { size: 64, fill: C.red }));
   return out;
 }
 
@@ -168,8 +159,8 @@ function drawRecognize(t, w) {
   s += rect(TV.x, TV.y, TV.w, TV.h, { r: 4, sw: 5 });
   s += line(TV.x + 120, TV.y + TV.h + 16, TV.x + 120, 1000, { sw: 6, op: 0.4 });
   // wall clock + plant + a green team pennant on the right
-  s += at({ x: 900, y: 420 }, wallClockSmall(t));
-  s += at({ x: 900, y: 650, r: 4 }, rect(-110, -50, 220, 100, { r: 8, fill: '#3fae6a' }) + text('VALEO', 0, 18, { size: 50, font: 'marker', fill: '#fff' }));
+  s += at({ x: 880, y: 470 }, wallClockSmall(t));
+  s += at({ x: 870, y: 300, r: 3 }, valeoSign({ w: 280, h: 104 }));
   // table
   const TY = 1150;
   s += rect(-60, TY - 18, W + 120, 44, { fill: '#e9e4d8', r: 8 }) + rect(-60, TY + 26, W + 120, H, { fill: '#7d8a80', stroke: 'none' }) + line(-60, TY + 26, W + 60, TY + 26);
@@ -188,7 +179,7 @@ function drawRecognize(t, w) {
   if (flash > 0) out += rect(0, 0, W, H, { fill: '#fff', stroke: 'none', op: flash * 0.85 });
   // the screenshot print pops into the frame
   const sp = pop(t, shot + 0.18, 0.4);
-  if (sp > 0) out += at({ x: 330, y: 470, s: sp * 0.72, r: -7 }, snapshot(460, 380, { content: at({ s: 428 / SHARE.w }, sharedDesk(0, { slide: 0, code: 1, hiPath: 1 })), caption: 'screenshot!' }));
+  if (sp > 0) out += at({ x: 330, y: 470, s: sp * 0.72, r: -7 }, snapshot(460, 380, { content: at({ s: 428 / SHARE.w }, sharedDesk(0, { slide: 0, code: 1, hiPath: 1 }))}));
   return out;
 }
 const wallClockSmall = (t) => circle(0, 0, 70, { fill: '#fbf8f0' }) + line(0, 0, 0, -44, { sw: 6 }) + line(0, 0, Math.cos(t) * 30, Math.sin(t) * 30, { sw: 5 }) + circle(0, 0, 7, { fill: INK, stroke: 'none' });
@@ -205,10 +196,10 @@ export default function (n) {
       render(t) {
         const z = tween(t, 0, 3.8, 1, 1.05, ease.linear);
         const one = L('L1', 'one');
-        return push(z, 540, 760, drawHook(t, { nvTag: pop(t, L('L1', 'Nvidia')), onePulse: popInOut(t, one - 0.02, one + 0.7, 0.14), shareHi: popInOut(t, L('L1', 'video'), L('L1', 'video') + 0.5, 0.15), engTalk: 0 }));
+        return push(z, 540, 760, drawHook(t, { onePulse: popInOut(t, one - 0.02, one + 0.7, 0.14), shareHi: popInOut(t, L('L1', 'video'), L('L1', 'video') + 0.5, 0.15), engTalk: 0 }));
       },
     },
-    { id: 'share', from: sShare, sfx: [[rel(sShare)('L5', 'March'), 'pop', 0.6], [rel(sShare)('L5', '2022'), 'tick'], [rel(sShare)('L5', 'video'), 'whoosh', 0.6], [rel(sShare)('L5', 'shared') + 0.05, 'ding']], render: t => drawShare(t, rel(sShare)) },
+    { id: 'share', from: sShare, sfx: [[rel(sShare)('L5', 'video'), 'whoosh', 0.6], [rel(sShare)('L5', 'shared') + 0.05, 'ding']], render: t => drawShare(t, rel(sShare)) },
     { id: 'minimize', from: sMin, sfx: [[rel(sMin)('L6', 'minimized') + 0.05, 'whoosh'], [rel(sMin)('L6', 'code'), 'ding', 0.7], [rel(sMin)('L6', 'ValeoDocs'), 'stamp']], render: t => drawMinimize(t, rel(sMin)) },
     { id: 'recognize', from: sRec, sfx: [[rel(sRec)('L7', 'own'), 'boom', 0.6], [rel(sRec)('L7', 'screenshot'), 'tick', 1], [rel(sRec)('L7', 'screenshot') + 0.18, 'pop']], render: t => drawRecognize(t, rel(sRec)) },
     {
@@ -217,7 +208,7 @@ export default function (n) {
         // pull back to exactly the hook's first frame; the red ring redraws on the way
         const end = ctx.dur - 0.12, k = ramp(t, 0, end, ease.inOut);
         const z = lerp(1.25, 1, k);
-        return push(z, 540, 700, drawHook(0, { ringP: ramp(t, 0.15, end, ease.inOut), tagP: pop(t, 0.5, 0.35), still: true }));
+        return push(z, 540, 700, drawHook(0, { ringP: ramp(t, 0.15, end, ease.inOut), still: true }));
       },
     },
   ];

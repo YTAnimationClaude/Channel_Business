@@ -20,15 +20,17 @@ reveal, written earlier, still called the case pending; the script follows this 
 | Nvidia said it had no interest in Valeo's code, never used it, and fired the engineer | high | Reuters column (above) · https://www.techtimes.com/articles/299061/20231124/nvidia-sued-french-automotive-supplier-over-alleged-trade-secret-theft.htm · https://www.tradingview.com/news/reuters.com,2025:newsml_L6N3XN1FI:0-nvidia-settles-trade-secret-lawsuit-over-driving-assistance-technology/ |
 | 28 Aug 2025: Judge Noel Wise denied most of Nvidia's summary-judgment motion and left the remaining claims for a jury | high | https://www.digitimes.com/news/a20250829PD231/nvidia-valeo-lawsuit-supplier-california.html · https://finance.yahoo.com/news/nvidia-ordered-face-trial-over-162553038.html |
 | Mid-December 2025 the companies told the court they had settled; trial (set for January 2026) cancelled; terms not disclosed | high | Reuters, 17 Dec 2025 (TradingView link above) · https://www.bloomberg.com/news/articles/2025-12-17/nvidia-settles-trade-secrets-case-over-engineer-who-stole-data · https://www.law360.com/articles/2423427/nvidia-settles-valeo-s-suit-over-stolen-driving-assist-code |
-| Extra (pinned comment): Valeo first sued Nvidia in Germany and lost; the court found no proof Nvidia had the secrets | high (Reuters) | Reuters column (above) |
+| Extra (pinned comment): Valeo first took Nvidia to court in Germany, withdrew its claims on 15 June 2023 and was ordered on 5 October 2023 to pay Nvidia's costs; Reuters reported that court found no proof Nvidia had the secrets | high | US court order, Valeo v. Nvidia, 5:23-cv-05721 (N.D. Cal.), Dkt. 179, via Justia dockets · Reuters column (above) |
+| Timing of the project: the carmaker had already picked Nvidia for the parking software (2021; one outlet says 2020) and he joined Nvidia on that project, so the script says "Nvidia had won", not "then" | high | ComputerBase and eeNews Europe (above) · The Register (above) |
 
 ## How the video words it
-- The copying is "Valeo says"; the picture carries a "VALEO SAYS" tag on that shot.
-- "Claiming" the code saved Nvidia millions; the picture carries "VALEO CLAIMS".
+- The copying is "Valeo says" (spoken and in the caption).
+- "Claiming" the code saved Nvidia millions (spoken and in the caption).
+- The hook says he "left one window open", not that he "forgot": his state of mind is not sourced (gate, 2026-12-17).
 - Nvidia's denial is given in its own terms (never wanted or used the code; fired him).
 - The ending: a judge said a jury should decide; weeks before trial they settled; the terms are secret.
 - The engineer is not named. The carmaker is not named. The app is "a video call" (not Zoom, not Teams).
-- Speech bubbles are paraphrases, not quotes.
+- No speech bubbles: Nvidia's denial is drawn (a code file under a red no-sign), not quoted.
 
 ## Deliberately not said
 - Nothing that says or implies Nvidia stole, used or benefited from the code, or that Nvidia paid anything.

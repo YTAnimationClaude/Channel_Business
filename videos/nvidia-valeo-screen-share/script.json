@@ -5,7 +5,7 @@
  "lines": [
   {
    "id": "L1",
-   "text": "An *Nvidia* engineer forgot to close *one* *window* on a video call.",
+   "text": "An *Nvidia* engineer left *one* *window* open on a video call.",
    "gap": 0.25
   },
   {
@@ -22,7 +22,7 @@
   },
   {
    "id": "L4",
-   "text": "Then Nvidia won a carmaker's parking *software.* Valeo made the *sensors,* so they teamed *up.*",
+   "text": "Nvidia had won a carmaker's parking *software.* Valeo made the *sensors,* so they teamed *up.*",
    "gap": 0.2
   },
   {
@@ -50,7 +50,7 @@
   },
   {
    "id": "L9",
-   "text": "Valeo sued *Nvidia* in California, claiming the code saved it *millions.*",
+   "text": "Valeo sued *Nvidia* in California, claiming the code saved Nvidia *millions.*",
    "gap": 0.18
   },
   {

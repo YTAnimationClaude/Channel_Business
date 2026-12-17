@@ -6,6 +6,7 @@ import { labelTag, sparkle } from '../../../engine/props/stagecraft.js';
 import { stamp } from '../../../engine/props/basics.js';
 import { UI, flatMonitor, desktop, progressBar, usbStick, carSide, folderIcon } from '../props/call.js';
 import { engineer, engineerBadge, valeoA, nvMate } from '../cast.js';
+import { nvidiaSign, valeoSign, nvidiaLogo, valeoLogo, deFlag } from '../props/logos.js';
 
 const push = (zoom, fx, fy, ...kids) => zoomAt({ zoom, fx, fy }, ...kids);
 const fileIcon = (col = C.blue) => path('M-22,-30 h28 l16,16 v44 h-44 Z', { fill: '#fffdf6', sw: 5 }) + path('M6,-30 v16 h16', { sw: 4 }) + flat('M-22,8 h44 v14 h-44 Z', col);
@@ -38,10 +39,13 @@ function drawLeave(t, w) {
   const nOpen = keys(t, [[tNv - 0.6, 0], [tNv - 0.2, 1]]);
   const vs = 1 + 0.08 * popInOut(t, w('L2', 'Valeo') - 0.05, w('L2', 'Valeo') + 0.4, 0.12);
   s += at({ x: 215, y: FY }, door({ leaf: '#3fae6a', open: vOpen, sign: '', light: '#e9f5e0' }));
-  s += at({ x: 215, y: FY - 640 - 100, s: vs }, rect(-150, -48, 300, 96, { r: 12, fill: '#3fae6a' }) + text('VALEO', 0, 22, { size: 66, font: 'marker', fill: '#fff' }));
+  s += at({ x: 215, y: FY - 640 - 100, s: vs }, valeoSign({ w: 300, h: 110 }));
   s += at({ x: 865, y: FY }, door({ leaf: '#2a2932', open: nOpen, light: '#e9ffd0' }));
   const ns = 1 + 0.08 * popInOut(t, tNv - 0.05, tNv + 0.4, 0.12);
-  s += at({ x: 865, y: FY - 640 - 100, s: ns }, rect(-160, -48, 320, 96, { r: 12, fill: '#2a2932' }) + text('NVIDIA', 0, 22, { size: 66, font: 'marker', fill: UI.nv }));
+  s += at({ x: 865, y: FY - 640 - 100, s: ns }, nvidiaSign({ w: 340, h: 110 }));
+  // Germany: a small German flag pops up beside the Nvidia door on "Germany"
+  const g = pop(t, tGer - 0.05);
+  if (g > 0) s += at({ x: 1012, y: FY - 640 - 100 - 52, sx: -g, sy: g }, deFlag({ t, pole: 150, w: 140, h: 90 }));
   // between the doors: a framed car poster and a water cooler
   s += at({ x: 540, y: 600 }, rect(-120, -90, 240, 180, { r: 6, fill: '#6e4a32' }) + rect(-104, -74, 208, 148, { fill: '#cfe6ef', sw: 5 }) + at({ y: 50, s: 0.33 }, carSide({ color: '#d9603b' })));
   s += at({ x: 560, y: FY }, rect(-50, -250, 100, 250, { r: 10, fill: '#e3ded2' }) + rect(-36, -400, 72, 150, { r: 24, fill: '#9fd3ee', sw: 6 }) + rect(-14, -190, 28, 18, { r: 4, fill: C.blue, sw: 4 }));
@@ -52,15 +56,7 @@ function drawLeave(t, w) {
   const S = 1.2;
   s += at({ x: ex, y: FY - 25 + hop, s: S }, person(walk > 0.6 ? engineerBadge : engineer, { ...idle(t, 4), face: walk < 0.02 ? 0 : 0.55, mood: 'happy', stride: stride * 0.8, armL: [-60, -200], armR: [60, -200], bob: hop * 0.2 }));
   s += at({ x: ex + 4, y: FY - 25 - 160 * S + hop, s: 0.9 }, boxOfStuff({ w: 170, h: 110, seed: 2 }));
-  // "2021" and "GERMANY"
-  const y21 = pop(t, w('L2', '2021') - 0.05);
-  let out = push(z, 540, 820, s);
-  if (y21 > 0) out += at({ x: 540, y: 380, s: y21, r: -4 }, labelTag('2021', { size: 96, fill: C.yellow, color: INK }));
-  const g = pop(t, tGer - 0.05);
-  if (g > 0) out += at({ x: 455, y: 660, s: g, r: 3 }, rect(-250, -66, 500, 132, { r: 66, fill: '#fffdf6' }) +
-    rect(-210, -33, 84, 22, { fill: INK, stroke: 'none' }) + rect(-210, -11, 84, 22, { fill: C.red, stroke: 'none' }) + rect(-210, 11, 84, 22, { fill: C.yellow, stroke: 'none' }) + rect(-210, -33, 84, 66, { sw: 5 }) +
-    text('GERMANY', 48, 27, { size: 76, font: 'marker' }));
-  return out;
+  return push(z, 540, 820, s);
 }
 
 // ---------------------------------------------------------------- 3. COPY (L3): Valeo's allegation
@@ -101,11 +97,6 @@ function drawCopy(t, w) {
   const look = keys(t, [[0, -0.6], [tSays + 0.1, -0.6], [tSays + 0.35, 0.7], [tTook + 0.8, 0.7], [tTook + 1.1, -0.6]]);
   s += at({ x: 805, y: DY + 120, s: 1.45 }, person(engineer, { ...idle(t, 4), legs: false, shadow: false, face: look, lookX: look, mood: 'worried', sweat: t > tSays ? t : 0, armL: [-150, -230], armR: 'table' }));
   let out = push(z, 520, 820, s);
-  // "VALEO SAYS" tag: this shot is Valeo's account
-  const vs = pop(t, tSays - 0.05);
-  if (vs > 0) out += at({ x: 300, y: 390, s: vs, r: -6 }, labelTag('VALEO SAYS', { size: 64, fill: '#3fae6a' }));
-  const nb = pop(t, tNum - 0.05, 0.36);
-  if (nb > 0) out += at({ x: 540, y: 1080, s: nb, r: -3 }, labelTag('27,000+ FILES', { size: 80, fill: C.red }));
   return out;
 }
 
@@ -131,19 +122,17 @@ function drawProject(t, w) {
   s += at({ x: 175, y: FY + 60, s: 1.15 }, person(nvMate, { ...idle(t, 1), face: 0.4, lookX: 0.6, mood: up ? 'happy' : 'neutral', armL: 'hip', armR: up ? [lerp(100, 140, cheer), lerp(-200, -440, cheer)] : 'hip' }));
   s += at({ x: 915, y: FY + 60, s: 1.15 }, person(valeoA, { ...idle(t, 2), face: -0.4, lookX: -0.6, mood: up ? 'happy' : 'neutral', armR: 'hip', armL: up ? [lerp(-100, -140, cheer), lerp(-200, -440, cheer)] : 'hip' }));
   let out = push(z, 540, 900, s);
-  // "A CARMAKER" tag on the car
-  const cm = pop(t, tCar - 0.05);
-  if (cm > 0) out += at({ x: 540, y: 975, s: cm, r: 3 }, labelTag('A CARMAKER', { size: 50, fill: C.navy }));
   // the two job cards; they slide together on "teamed up"
   const join = ramp(t, tUp - 0.15, tUp + 0.2, ease.back);
-  const card = (x, k, head, who, col, glyph) => at({ x, y: 500, s: k, r: (x < 540 ? -4 : 4) * (1 - join) },
-    rect(-200, -150, 400, 300, { r: 24, fill: '#fffdf6' }) + rect(-200, -150, 400, 84, { r: 24, fill: col }) + rect(-200, -90, 400, 24, { fill: col, stroke: 'none' }) + line(-200, -66, 200, -66, { sw: 6 }) +
-    text(who, 0, -92, { size: 58, font: 'marker', fill: who === 'NVIDIA' ? UI.nv : '#fff' }) + text(head, 0, 120, { size: 56, font: 'marker' }) + glyph);
+  // each card: the company's logo on top, what it brings drawn below (no words)
+  const card = (x, k, logo, col, glyph) => at({ x, y: 500, s: k, r: (x < 540 ? -4 : 4) * (1 - join) },
+    rect(-200, -150, 400, 300, { r: 24, fill: '#fffdf6' }) + rect(-200, -150, 400, 96, { r: 24, fill: col }) + rect(-200, -78, 400, 24, { fill: col, stroke: 'none' }) + line(-200, -54, 200, -54, { sw: 6 }) +
+    at({ y: -102 }, logo) + at({ y: 54, s: 1.25 }, glyph));
   const k1 = pop(t, tSw - 0.05), k2 = pop(t, tSen - 0.05);
   const swGlyph = at({ y: 20 }, rect(-90, -40, 180, 90, { r: 10, fill: '#262833', sw: 5 }) + line(-66, -16, 0, -16, { stroke: '#7cc26a', sw: 8 }) + line(-50, 8, 50, 8, { stroke: '#f2c14e', sw: 8 }) + line(-66, 30, 20, 30, { stroke: '#8fb8f0', sw: 8 }));
   const snGlyph = at({ y: 20 }, circle(-40, 0, 34, { fill: '#d6d2c8', sw: 5 }) + circle(-40, 0, 14, { fill: '#5b5a60', sw: 4 }) + path('M10,-30 q24,30 0,60 M36,-48 q38,48 0,96', { stroke: C.orange, sw: 7 }));
-  if (k1 > 0) out += card(lerp(285, 335, join), k1, 'SOFTWARE', 'NVIDIA', '#2a2932', swGlyph);
-  if (k2 > 0) out += card(lerp(795, 745, join), k2, 'SENSORS', 'VALEO', '#3fae6a', snGlyph);
+  if (k1 > 0) out += card(lerp(285, 335, join), k1, nvidiaLogo(52, { ink: '#ffffff' }), '#24232b', swGlyph);
+  if (k2 > 0) out += card(lerp(795, 745, join), k2, valeoLogo(62), '#f1eee4', snGlyph);
   const pl = pop(t, tUp + 0.05);
   if (pl > 0) out += at({ x: 540, y: 520, s: pl }, circle(0, 0, 58, { fill: C.yellow }) + text('+', 0, 30, { size: 96, font: 'marker' })) + at({ x: 540, y: 380, s: popInOut(t, tUp, tUp + 0.6, 0.12), r: t * 80 }, sparkle(40));
   return out;
@@ -154,8 +143,8 @@ export default function (n) {
   const sLeave = n.start('L2') - 0.1, sCopy = n.start('L3') - 0.08, sProj = n.start('L4') - 0.08;
   const a = rel(sLeave), b = rel(sCopy), c = rel(sProj);
   return [
-    { id: 'leave', from: sLeave, sfx: [[a('L2', '2021'), 'pop'], [a('L2', 'left') - 0.4, 'swish', 0.6], [a('L2', 'Nvidia') - 0.2, 'swish', 0.6], [a('L2', 'Germany'), 'pop', 0.8]], render: t => drawLeave(t, a) },
-    { id: 'copy', from: sCopy, sfx: [[b('L3', 'says'), 'stamp', 0.8], [b('L3', 'took'), 'type', 0.7], [b('L3', '27,000'), 'ding']], render: t => drawCopy(t, b) },
-    { id: 'project', from: sProj, sfx: [[c('L4', "carmaker's"), 'pop', 0.6], [c('L4', 'software'), 'pop'], [c('L4', 'sensors'), 'pop'], [c('L4', 'sensors') + 0.3, 'tick', 0.6], [c('L4', 'teamed'), 'ding']], render: t => drawProject(t, c) },
+    { id: 'leave', from: sLeave, sfx: [[a('L2', 'left') - 0.4, 'swish', 0.6], [a('L2', 'Nvidia') - 0.2, 'swish', 0.6], [a('L2', 'Germany'), 'pop', 0.8]], render: t => drawLeave(t, a) },
+    { id: 'copy', from: sCopy, sfx: [[b('L3', 'took'), 'type', 0.7], [b('L3', '27,000'), 'ding']], render: t => drawCopy(t, b) },
+    { id: 'project', from: sProj, sfx: [[c('L4', 'software'), 'pop'], [c('L4', 'sensors'), 'pop'], [c('L4', 'sensors') + 0.3, 'tick', 0.6], [c('L4', 'teamed'), 'ding']], render: t => drawProject(t, c) },
   ];
 }

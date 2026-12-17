@@ -8,7 +8,7 @@ Draft made with the free Kokoro voice (am_michael, speed 1.25). No ElevenLabs cr
 3. One Open Window, One Big Lawsuit (32)
 
 ## Pinned comment (paste in YouTube Studio)
-Before the US case, Valeo had sued Nvidia in Germany and lost: that court found no proof Nvidia had Valeo's trade secrets (Reuters, 2025).
+Before the US case, Valeo took Nvidia to court in Germany, then dropped its claims and was ordered to pay Nvidia's costs. Reuters reported that court found no proof Nvidia had Valeo's trade secrets.
 
 ## Credits
 none (free voice draft)

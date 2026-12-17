@@ -7,6 +7,7 @@ import { bill, MONEY } from '../../../engine/props/money.js';
 import { UI } from '../props/call.js';
 import { CT, panelWall, judgeBench, gavel, soundBlock, scales, juryBox, lawsuit, standFlag } from '../props/court.js';
 import { engineer, judgeDE, judgeUS, lawyer, spokes } from '../cast.js';
+import { nvidiaEye, nvidiaLogo, valeoLogo, deFlag } from '../props/logos.js';
 
 const push = (zoom, fx, fy, ...kids) => zoomAt({ zoom, fx, fy }, ...kids);
 const slam = (t, t0) => keys(t, [[t0 - 0.35, -40], [t0 - 0.05, 30, ease.out], [t0, -30, ease.in], [t0 + 0.25, -20]]);
@@ -26,7 +27,8 @@ function drawCourt(t, w) {
   const BX = 540, BY = 1060;
   const gHand = [150, -280];
   s += at({ x: BX, y: BY - 20, s: 1.35 }, person(judgeDE, { ...idle(t, 6), legs: false, shadow: false, mood: t > tC - 0.1 ? 'angry' : 'neutral', talk: t > tG - 0.2 && t < tC + 0.4 ? talk(t, 6) * 0.6 : 0, armL: 'table', armR: gHand, holdR: at({ s: 0.8 / 1.35 }, gavel({ ang: gA })) }));
-  s += at({ x: BX, y: BY }, judgeBench(780, 300, { plate: 'COURT · STUTTGART' }));
+  s += at({ x: BX, y: BY }, judgeBench(780, 300));
+  s += at({ x: BX + 375, y: BY - 300, sx: -1, sy: 1 }, deFlag({ t, pole: 170, w: 120, h: 78 }));
   s += at({ x: BX + 250, y: BY - 296 }, soundBlock());
   // the engineer, standing in front, head down
   s += at({ x: 175, y: FY - 25, s: 1.15 }, person(engineer, { ...idle(t, 4), face: 0.5, lookY: 0.5, lookX: 0.4, mood: 'sad', armL: 'down', armR: 'down', tilt: 6, sweat: t }));
@@ -34,13 +36,6 @@ function drawCourt(t, w) {
   // impact lines at the gavel
   const hit = popInOut(t, tC, tC + 0.35, 0.06);
   if (hit > 0) out += at({ x: BX + 250, y: BY - 320, s: hit }, rays(0, 0, 60, 150, 10, '#fff6c8', 0, 0.9));
-  // tags: 2023, CONVICTED, the fine
-  const y = pop(t, tY - 0.05);
-  if (y > 0) out += at({ x: 300, y: 380, s: y, r: -5 }, labelTag('2023', { size: 90, fill: C.yellow, color: INK }));
-  const cv = pop(t, tC + 0.02, 0.28);
-  if (cv > 0) out += at({ x: 600, y: 950, s: 1 + (1 - cv) * 0.6, op: cv }, stamp('CONVICTED', { color: C.red, size: 104, rot: -8 }));
-  const fn = pop(t, tC + 0.45);
-  if (fn > 0) out += at({ x: 690, y: 400, s: fn, r: 4 }, labelTag('FINE: €14,400', { size: 58, fill: C.navy }));
   return out;
 }
 
@@ -75,11 +70,6 @@ function drawSue(t, w) {
       out += at({ x, y, r: Math.sin(dt * 4 + i) * 40 + i * 30 }, bill({ w: 120, h: 58, flip: Math.cos(dt * 6 + i), color: [MONEY.bill, MONEY.bill3][i % 2] }));
     }
   }
-  const ca = pop(t, tCa - 0.05);
-  if (ca > 0) out += at({ x: 300, y: 380, s: ca, r: -4 }, labelTag('CALIFORNIA', { size: 66, fill: C.orange }));
-  const vc = pop(t, tCl - 0.05);
-  if (vc > 0) out += at({ x: 470, y: 1010, s: vc, r: -3 }, labelTag('VALEO CLAIMS:', { size: 52, fill: '#3fae6a' }));
-  if (ml > 0) out += at({ x: 600, y: 1110, s: ml, r: -3 }, labelTag('SAVED NVIDIA $MILLIONS', { size: 52, fill: C.red }));
   return out;
 }
 
@@ -89,7 +79,7 @@ function drawDeny(t, w) {
   const z = tween(t, 0, 3.6, 1.0, 1.06, ease.linear);
   let s = bg('#2a2932');
   // press wall with repeated hand-lettered name
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) s += text('NVIDIA', 140 + c * 280 + (r % 2) * 140, 120 + r * 150, { size: 50, font: 'marker', fill: '#3a4a2a' });
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) s += at({ x: 140 + c * 280 + (r % 2) * 140, y: 110 + r * 150, s: 0.62 }, `<g opacity="0.35">${nvidiaEye(100)}</g>`);
   const FY = 1230;
   s += rect(-60, FY, W + 120, H, { fill: '#1d1c24', stroke: 'none' }) + rect(-60, FY - 30, W + 120, 30, { fill: '#76b82a', stroke: 'none', op: 0.6 }) + line(-60, FY, W + 60, FY);
   s += `<ellipse cx="400" cy="700" rx="420" ry="520" fill="#fff6d8" opacity="0.1" filter="url(#glow)"/>`;
@@ -98,21 +88,25 @@ function drawDeny(t, w) {
   s += at({ x: 390, y: FY + 40, s: 1.4 }, person(spokes, { ...idle(t, 8), legs: true, mood: t > tF - 0.1 ? 'determined' : 'neutral', talk: speaking ? talk(t, 8) : 0, face: t > tF - 0.2 ? 0.45 : 0.1, armL: 'table', armR: t > tF - 0.15 ? 'point' : 'forward' }));
   const PX = 390;
   s += at({ x: PX, y: FY }, path('M-150,0 L150,0 L125,-300 L-125,-300 Z', { fill: '#3a3942' }) + rect(-170, -340, 340, 50, { r: 10, fill: '#4b4a55' }) +
-    text('NVIDIA', 0, -150, { size: 58, font: 'marker', fill: UI.nv }) + line(-90, -100, 90, -100, { stroke: UI.nv, sw: 5 }));
+    at({ y: -170 }, nvidiaLogo(46, { ink: '#ffffff' })) + line(-110, -110, 110, -110, { stroke: UI.nv, sw: 5 }));
   for (const [dx, col] of [[-110, C.red], [-70, C.blue], [110, C.yellow]]) s += at({ x: PX + dx, y: FY - 340 }, line(0, 0, -dx * 0.25, -50, { sw: 6 }) + rect(-dx * 0.25 - 16, -86, 32, 44, { r: 14, fill: '#3a3942' }) + rect(-dx * 0.25 - 20, -52, 40, 18, { r: 6, fill: col, sw: 4 }));
   let out = push(z, 470, 760, s);
-  // speech bubble: a paraphrase of Nvidia's position
-  const b = pop(t, tN - 0.15);
-  if (b > 0) out += at({ x: 600, y: 420, s: b }, at({ x: -600, y: -420 }, bubble('We never wanted\nit, never used it.', 600, 430, { size: 78, tx: 450, ty: 640 })));
-  // the badge, stamped FIRED
+  // Nvidia's answer, drawn: a code file with a red "no" sign over it (never wanted, never used)
+  const b = pop(t, tN - 0.1), bu = popInOut(t, tU - 0.05, tU + 0.45, 0.12);
+  if (b > 0) {
+    const doc = rect(-95, -120, 190, 240, { r: 10, fill: '#262833' }) + [[-60, -70, 40, '#7cc26a'], [-60, -30, 110, '#f2c14e'], [-40, 10, 70, '#8fb8f0'], [-60, 50, 90, '#e88a8a'], [-40, 90, 50, '#7cc26a']].map(([x, y, l, c]) => line(x, y, x + l, y, { stroke: c, sw: 12 })).join('');
+    out += at({ x: 790, y: 420, s: b * (1 + bu * 0.1), r: 4 }, doc + circle(0, 0, 150, { stroke: C.red, sw: 26, fill: 'none' }) + line(-106, 106, 106, -106, { stroke: C.red, sw: 26 }));
+  }
+  // his badge appears; on "fired" it drops away
   const bd = pop(t, tU + 0.1);
   if (bd > 0) {
-    out += at({ x: 830, y: 860, s: bd, r: 6 }, line(0, -260, 0, -150, { sw: 6, stroke: UI.nv }) +
-      rect(-130, -160, 260, 330, { r: 22, fill: '#fffdf6' }) + rect(-130, -160, 260, 70, { r: 22, fill: '#2a2932' }) + rect(-130, -110, 260, 20, { fill: '#2a2932', stroke: 'none' }) +
-      text('NVIDIA', 0, -110, { size: 40, font: 'marker', fill: UI.nv }) + circle(0, -10, 58, { fill: '#bdb8ae' }) + circle(0, -24, 24, { fill: '#8d8a86', stroke: 'none' }) + path('M-38,34 q38,-40 76,0', { fill: '#8d8a86', stroke: 'none' }) +
-      text('ENGINEER', 0, 110, { size: 42, font: 'print', weight: 700 }));
-    const fd = pop(t, tF + 0.02, 0.26);
-    if (fd > 0) out += at({ x: 830, y: 900, s: 1 + (1 - fd) * 0.7, op: fd }, stamp('FIRED', { color: C.red, size: 120, rot: -12 }));
+    // on "fired" the lanyard snaps and the badge drops out of the frame
+    const tf = tF + 0.02, fall = t > tf ? (t - tf) : 0, dy = 1900 * fall * fall, dr = fall * 260;
+    const cord = t < tf ? line(0, -260, 0, -150, { sw: 6, stroke: UI.nv }) : '';
+    out += cord ? at({ x: 830, y: 860, s: bd, r: 6 }, cord) : at({ x: 830, y: 600, s: bd }, line(0, 0, 0, Math.max(0, 70 - fall * 300), { sw: 6, stroke: UI.nv }));
+    out += at({ x: 830 + fall * 120, y: 860 + dy, s: bd, r: 6 + dr },
+      rect(-130, -160, 260, 330, { r: 22, fill: '#fffdf6' }) + rect(-130, -160, 260, 76, { r: 22, fill: '#24232b' }) + rect(-130, -108, 260, 24, { fill: '#24232b', stroke: 'none' }) +
+      at({ y: -116 }, nvidiaLogo(30, { ink: '#ffffff' })) + circle(0, 10, 62, { fill: '#bdb8ae' }) + circle(0, -6, 26, { fill: '#8d8a86', stroke: 'none' }) + path('M-40,54 q40,-44 80,0', { fill: '#8d8a86', stroke: 'none' }) + line(-80, 120, 80, 120, { sw: 8, op: 0.3 }));
   }
   return out;
 }
@@ -133,11 +127,8 @@ function drawJury(t, w) {
   s += at({ x: 0, y: FY - 10 }, juryBox(560, { n: 6, rows: 2 }));
   const jp = tJ - 0.1;
   s += at({ x: 790, y: 1010 - 10, s: 1.3 }, person(judgeUS, { ...idle(t, 9), legs: false, shadow: false, face: t > tJu - 0.3 ? -0.5 : 0, lookX: t > tJu - 0.3 ? -0.8 : 0, mood: 'determined', talk: t > jp && t < tJu + 0.5 ? talk(t, 9) * 0.7 : 0, armL: t > tJu - 0.2 ? 'point' : 'table', armR: 'table' }));
-  s += at({ x: 790, y: 1010 }, judgeBench(520, 290, { plate: 'U.S. COURT' }));
+  s += at({ x: 790, y: 1010 }, judgeBench(520, 290));
   let out = push(z, 540, 820, s);
-  if (spot > 0) out += at({ x: 290, y: 560, s: pop(t, tJu - 0.05) }, labelTag('JURY', { size: 92, fill: C.yellow, color: INK, rot: -4 }));
-  const y = pop(t, tY - 0.05);
-  if (y > 0) out += at({ x: 690, y: 380, s: y, r: 4 }, labelTag('2025', { size: 90, fill: C.yellow, color: INK }));
   return out;
 }
 
@@ -149,7 +140,7 @@ function drawSettle(t, w) {
   for (let i = 0; i < 9; i++) s += flat(`M${-40 + i * 140},-100 h70 V1200 h-70 Z`, 'rgba(255,255,255,0.15)');
   // calendar: January 2026, TRIAL circled, then crossed out
   const cx = 540, cyy = 470;
-  s += at({ x: cx, y: cyy }, wallCalendar({ w: 360, h: 330, header: 'JAN 2026', big: 'TRIAL', color: C.navy, bigSize: 84 }));
+  s += at({ x: cx, y: cyy }, wallCalendar({ w: 360, h: 330, header: '', big: 'TRIAL', color: C.navy, bigSize: 84 }));
   const ring = ramp(t, tT - 0.1, tT + 0.3);
   if (ring > 0) s += `<ellipse cx="${cx}" cy="${cyy + 15}" rx="150" ry="62" fill="none" stroke="${C.red}" stroke-width="9" stroke-dasharray="700" stroke-dashoffset="${(700 * (1 - ring)).toFixed(0)}"/>`;
   const x1 = ramp(t, tS - 0.05, tS + 0.15), x2 = ramp(t, tS + 0.1, tS + 0.3);
@@ -161,21 +152,21 @@ function drawSettle(t, w) {
   const sign = t > tS - 0.2 && t < tX - 0.1, shh = t > tX - 0.1;
   s += at({ x: 190, y: DY + 110, s: 1.3 }, person(lawyer, { ...idle(t, 7), legs: false, shadow: false, face: 0.35, lookX: 0.4, lookY: sign ? 0.6 : 0, mood: shh ? 'smug' : 'neutral', armL: 'table', armR: shh ? 'face' : sign ? [170, -170] : 'table' }));
   s += at({ x: 890, y: DY + 110, s: 1.3 }, person(spokes, { ...idle(t, 8), legs: false, shadow: false, face: -0.35, lookX: -0.4, lookY: sign ? 0.6 : 0, mood: shh ? 'smug' : 'neutral', armR: 'table', armL: shh ? 'face' : sign ? [-170, -170] : 'table' }));
-  s += at({ x: 190, y: 620 }, nameTag('VALEO', 0, 0, { size: 52 })) + at({ x: 890, y: 620 }, nameTag('NVIDIA', 0, 0, { size: 52 }));
   // envelope on the table: closes on "settled", SECRET stamp on "Secret"
   const close = ramp(t, tS, tS + 0.35, ease.out);
   const EX = 540, EY = 1000;
   let env = rect(-210, -130, 420, 260, { r: 10, fill: '#e8d6a8' }) + path('M-210,130 L0,10 L210,130', { sw: 5, op: 0.5 });
   env += close < 1 ? at({ y: -130, sy: lerp(-1, 1, close) }, path('M-210,0 L0,130 L210,0 Z', { fill: '#dcc792' })) : path('M-210,-130 L0,0 L210,-130 Z', { fill: '#dcc792' });
   if (close < 0.5) env += at({ y: -150 - (1 - close) * 60 }, rect(-170, -120, 340, 160, { r: 6, fill: '#fffdf6' }) + text('SETTLEMENT', 0, -50, { size: 44, font: 'marker' }) + line(-130, -10, 130, -10, { sw: 4, op: 0.4 }));
-  if (close >= 0.5) env += text('SETTLEMENT', 0, 90, { size: 40, font: 'marker', fill: '#6e4a32' });
   if (close >= 1) env += circle(0, 0, 34, { fill: C.redDark }) + circle(0, 0, 20, { stroke: '#f0a090', sw: 4 });
   s += at({ x: EX, y: EY, r: -2 }, env);
+  const tent = (logo) => path('M-120,0 L-100,-110 L100,-110 L120,0 Z', { fill: '#fbf8f0' }) + at({ y: -55 }, logo);
+  s += at({ x: 190, y: DY - 10 }, tent(valeoLogo(56))) + at({ x: 890, y: DY - 10 }, tent(nvidiaLogo(36)));
   let out = at({ x: sk * 0.5, y: sk }, push(z, 540, 800, s));
   const sx = pop(t, tX + 0.02, 0.26);
-  if (sx > 0) out += at({ x: EX, y: EY - 10, s: 1 + (1 - sx) * 0.7, op: sx }, stamp('SECRET', { color: C.red, size: 140, rot: -10 }));
-  const wk = pop(t, tW - 0.05);
-  if (wk > 0 && t < tS) out += at({ x: 200, y: 480, s: wk, r: -6 }, labelTag('WEEKS TO GO', { size: 38, fill: C.navy }));
+  // "Secret": a padlock drops onto the sealed envelope
+  if (sx > 0) out += at({ x: EX, y: EY + 30 - (1 - sx) * 160, s: 1.1, r: -4 }, path('M-50,-40 V-80 A50,50 0 0 1 50,-80 V-40', { stroke: '#8d8a86', sw: 22, fill: 'none' }) + path('M-50,-40 V-80 A50,50 0 0 1 50,-80 V-40', { stroke: INK, sw: 6, fill: 'none' }) +
+    rect(-78, -46, 156, 124, { r: 16, fill: '#e2b33c' }) + circle(0, 4, 15, { fill: INK, stroke: 'none' }) + rect(-6, 6, 12, 34, { fill: INK, stroke: 'none', r: 4 }));
   return out;
 }
 
@@ -184,10 +175,10 @@ export default function (n) {
   const sC = n.start('L8') - 0.08, sS = n.start('L9') - 0.08, sD = n.start('L10') - 0.08, sJ = n.start('L11') - 0.08, sT = n.word('L11', 'Weeks') - 0.12;
   const a = rel(sC), b = rel(sS), c = rel(sD), d = rel(sJ), e = rel(sT);
   return [
-    { id: 'court', from: sC, sfx: [[a('L8', '2023'), 'pop'], [a('L8', 'convicted'), 'thud'], [a('L8', 'convicted') + 0.02, 'stamp', 0.8], [a('L8', 'convicted') + 0.45, 'pop', 0.6]], render: t => drawCourt(t, a) },
-    { id: 'sue', from: sS, sfx: [[b('L9', 'sued') - 0.3, 'whoosh'], [b('L9', 'sued'), 'thud'], [b('L9', 'California'), 'pop', 0.7], [b('L9', 'claiming'), 'pop', 0.6], [b('L9', 'millions'), 'cash']], render: t => drawSue(t, b) },
-    { id: 'deny', from: sD, sfx: [[c('L10', 'never') - 0.15, 'pop', 0.7], [c('L10', 'used') + 0.1, 'whoosh', 0.5], [c('L10', 'fired'), 'stamp']], render: t => drawDeny(t, c) },
-    { id: 'jury', from: sJ, sfx: [[d('L11', '2025'), 'pop'], [d('L11', 'jury'), 'ding', 0.8]], render: t => drawJury(t, d) },
-    { id: 'settle', from: sT, sfx: [[e('L11', 'trial'), 'scribble', 0.6], [e('L11', 'settled'), 'swish'], [e('L11', 'Secret'), 'stamp']], render: t => drawSettle(t, e) },
+    { id: 'court', from: sC, sfx: [[a('L8', 'convicted'), 'thud']], render: t => drawCourt(t, a) },
+    { id: 'sue', from: sS, sfx: [[b('L9', 'sued') - 0.3, 'whoosh'], [b('L9', 'sued'), 'thud'], [b('L9', 'millions'), 'cash']], render: t => drawSue(t, b) },
+    { id: 'deny', from: sD, sfx: [[c('L10', 'never') - 0.15, 'pop', 0.7], [c('L10', 'used') + 0.1, 'whoosh', 0.5], [c('L10', 'fired'), 'swish']], render: t => drawDeny(t, c) },
+    { id: 'jury', from: sJ, sfx: [[d('L11', 'jury'), 'ding', 0.8]], render: t => drawJury(t, d) },
+    { id: 'settle', from: sT, sfx: [[e('L11', 'trial'), 'scribble', 0.6], [e('L11', 'settled'), 'swish'], [e('L11', 'Secret'), 'thud', 0.8]], render: t => drawSettle(t, e) },
   ];
 }

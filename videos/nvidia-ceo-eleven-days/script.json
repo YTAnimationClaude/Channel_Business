@@ -1,0 +1,21 @@
+{
+ "title": "Nvidia Said No. Then Trump Stepped In",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  { "id": "L1", "text": "Nvidia's board accepted its own *co-founder's* *resignation.*", "say": "In-vidia's board accepted its own co-founder's resignation.", "gap": 0.24 },
+  { "id": "L2", "text": "Jensen Huang had run Nvidia for *33 years.*", "say": "Jensen Huang had run In-vidia for thirty-three years.", "gap": 0.18 },
+  { "id": "L3", "text": "But reports said U.S. officials suspected a businesswoman of working for *Chinese intelligence.*", "say": "But reports said U-S officials suspected a businesswoman of working for Chinese intelligence.", "gap": 0.14 },
+  { "id": "L4", "text": "China called that *groundless.*", "gap": 0.16 },
+  { "id": "L5", "text": "Huang admitted a *relationship* with her, and *apologised* to his staff.", "gap": 0.2 },
+  { "id": "L6", "text": "Three days later, he *resigned.* His finance chief became *interim* CEO.", "say": "Three days later, he resigned. His finance chief became interim C-E-O.", "gap": 0.2 },
+  { "id": "L7", "text": "The shares *fell.* The new chair said they did *not* intend to bring him back.", "gap": 0.22 },
+  { "id": "L8", "text": "Then President *Trump* publicly urged the board to *rehire* him.", "gap": 0.12 },
+  { "id": "L9", "text": "He reportedly joined the board's *Sunday* call himself.", "gap": 0.24 },
+  { "id": "L10", "text": "*Eleven days* after he left, the board voted *unanimously* to bring him back.", "gap": 0.18 },
+  { "id": "L11", "text": "The next day, the stock jumped *31 percent*, adding about *$950 billion.*", "say": "The next day, the stock jumped thirty-one percent, adding about nine hundred fifty billion dollars.", "gap": 0.2 },
+  { "id": "L12", "text": "Trump later claimed he'd *stopped* a market *collapse.*", "gap": 0.24 },
+  { "id": "L13", "text": "But weeks later, the stock was *lower* than before he came back.", "gap": 0.3 },
+  { "id": "L14", "text": "It all began the day...", "gap": 0.0 }
+ ]
+}

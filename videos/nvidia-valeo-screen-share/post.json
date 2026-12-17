@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "publish_at": "2026-12-18 11:00",
+  "youtube": {
+    "title": "Nvidia's Worst Screen Share",
+    "description": "In 2022 an engineer at Nvidia shared his screen on a joint video call, and the car-parts maker Valeo saw its own code, its file path reading ValeoDocs.\n\n#shorts #business #nvidia #valeo",
+    "tags": [
+      "nvidia",
+      "valeo",
+      "business",
+      "trade secrets",
+      "screen share",
+      "shorts"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "synthetic_media": false,
+    "thumbnail": "thumbnail.jpg"
+  }
+}

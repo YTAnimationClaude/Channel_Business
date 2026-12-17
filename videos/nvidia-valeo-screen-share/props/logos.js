@@ -6,27 +6,28 @@ import { INK, path, rect, ellipse, circle, line, text, at } from '../../../engin
 export const NV_GREEN = '#76b900';
 export const VALEO_GREEN = '#82d000';
 
-// Nvidia's eye: a green block with a white almond "eye" on its left side and a green spiral inside it.
-// s = height of the mark (width is about 1.3 s). Origin = centre.
+// Nvidia's eye: a green block whose left part holds a white almond "eye" with a green spiral; the eye's outer
+// edge reaches out past the block on the left. s = height of the mark (width 1.4 s). Origin = centre.
 export function nvidiaEye(s = 100, { outline = true } = {}) {
   const k = s / 100, sw = outline ? Math.max(2.5, 4 * k) : 0, o = outline ? { sw } : { stroke: 'none' };
-  // the green block (right two thirds)
-  let g = rect(-20 * k, -50 * k, 86 * k, 100 * k, { fill: NV_GREEN, ...o });
-  // the eye: green outer almond reaching out to the left, a big white lens inside
-  g += path(`M${-70 * k},${0} C${-50 * k},${-40 * k} ${-4 * k},${-54 * k} ${46 * k},${-40 * k} L${46 * k},${40 * k} C${-4 * k},${54 * k} ${-50 * k},${40 * k} ${-70 * k},${0} Z`, { fill: NV_GREEN, ...o });
-  g += path(`M${-57 * k},${0} C${-40 * k},${-30 * k} ${-4 * k},${-42 * k} ${34 * k},${-32 * k} L${34 * k},${32 * k} C${-4 * k},${42 * k} ${-40 * k},${30 * k} ${-57 * k},${0} Z`, { fill: '#ffffff', stroke: 'none' });
-  // the spiral: a thick green swirl from the top right round the left into a green core
-  g += path(`M${30 * k},${-20 * k} C${0},${-30 * k} ${-38 * k},${-20 * k} ${-38 * k},${2 * k} C${-38 * k},${24 * k} ${-4 * k},${28 * k} ${14 * k},${14 * k}`, { stroke: NV_GREEN, sw: 11 * k, fill: 'none' });
-  g += path(`M${-20 * k},${2 * k} C${-14 * k},${-12 * k} ${8 * k},${-14 * k} ${20 * k},${-6 * k} L${20 * k},${8 * k} C${6 * k},${14 * k} ${-14 * k},${14 * k} ${-20 * k},${2 * k} Z`, { fill: NV_GREEN, stroke: 'none' });
+  // the solid green block: right part of the mark
+  let g = rect(-30 * k, -50 * k, 100 * k, 100 * k, { fill: NV_GREEN, ...o });
+  // the eye's outer edge: a green almond reaching out to the left
+  g += path(`M${-70 * k},${0} C${-50 * k},${-34 * k} ${-14 * k},${-46 * k} ${24 * k},${-38 * k} L${24 * k},${38 * k} C${-14 * k},${46 * k} ${-50 * k},${34 * k} ${-70 * k},${0} Z`, { fill: NV_GREEN, ...o });
+  // the white lens: a thinner band inside it
+  g += path(`M${-58 * k},${0} C${-42 * k},${-22 * k} ${-12 * k},${-30 * k} ${16 * k},${-24 * k} L${16 * k},${24 * k} C${-12 * k},${30 * k} ${-42 * k},${22 * k} ${-58 * k},${0} Z`, { fill: '#ffffff', stroke: 'none' });
+  // the spiral: a green swirl from the top right round the left, and a green core
+  g += path(`M${12 * k},${-15 * k} C${-10 * k},${-21 * k} ${-36 * k},${-12 * k} ${-36 * k},${1 * k} C${-36 * k},${15 * k} ${-10 * k},${18 * k} ${4 * k},${9 * k}`, { stroke: NV_GREEN, sw: 8 * k, fill: 'none' });
+  g += path(`M${-20 * k},${1 * k} C${-14 * k},${-8 * k} ${2 * k},${-10 * k} ${12 * k},${-4 * k} L${12 * k},${6 * k} C${2 * k},${10 * k} ${-14 * k},${9 * k} ${-20 * k},${1 * k} Z`, { fill: NV_GREEN, stroke: 'none' });
   return g;
 }
 
-// The full Nvidia logo: eye + NVIDIA wordmark. h = height of the eye. Origin = centre of the whole lockup.
-// ink = wordmark colour (dark on light backgrounds, white on dark ones).
+// The full Nvidia logo: eye + NVIDIA wordmark with a clear gap, about 4.1 h wide. h = height of the eye.
+// Origin = centre of the whole lockup. ink = wordmark colour (dark on light backgrounds, white on dark ones).
 export function nvidiaLogo(h = 80, { ink = INK, word = true } = {}) {
   if (!word) return nvidiaEye(h);
-  const ww = h * 2.55;
-  return at({ x: -ww / 2 + h * 0.2 }, nvidiaEye(h)) + text('NVIDIA', h * 0.66 - ww / 2 + h * 1.27, h * 0.27, { size: h * 0.74, font: 'caption', weight: 700, fill: ink, ls: h * 0.03 });
+  const x0 = -2.05 * h;
+  return at({ x: x0 + 0.7 * h }, nvidiaEye(h)) + text('NVIDIA', x0 + 1.4 * h + 0.24 * h, h * 0.27, { size: h * 0.74, font: 'caption', weight: 700, fill: ink, ls: h * 0.03, anchor: 'start' });
 }
 
 // A dark Nvidia sign plate (over a door, on a wall). Origin = centre.

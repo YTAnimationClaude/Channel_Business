@@ -82,7 +82,7 @@ function drawShare(t, w) {
   s += poly([[700, 390], [700, 300], [760, 250], [820, 300], [820, 390]], { fill: '#d9603b', sw: 5 }) + poly([[830, 390], [830, 280], [900, 230], [970, 280], [970, 390]], { fill: '#c98f62', sw: 5 }) + rect(985, 260, 70, 130, { fill: '#e3ded2', sw: 5 });
   s += line(880, 90, 880, 390, { sw: 6 }) + line(700, 240, 1060, 240, { sw: 6 }) + rect(686, 384, 388, 22, { fill: C.grey1, r: 6 });
   // Nvidia sign on the wall
-  s += at({ x: 960, y: 520, r: 2 }, nvidiaSign({ w: 300, h: 100 }));
+  s += at({ x: 800, y: 520, r: 2 }, nvidiaSign({ w: 320, h: 100 }));
   // a wall clock
   s += at({ x: 160, y: 430, s: 0.8 }, wallClock(t * 6, { r: 100 }));
   // desk

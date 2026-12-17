@@ -157,7 +157,7 @@ function drawSettle(t, w) {
   const EX = 540, EY = 1000;
   let env = rect(-210, -130, 420, 260, { r: 10, fill: '#e8d6a8' }) + path('M-210,130 L0,10 L210,130', { sw: 5, op: 0.5 });
   env += close < 1 ? at({ y: -130, sy: lerp(-1, 1, close) }, path('M-210,0 L0,130 L210,0 Z', { fill: '#dcc792' })) : path('M-210,-130 L0,0 L210,-130 Z', { fill: '#dcc792' });
-  if (close < 0.5) env += at({ y: -150 - (1 - close) * 60 }, rect(-170, -120, 340, 160, { r: 6, fill: '#fffdf6' }) + text('SETTLEMENT', 0, -50, { size: 44, font: 'marker' }) + line(-130, -10, 130, -10, { sw: 4, op: 0.4 }));
+  if (close < 0.5) env += at({ y: -150 - (1 - close) * 60 }, rect(-170, -120, 340, 160, { r: 6, fill: '#fffdf6' }) + [-60, -30, 0].map(y => line(-130, y, 130, y, { sw: 4, op: 0.4 })).join(''));
   if (close >= 1) env += circle(0, 0, 34, { fill: C.redDark }) + circle(0, 0, 20, { stroke: '#f0a090', sw: 4 });
   s += at({ x: EX, y: EY, r: -2 }, env);
   const tent = (logo) => path('M-120,0 L-100,-110 L100,-110 L120,0 Z', { fill: '#fbf8f0' }) + at({ y: -55 }, logo);

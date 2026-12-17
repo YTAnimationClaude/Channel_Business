@@ -6,7 +6,8 @@ description: Work with this channel's Idea Board (the page where the owner keeps
 # Idea Board
 
 Read `ideas/IDEA_BOARD.md` first (board link, fields, status rules, what fits the channel, hooks). Production is
-automatic: the jobs and the queue are in `ideas/AUTOMATION.md`, the dispatcher in `ideas/DISPATCHER.md`. Load the
+automatic: the jobs, the queue and the daily `round` that starts them are in `ideas/AUTOMATION.md`; how the round
+is started is in `ideas/DISPATCHER.md`. Load the
 database tool with ToolSearch `select:ArtifactData`; every call takes the board's `url`.
 
 ## Job 1: add ideas
@@ -31,8 +32,9 @@ the owner asks for that explicitly.
    <now>, updated: <now>}`, removing `worker`, `worker_started`, `progress`, `error`; then `set`
    `jobs/job-build-slug-<slug>` = `{title: "Sketchy Business · build <slug>", line: "job=build slug=<slug>",
    status: "queued", requested: <now>}` (read it first and pass its `version` if it exists).
-3. Tell the owner: the dispatcher starts one worker per job at its next round (every 30 minutes; hourly from 02:00 to 12:00 CET), and each draft arrives
-   under Approve voice.
+3. Tell the owner: the next daily round (09:13 CET; since 2026-12-17 there is no dispatcher) starts one worker per
+   job, and each draft arrives under Approve voice (under autopilot it goes on to YouTube by itself). To start one
+   at once, this chat session can start it as the round's step 6 does (`ideas/AUTOMATION.md`), if the owner asks.
 4. If an idea turns out wrong (the fact does not hold): put the reason in `error`, set it back to `kept` with
    `job` removed. Never drop it yourself.
 

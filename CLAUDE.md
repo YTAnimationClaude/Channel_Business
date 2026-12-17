@@ -15,16 +15,25 @@ and written down in this repository as they go.
 3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always.
 4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh. The
    one exception, approved by the owner on 2026-12-07 ("same as the others"): the board page is the owner's
-   shared Idea Board page and the board is served by the shared dispatcher in `Giuse002/Shorts_History`.
+   shared Idea Board page, and the board's daily round is started by the owner's shared scheduled tasks
+   (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`; until 2026-12-17 the shared dispatcher).
 5. Keys and tokens are never written into files, commits or chat.
 
 **Autopilot (owner, 2026-12-17, in chat):** the channel posts by itself, three videos a day, 8 hours apart, with no
 taps from the owner, and reviews its own numbers every 3 days with "full changing powers". While
 `autopilot.enabled` is `true` in `channel.json`: rule 1 and 2, the pilot's approval stands in for the Approve voice
 tap (exactly one ElevenLabs take per video, nothing else; free Kokoro when credits run low); "do not publish"
-below, the pilot's approval stands in for Approve & publish, only after the gate; all automatic sessions run on
-Opus 5.5 at high effort. The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot",
-`auto` and `review`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
+below, the pilot's approval stands in for Approve & publish, only after the gate. **Daily round and learner
+(owner, 2026-12-17: "remove dispatchers completely ... replace hourly dispatchers with once a day round", "dont
+make them run every day on the same session otherwise they read too much cache every time", "Everyone should have
+a learner that every 3 days learns from feedback, also for the agents"):** a fresh `round` session at 09:13 CET
+each day starts the work (it replaced the hourly dispatcher, the three-times-a-day pilot and the daily check), a
+build session carries its video through the gate and the one take to YouTube in the same session, and `learn`
+every 3 days learns from the owner's feedback and the numbers with **full power** (owner, 2026-12-17: "the learner should change anything at any tume so all the videos ideas also if that is the case that its decided by it whatever they want full power"): at any time it may change anything about future videos and the board, every rule in this file included (the standing rules too), every agent's instructions, the posting times and videos per day, the round's and autopilot's numbers, and the ideas themselves (re-rank, rewrite, keep, drop with a written reason, add). Its only limits are the safety floor in `ideas/AUTOMATION.md`, `learn`, "Full power": no keys or tokens anywhere; never `published.json`, `publish/` or `.github/`; never a video already published or scheduled on YouTube; never more than one ElevenLabs take per video and no other credit use; nothing against YouTube's policies (no hook the video does not back up, nothing unproven about a real person or company stated as fact). Every
+session that makes, voices, publishes, learns or researches runs on Opus 5.5 at high effort; only the round, which
+starts sessions and settles cards by plain rules, runs on Sonnet 5.5 at medium effort (the owner's shared round
+contract). The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot", `round` and
+`learn`. What it has changed and why: "Learned from the numbers" below and `ideas/PERFORMANCE.md`.
 
 ## What this repository is (decided 2026-12-06)
 
@@ -45,8 +54,8 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 | `docs/SCENE-BRIEF.md` | the brief handed to anyone (subagent) who builds shots |
 | `docs/research/` | the research behind the rules |
 | `ideas/IDEA_BOARD.md` | the Idea Board: link, idea fields, what fits the channel, hooks |
-| `ideas/AUTOMATION.md` | the automatic jobs the board starts (build, revise, voice, publish, learn, refill, check) |
-| `ideas/DISPATCHER.md` | how queued jobs become worker sessions |
+| `ideas/AUTOMATION.md` | the automatic jobs (build, revise, voice, publish, learn, refill) and the daily `round` that starts them |
+| `ideas/DISPATCHER.md` | how the daily round is started (no dispatcher since 2026-12-17) |
 | `ideas/PERFORMANCE.md` | the channel's numbers at every review and what was changed because of them |
 | `publish/README.md` | the YouTube publishing hub and its one-time setup |
 
@@ -68,8 +77,9 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 - Videos started from the Idea Board follow `ideas/AUTOMATION.md`: folder `videos/<slug>/` (the idea's slug, no
   number), branch `short-<slug>`, new props in `videos/<slug>/props/`, delivery on the board.
 - Do not publish, schedule or post anything. Deliver the MP4 to the owner in the session. The one path to
-  YouTube is the board's `publish` job, which runs only after the owner's own Approve & publish tap on that
-  video (the owner asked on 2026-12-06 for every feature of the other boards, publishing included).
+  YouTube is the board's `publish` steps (`ideas/AUTOMATION.md`), which run only after the owner's own Approve &
+  publish tap on that video (the owner asked on 2026-12-06 for every feature of the other boards, publishing
+  included; under autopilot, the pilot's approval after the gate).
 - Commit to `main` and push when a video or a pipeline change is finished. `build/`, `.venv/` and `models/`
   stay out of git; the final MP4 goes in `videos/NNN-slug/` if it is under 95 MB.
 
@@ -83,24 +93,26 @@ on the artifact). What the owner decided for it:
   automatic new ideas.
 - **Same as the other channels (owner, 2026-12-07: "same as the others"):** the board page is the owner's shared
   Idea Board page (copied from the other channels, set up for this board in its `BOARD` line), and the board is
-  served by the owner's **shared "Idea Board dispatcher"** (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`,
-  BOARDS key `sketchybusiness`), like the other channels. The board keeps its two reviews: Approve voice, then
-  Final check. The channel's own launcher and scheduled task were retired the same day.
+  served like the other channels: since 2026-12-17 by a **daily round** (09:13 CET, `ideas/AUTOMATION.md`, `round`;
+  owner: "replace hourly dispatchers with once a day round"), started by the owner's shared scheduled tasks
+  (`ideas/DISPATCHER.md` of `Giuse002/Shorts_History`, key `sketchybusiness`); from 2026-12-07 to 2026-12-17 by the
+  shared hourly "Idea Board dispatcher". The board keeps its two reviews: Approve voice, then Final check (both
+  passed by the pilot under autopilot). The channel's own launcher and scheduled task were retired on 2026-12-07.
 - Board builds run on Opus 5.5 at high effort if they reach the quality of video 001; if they do not, the owner
-  decides whether to switch them to Fable 5.2 (the shared dispatcher starts every board's workers on one fixed
-  model, so that would need a per-board rule added to its prompt in `Giuse002/Shorts_History`).
+  decides whether to switch them to Fable 5.2 (the round starts every worker on Opus 5.5 high, `round` step 6 in
+  `ideas/AUTOMATION.md`, so that would be a change there).
 - Decided: (a) **the owner's Approve voice tap is the yes for exactly one ElevenLabs take of that video**
   (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`); any other ElevenLabs use still needs a
   yes in chat (standing rule 2). (b) 2026-12-06: the channel's ElevenLabs voice is **Will** (`eleven.voice_id` in
   `channel.json`), chosen by the owner from the account's free samples. (c) 2026-12-06: the YouTube channel is
-  `UCM3EHLarim54A89t2Qwi8Nw` (`publish/config.json`); its keys are this repository's GitHub secrets. Open: (d)
-  posting times (`slots` in `channel.json` are the other channels' 03:00, 11:00, 19:00 Central European time;
-  the setup session asked the owner whether to keep them).
+  `UCM3EHLarim54A89t2Qwi8Nw` (`publish/config.json`); its keys are this repository's GitHub secrets. (d) 2026-12-17:
+  posting times are **3 videos a day, 8 hours apart**, at 03:00, 11:00 and 19:00 Central European time (`slots`
+  and `autopilot.per_day` in `channel.json`; owner: "posting 3 vidoes a day … 8 hours apart").
 - **One video per slot, always (owner, 2026-12-08: "every channel to occupy the slots, always 1 slot per video"):** every slot holds exactly one video and every video takes exactly one slot. The publishing hub refuses to upload a second video on a slot another video holds (`youtube.slot_conflict` in its `published.json`); give that video the next free slot. A video held by YouTube's daily upload limit keeps its slot (the hub tries again every 2 hours, earliest slot first) and is held for the next free slot if its slot passes, never released late in a burst.
 
 ## Learned from the numbers
 
-Written by the pilot's `review` every 3 days (`ideas/AUTOMATION.md`); every build reads it. One dated line per
+Written by the `learn` job every 3 days (`ideas/AUTOMATION.md`; until 2026-12-17 the pilot's `review`); every build reads it. One dated line per
 change: what changed, the numbers behind it, when it is judged again.
 
 - 2026-12-17 (first review, 5 videos, public numbers only): **titles name the famous company and the famous rival or
@@ -161,7 +173,7 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   biggest true number or the most extreme true act, the famous name first, stated as a clash or a reversal
   ("X fired its founder. Eleven days later it begged him back."). True wording always; shock comes from the
   fact, never from exaggeration. `ideas/IDEA_BOARD.md` (Hooks) and `ideas/AUTOMATION.md` (refill).
-- **Company logos in the picture (2026-12-08, anthropic-claude-held-back: "add the anthropic and open ai logos wherever you see fit"):** this replaces the first brief's "no real logos". The story's companies show their real logos, redrawn by hand in `INK` outline in `videos/<slug>/props/logos.js`, where they tell whose place or product it is (the company's building or shop sign, the badge on its product, a plaque on its office wall), about one per company per shot, never as the channel's branding or implying endorsement. The first frame shows the main company's logo when it fits. **Logos look like the real mark (2026-12-12: "make the nike logo look like the real thing and put it on the shoes too"):** true silhouette, proportions and colour, checked side by side with the real mark at phone size, and the company's products carry it where the real ones do (the swoosh on the shoes), not only the sign. `docs/STYLE.md`, Lettering.
+- **Company logos in the picture (2026-12-08, anthropic-claude-held-back: "add the anthropic and open ai logos wherever you see fit"):** this replaces the first brief's "no real logos". The story's companies show their real logos, redrawn by hand in `INK` outline in `videos/<slug>/props/logos.js`, where they tell whose place or product it is (the company's building or shop sign, the badge on its product, a plaque on its office wall), about one per company per shot, never as the channel's branding or implying endorsement. The first frame shows the main company's logo when it fits. **Logos look like the real mark (2026-12-12: "make the nike logo look like the real thing and put it on the shoes too"):** true silhouette, proportions and colour, checked side by side with the real mark at phone size, and the company's products carry it where the real ones do (the swoosh on the shoes, placed and turned as on the real product), not only the sign. An idea card's older caution against drawing the real logo no longer applies (nike-35-dollar-swoosh, 2026-12-17). `docs/STYLE.md`, Lettering.
 - **Lettering sits fully on its band, sign or screen (2026-12-08, samsung-phone-bonfire: "the writing on the headbands at 0:25 is
   not fully on the headband"):** centred inside the shape with a margin, clipped to it, checked at full size in every pose.
   `docs/STYLE.md`, Lettering.

@@ -67,6 +67,11 @@ letterbox a 16:9 picture into the vertical frame. Check with `--guides` (see `do
   real mark, not a loose guess (the swoosh's thick rounded heel tapering to a sharp upturned tip). Compare it side by
   side with the real one at phone size before the draft is finished. And the company's own products carry it where
   the real ones do (the swoosh on the side of the shoe, the badge on the car's grille), not only the sign or the box.
+  Placed the way the real product wears it: on a shoe seen with its toe to the right the swoosh is mirrored (hook at
+  the toe, blade sweeping back to the heel), sized to sit inside the side panel. In a story about how a logo was made,
+  the drafts already have the real silhouette (in pencil), and the finished filled mark takes over once it is the
+  company's logo; only things made before it existed stay blank. An idea card's old caution "do not draw the real
+  logo" (written before 2026-12-08) is outdated by this rule (nike-35-dollar-swoosh revise, 2026-12-17).
 - **Little text in the picture** (the owner, 2026-12-06: "remove extra unnecessary text" such as "FOR CHINA",
   "OCT 2023", "TOO LATE"). The captions already carry every spoken word, so the picture does not repeat them: no
   date tags, no name or place tags with arrows, no floating labels or stamps that echo the caption. Show years,

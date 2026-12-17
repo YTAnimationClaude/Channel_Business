@@ -6,7 +6,7 @@
   "eleven": {
     "voice_id": "bIHbv24MWmeRgasZH58o",
     "voice_name": "Will",
-    "tap_is_consent": false,
+    "tap_is_consent": true,
     "model": "eleven_v4",
     "max_seconds": 53,
     "max_tempo": 1.12
@@ -16,5 +16,17 @@
     "11:00",
     "19:00"
   ],
-  "timezone": "Europe/Berlin"
+  "timezone": "Europe/Berlin",
+  "autopilot": {
+    "enabled": true,
+    "since": "2026-12-17",
+    "per_day": 3,
+    "buffer_slots": 6,
+    "max_builds_per_run": 4,
+    "eligible_rank_below": 1,
+    "refill_when_eligible_at_most": 15,
+    "review_every_days": 3,
+    "voice": "eleven",
+    "min_credits_left": 3000
+  }
 }

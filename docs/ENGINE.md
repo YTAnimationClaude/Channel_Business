@@ -65,10 +65,19 @@ export default ({ script, timings }) => {
   `n.word('L3', 'triangles')` = when that word starts, `n.wordEnd(...)`. Time everything from these, never from
   hard-coded seconds, so a new voice take keeps the picture in sync.
 - Captions are drawn by the engine on top of every scene (set `captions: false` on a scene to hide them).
-- `sfx` names: `pop whoosh swish tick type ding cash thud stamp boom rise fail ring scribble splash cheer sparkle`.
+- `sfx` names: `pop whoosh swish tick type ding cash thud stamp boom rise fail ring scribble splash cheer sparkle crunch fizzle breakup`.
+  Broken or faulty gadgets sound like `crunch` (smashed: plastic crack and bits) or `fizzle` (dying: crackle, buzz, falling beep),
+  not a plain `thud` or the sad-trombone `fail` (owner, 2026-12-08). Rockets, planes, cars or machines breaking apart,
+  exploding or crashing use `breakup` (crack, short tight blast, metal tear, debris tinkling down), not the low `boom`
+  (owner, 2026-12-10).
 
 ## Props
 
 One function per prop in `engine/props/<topic>.js`, drawn around a local origin stated in a comment, placed
 with `at({x, y, s}, prop())`. Props take options for labels and colours so later videos can reuse them.
 Animated props take a 0..1 progress or a time parameter; they never read a clock themselves.
+
+`engine/props/flight.js` (2026-12-10, replaced `smoke.js`: the owner wants no smoke at all): `flightPath(pts, {sw, dash,
+color})` a thin dashed route line through `[[x, y], ...]` (pass the points flown so far to draw it behind a flying thing);
+`blast(p, {r, n, hot})` a breakup: a jagged hot flash star and `n` metal shards flung out and falling, `p` 0..1.4. Pair it
+with the `breakup` sound. Nothing draws smoke, exhaust trails, smoke banks or steam.

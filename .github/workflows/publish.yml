@@ -7,13 +7,13 @@ on:
     branches: [main]
     paths: ["videos/*/post.json"]
   schedule:
-    - cron: "23 */6 * * *"   # catches a thumbnail YouTube had not finished processing, and failed uploads
+    - cron: "23 */2 * * *"   # catches a thumbnail YouTube had not finished processing, and uploads held by YouTube's daily limit (every 2 hours since 2026-12-08)
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos; golive = make the video named in slug public now"
+        description: "run = publish what is due; verify = show the connected channel; uploads = list the channel's videos; stats = the same list with views, likes and comments; golive = make the video named in slug public now"
         type: choice
-        options: [run, verify, uploads, golive]
+        options: [run, verify, uploads, stats, golive]
         default: run
       slug:
         description: "golive only: the video to make public now"
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ${{ github.event.inputs.mode == 'uploads' && format('publish-uploads-{0}', github.run_id) || 'publish' }}
+  group: ${{ (github.event.inputs.mode == 'uploads' || github.event.inputs.mode == 'stats') && format('publish-uploads-{0}', github.run_id) || 'publish' }}
   cancel-in-progress: false
 
 jobs:

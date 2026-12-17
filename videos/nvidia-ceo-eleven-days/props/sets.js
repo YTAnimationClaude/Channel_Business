@@ -133,7 +133,12 @@ export function stockLine(vals, { w = 600, h = 300, p = 1, color = null, sw = 10
   if (fr > 0 && Math.floor(upto) < n) { const i = Math.floor(upto); P.push([w * (i + fr) / n, -h * lerp(vals[i], vals[i + 1], fr)]); }
   if (P.length < 2) return s;
   const last = P[P.length - 1], prev = P[P.length - 2];
-  const col = color || (last[1] <= prev[1] ? '#5fd35a' : '#ff5a4f');
+  const col = (color && color !== 'seg') ? color : (last[1] <= prev[1] ? '#5fd35a' : '#ff5a4f');
+  if (color === 'seg') {   // each segment green when it rises, red when it falls; the head takes the last segment's colour
+    for (let i = 1; i < P.length; i++) { const c = P[i][1] <= P[i - 1][1] ? '#5fd35a' : '#ff5a4f'; s += line(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1], { stroke: c, sw }); }
+    s += circle(last[0], last[1], sw * 2.2, { fill: col, stroke: 'none', op: 0.3 }) + circle(last[0], last[1], sw * 0.9, { fill: '#fff', stroke: 'none' });
+    return s;
+  }
   s += `<polyline points="${pts(P)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
   s += circle(last[0], last[1], sw * 2.2, { fill: col, stroke: 'none', op: 0.3 }) + circle(last[0], last[1], sw * 0.9, { fill: '#fff', stroke: 'none' });
   return s;

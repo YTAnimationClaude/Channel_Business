@@ -10,7 +10,7 @@ import { boardroom, boardTable, waterGlass, tableMic, hangingJacket, stockLine, 
 import { deskFlag, washingtonOffice } from '../props/borrowed.js';
 import { trump } from '../props/trump.js';
 import { jensen, chair, board, staff } from '../cast.js';
-import { boardRow, SEATS } from './open.js';
+import { boardRow, SEATS, TUCK } from './open.js';
 
 const push = (t, dur, a = 1, b = 1.06) => tween(t, 0, dur, a, b, ease.linear);
 const gavel = (down = 0) => at({ r: -40 + down * 55 }, rect(-8, -10, 16, 120, { fill: '#7a4a2c', sw: 5, r: 4 }) + rect(-46, -40, 92, 44, { fill: '#5c3a26', r: 10 }));
@@ -72,7 +72,7 @@ export default function (n) {
         const shock = t > tH;
         SEATS.forEach(([x, cfg, sd]) => {
           s += at({ x, y: 1080, s: 1.1 }, person(cfg, { ...idle(t, sd), legs: false, face: shock ? -0.5 : (540 - x) / 900, lookX: shock ? -0.8 : (540 - x) / 500, lookY: shock ? -0.5 : 0.6, mood: shock ? 'surprised' : 'neutral', mouth: shock ? 'o' : undefined, wide: shock && cfg !== chair,
-            armL: 'table', armR: 'table', lean: t > tJ && !shock ? 6 : 0 }));
+            ...TUCK, lean: t > tJ && !shock ? 6 : 0 }));
         });
         s += at({ x: 540, y: 1030 }, boardTable(1300, { d: 80, h: 520 }));
         s += at({ x: 540, y: 1015 }, speakerphone({ ring: t > tJ - 0.05 ? 1 : 0, t })) + at({ x: 180, y: 1005 }, waterGlass()) + at({ x: 900, y: 1005 }, waterGlass());
@@ -134,7 +134,7 @@ export default function (n) {
       render(t, ctx) {
         const vals = PRICE.slice(0, RETURN_I + 2);
         const p = keys(t, [[0, (RETURN_I - 0.6) / (RETURN_I + 1)], [tJ - 0.05, RETURN_I / (RETURN_I + 1)], [tJ + 0.4, 1]], ease.out);
-        let content = at({ x: 150, y: 820 }, stockLine(vals, { w: 780, h: 420, p, color: t > tJ - 0.05 ? '#5fd35a' : '#ff5a4f' })) + text('NVDA', 220, 420, { size: 60, font: 'caption', weight: 700, fill: '#c9d1e0' });
+        let content = at({ x: 150, y: 820 }, stockLine(vals, { w: 780, h: 420, p, color: 'seg' })) + text('NVDA', 220, 420, { size: 60, font: 'caption', weight: 700, fill: '#c9d1e0' });
         const k = pop(t, t31, 0.35);
         if (k > 0) content += at({ x: 760, y: 470, s: k, r: -6 }, text('+31%', 0, 0, { size: 120, font: 'marker', fill: '#5fd35a', outline: '#0b0f18', ow: 14 }));
         let s = tradingFloor({ t, content, tickerCol: '#5fd35a' });
@@ -208,7 +208,7 @@ export default function (n) {
         const N = PRICE.length - 1;
         const p = keys(t, [[0, (RETURN_I + 1) / N], [tL + 0.3, 1]], ease.inOut);
         const lowY = -420 * PRICE[RETURN_I];
-        let content = at({ x: 150, y: 820 }, line(0, lowY, 780, lowY, { stroke: '#ffd84a', sw: 5, dash: '20 14' }) + stockLine(PRICE, { w: 780, h: 420, p, color: '#ff5a4f' }) +
+        let content = at({ x: 150, y: 820 }, line(0, lowY, 780, lowY, { stroke: '#ffd84a', sw: 5, dash: '20 14' }) + stockLine(PRICE, { w: 780, h: 420, p, color: 'seg' }) +
           at({ x: 780 * RETURN_I / N, y: lowY }, circle(0, 0, 14, { fill: '#ffd84a', stroke: 'none' })));
         content += text('NVDA', 220, 420, { size: 60, font: 'caption', weight: 700, fill: '#c9d1e0' });
         let s = tradingFloor({ t, content, tickerCol: '#ff5a4f', red: ramp(t, tL, tL + 0.4) * 0.8 });

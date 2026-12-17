@@ -12,6 +12,10 @@ import { jensen, chair, board, cfo, officials, spokesman, staff } from '../cast.
 
 const push = (t, dur, a = 1, b = 1.06) => tween(t, 0, dur, a, b, ease.linear);
 const gavel = (down = 0) => at({ r: -40 + down * 55 }, rect(-8, -10, 16, 120, { fill: '#7a4a2c', sw: 5, r: 4 }) + rect(-46, -40, 92, 44, { fill: '#5c3a26', r: 10 }));
+// the chair's gavel, held by the end of its handle in front of his chest; down 0..1 swings the head over and down
+const gavelHeld = (down = 0) => at({ r: lerp(-35, 45, down) }, rect(-7, -96, 14, 100, { fill: '#7a4a2c', sw: 5, r: 4 }) + rect(-40, -132, 80, 40, { fill: '#5c3a26', r: 10 }));
+// idle arms: straight down behind the table top, barely bent, so they never bow into a neighbour
+export const TUCK = { armL: [-80, -60], armR: [80, -60], bendL: 0.2, bendR: 0.2 };
 
 // The board behind the long table: four seats, the outer arm of each director rises with hands[i] (0..1); the chair
 // (third seat) holds his gavel (g 0..1 = down). Shared by the poster, the loop and the vote (scenes/turn.js).
@@ -21,12 +25,12 @@ export function boardRow(t, { hands = [0, 0, 0, 0], g = 0, look = null, mood = n
   // the chair is drawn last so his gavel arm sits in front of his neighbours
   [0, 1, 3, 2].map(i => [...SEATS[i], i]).forEach(([x, cfg, sd, side, i]) => {
     const isChair = cfg === chair, up = clamp(hands[i]);
-    const raised = [side * lerp(104, 165, up), lerp(-196, -425, up)];
+    const raised = [side * lerp(80, 118, up), lerp(-60, -480, up)];   // from tucked (behind the table top) to raised
     const lk = look === null ? (540 - x) / 500 : look;
     const pose = { ...idle(t, sd), legs: false, face: lk * 0.6, lookX: lk, lookY: 0.3, mood: mood || (isChair ? 'determined' : 'neutral'), mouth: isChair && !mood ? 'flat' : mouth };
-    if (isChair) { pose.armR = [lerp(95, 115, g), lerp(-260, -200, g)]; pose.armL = up > 0 ? [-lerp(104, 165, up), lerp(-196, -425, up)] : 'table'; pose.holdR = gavel(g); }
-    else if (side < 0) { pose.armL = raised; pose.armR = 'table'; }
-    else { pose.armR = raised; pose.armL = 'table'; }
+    if (isChair) { pose.armR = [lerp(24, 30, g), lerp(-150, -150, g)]; pose.bendR = 0.2; pose.armL = [-lerp(80, 118, up), lerp(-60, -480, up)]; pose.bendL = 0.2; pose.holdR = gavelHeld(g); }
+    else if (side < 0) { pose.armL = raised; pose.bendL = 0.2; pose.armR = TUCK.armR; pose.bendR = 0.2; }
+    else { pose.armR = raised; pose.bendR = 0.2; pose.armL = TUCK.armL; pose.bendL = 0.2; }
     s += at({ x, y: 1045, s: 1.02 }, person(cfg, pose));
   });
   s += at({ x: 540, y: 1000 }, boardTable(1300, { d: 80, h: 520 }));
@@ -274,7 +278,7 @@ export default function (n) {
       sfx: [[tF, 'boom', 0.5], [tF + 0.05, 'whoosh', 0.6]],
       render(t, ctx) {
         const p = keys(t, [[0, 0.55], [tF - 0.05, 0.6], [tF + 0.6, 1]], ease.out);
-        const content = at({ x: 150, y: 820 }, stockLine(vals, { w: 780, h: 420, p, color: '#ff5a4f' })) + text('NVDA', 220, 420, { size: 60, font: 'caption', weight: 700, fill: '#c9d1e0' });
+        const content = at({ x: 150, y: 820 }, stockLine(vals, { w: 780, h: 420, p, color: 'seg' })) + text('NVDA', 220, 420, { size: 60, font: 'caption', weight: 700, fill: '#c9d1e0' });
         let s = tradingFloor({ t, content, tickerCol: t > tF ? '#ff5a4f' : '#5fd35a', red: ramp(t, tF, tF + 0.3) });
         const shock = t > tF;
         s += at({ x: 260, y: 1600, s: 1.7 }, person(staff[5], { ...idle(t, 3), legs: false, face: 0.3, lookX: 0.3, lookY: -0.8, mood: shock ? 'surprised' : 'neutral', mouth: shock ? 'gasp' : undefined, wide: shock, armL: shock ? 'head' : 'down', armR: shock ? 'head' : 'down' }));
@@ -298,8 +302,8 @@ export default function (n) {
         const roll = ramp(t, tN, tN + 0.9, ease.in);
         s += at({ x: 300 - roll * 800, y: 1110, r: -roll * 20 }, execChair({ color: '#2c2b35', top: 560 }) + at({ y: -520 }, hangingJacket({ w: 190, h: 240 })));
         s += at({ x: 700, y: 1110, s: 1.3 }, person(chair, { ...idle(t, 1), legs: false, face: t > tN ? -0.5 : -0.1, lookX: t > tN ? -0.6 : 0, mood: 'determined', mouth: t > tN ? 'flat' : undefined, talk: talk(t, 1) * (t > tC - 0.1 && t < tB + 0.3 ? 1 : 0),
-          armL: t > tN - 0.1 && t < tN + 0.5 ? [-170, -220] : 'table', armR: 'table' }));
-        s += at({ x: 960, y: 1110, s: 1.15 }, person(board[2], { ...idle(t, 6), legs: false, face: -0.5, lookX: -0.6, mood: 'neutral', armL: 'table', armR: 'table' }));
+          armL: t > tN - 0.1 && t < tN + 0.5 ? [-170, -220] : TUCK.armL, armR: TUCK.armR, bendL: t > tN - 0.1 && t < tN + 0.5 ? 1 : 0.2, bendR: 0.2 }));
+        s += at({ x: 960, y: 1110, s: 1.15 }, person(board[2], { ...idle(t, 6), legs: false, face: -0.5, lookX: -0.6, mood: 'neutral', ...TUCK }));
         s += at({ x: 540, y: 1060 }, boardTable(1300, { d: 80, h: 520 }));
         s += at({ x: 640, y: 1040 }, tableMic({ on: 1 })) + at({ x: 880, y: 1035 }, waterGlass());
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 560, fy: 820 }, s);

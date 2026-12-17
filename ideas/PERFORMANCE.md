@@ -1,6 +1,6 @@
 # Performance
 
-The pilot's `review` (`ideas/AUTOMATION.md`) appends one block here every 3 days: the numbers of every video, what
+The `learn` job (`ideas/AUTOMATION.md`; until 2026-12-17 the pilot's `review`) appends one block here every 3 days: the numbers of every video, what
 the better ones share, and the one to three changes made because of it. Only public numbers are available (views,
 likes, comments); the channel's key cannot read retention or swipe-away rate.
 

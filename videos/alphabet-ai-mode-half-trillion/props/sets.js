@@ -110,7 +110,7 @@ export function cliffChart({ w = 900, h = 640, p = 1, cliff = 0, t = 0 } = {}) {
   let d = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 1; i <= k; i++) d += ` L${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`;
   let end = pts[k];
-  if (cliff > 0) { const ex = lerp(end[0], x1, clamp(cliff * 2)), ey = lerp(end[1], end[1] + (y0 - end[1]) * 0.3, clamp(cliff)); d += ` L${ex.toFixed(1)},${ey.toFixed(1)}`; end = [ex, ey]; }
+  if (cliff > 0) { const ex = lerp(end[0], x1, clamp(cliff * 2)), ey = lerp(end[1], end[1] + (y0 - end[1]) * 0.16, clamp(cliff)); d += ` L${ex.toFixed(1)},${ey.toFixed(1)}`; end = [ex, ey]; }
   s += path(d, { stroke: cliff > 0 ? '#9be08f' : '#9be08f', sw: 10 });
   if (cliff > 0) s += path(`M${pts[k][0]},${pts[k][1]} L${end[0]},${end[1]}`, { stroke: '#ff5a4a', sw: 12 });
   s += circle(end[0], end[1], 14 + Math.sin(t * 8) * 2, { fill: cliff > 0 ? '#ff5a4a' : '#9be08f', sw: 5 });

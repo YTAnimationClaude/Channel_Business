@@ -50,12 +50,12 @@ export function browser({ w = 900, h = 1000, content = '', url = '', bar = '#dfe
 
 // The classic results page (page content for browser()). pw = page width. drop 0..1 makes the links fall away
 // (the AI answer pushes them out); ads = how many sponsored rows; glow lights the ads (a click pays).
-export function linksPage(pw = 892, { query = '', ads = 2, rows = 5, drop = 0, glow = 0, logo = true, tab = 0 } = {}) {
+export function linksPage(pw = 892, { query = '', ads = 2, rows = 5, drop = 0, glow = 0, logo = true, tab = 0, aiTab = true } = {}) {
   let s = '';
   if (logo) s += at({ x: 150, y: 92 }, googleWord(66, { ow: 6 }));
   s += at({ x: pw / 2 + 120, y: 70 }, searchBox({ w: pw - 330, h: 84, query }));
   // tabs: All / AI Mode
-  s += tabsRow(pw, tab);
+  s += tabsRow(pw, tab, aiTab);
   for (let i = 0; i < rows; i++) {
     const fall = clamp(drop * 1.6 - i * 0.12);
     const yy = 230 + i * 150 + fall * fall * 1400, r = fall * (i % 2 ? 25 : -20);
@@ -65,10 +65,10 @@ export function linksPage(pw = 892, { query = '', ads = 2, rows = 5, drop = 0, g
 }
 
 // The row of tabs under the search box: "All" and "AI Mode" (tab = 0..1 slides the underline to AI Mode).
-export function tabsRow(pw = 892, tab = 0) {
+export function tabsRow(pw = 892, tab = 0, aiTab = true) {
   let s = text('All', 300, 166, { size: 34, font: 'print', fill: '#3a3942', weight: 700 });
-  s += at({ x: 470, y: 154 }, aiSpark(16, { sw: 3 })) + text('AI Mode', 560, 166, { size: 34, font: 'print', fill: '#3a3942', weight: 700 });
-  s += text('Images', 720, 166, { size: 34, font: 'print', fill: '#8d8a96', weight: 700 });
+  if (aiTab) s += at({ x: 470, y: 154 }, aiSpark(16, { sw: 3 })) + text('AI Mode', 560, 166, { size: 34, font: 'print', fill: '#3a3942', weight: 700 });
+  s += text('Images', aiTab ? 720 : 470, 166, { size: 34, font: 'print', fill: '#8d8a96', weight: 700 });
   const ux = lerp(300, 540, tab), uw = lerp(70, 170, tab);
   s += rect(ux - uw / 2, 180, uw, 8, { r: 4, fill: GC.blue, stroke: 'none' });
   return s;

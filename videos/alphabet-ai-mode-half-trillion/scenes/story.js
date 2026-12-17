@@ -64,7 +64,7 @@ export default function (n) {
         s += rect(-100, 1240, W + 200, H, { fill: '#8c7a66', stroke: 'none' }) + rect(-100, 1216, W + 200, 30, { fill: '#a88f74' });
         const q = typed('running shoes', t, tS - 0.1, 18);
         const glow = ramp(t, tA, tA + 0.3) * (0.6 + 0.4 * Math.sin(t * 10));
-        const page = linksPage(892, { query: q, ads: 2, rows: 5, glow, tab: 0 });
+        const page = linksPage(892, { query: q, ads: 2, rows: 5, glow, tab: 0, aiTab: false });
         s += at({ x: 540, y: 720 }, browser({ w: 900, h: 980, url: 'google.com', content: page }));
         // pointer moves to the first ad and clicks
         const mv = ramp(t, tP - 0.2, tTop, ease.inOut);
@@ -145,11 +145,11 @@ export default function (n) {
         let s = rect(-400, -400, W + 800, H + 800, { fill: '#2b3157', stroke: 'none' });
         s += rect(-400, 1240, W + 800, H, { fill: '#1c2040', stroke: 'none' });
         const wave = ramp(t, tY - 0.2, tB + 0.2, ease.linear);
-        const rows = [[360, 0.62], [610, 0.7], [880, 0.8], [1170, 0.92]];
+        const rows = [[420, 0.62], [670, 0.7], [940, 0.8], [1230, 0.92]];
         rows.forEach(([y, sc], r) => {
           const cols = 7 + (r < 2 ? 2 : 0), gap = 1300 / cols;
           for (let i = 0; i < cols; i++) {
-            const x = -110 + (i + (r % 2) * 0.5) * gap, d = Math.hypot(x - 540, y - 880) / 900, lit = wave * 1.25 > d;
+            const x = -110 + (i + (r % 2) * 0.5) * gap, d = Math.hypot(x - 540, y - 940) / 900, lit = wave * 1.25 > d;
             const cfg = folks[(i * 3 + r * 5) % folks.length];
             const phone = rect(-26, -44, 52, 84, { r: 10, fill: '#2a2932', sw: 5 }) + rect(-18, -34, 36, 62, { r: 5, fill: lit ? '#eef3fe' : '#5b6b8c', stroke: 'none' }) + (lit ? at({ y: -4 }, aiSpark(14, { sw: 3 })) : '');
             s += at({ x, y, s: sc }, person(cfg, { ...idle(t, i + r * 9), legs: false, face: 0, lookY: 0.9, mood: lit ? 'happy' : 'neutral', armL: [-10, -200], armR: [30, -196], holdR: at({ x: -16, y: -30 }, phone) }));
@@ -157,7 +157,7 @@ export default function (n) {
           }
         });
         // open on the front row's faces (kept above the caption band), then pull back to the whole crowd
-        const z = keys(t, [[0, 2.3], [tY, 2.3], [tB + 0.1, 1.0, ease.inOut]]), fy = keys(t, [[0, 941], [tY, 941], [tB + 0.1, 860, ease.inOut]]);
+        const z = keys(t, [[0, 2.3], [tY, 2.3], [tB + 0.1, 1.0, ease.inOut]]), fy = keys(t, [[0, 1001], [tY, 1001], [tB + 0.1, 900, ease.inOut]]);
         return cam({ zoom: z, fx: 540, fy }, s);
       },
     });
@@ -175,7 +175,7 @@ export default function (n) {
         let s = officeRoom({ wall: '#e9e4d8', wall2: '#dcd6c8', floor: '#a99c88', floorY: 1240 });
         s += colourStripes(290, { h: 12, gap: 6 });
         // left: the links page on a stand
-        const lp = linksPage(892, { query: 'running shoes', ads: 2, rows: 4, glow: 0.6 + 0.4 * Math.sin(t * 8), logo: true });
+        const lp = linksPage(892, { query: 'running shoes', ads: 2, rows: 4, glow: 0.6 + 0.4 * Math.sin(t * 8), logo: true, aiTab: false });
         s += at({ x: 280, y: 590, s: 0.47 }, browser({ w: 900, h: 760, url: 'google.com', content: lp }));
         s += at({ x: 800, y: 590, s: 0.47 }, browser({ w: 900, h: 760, url: 'google.com', content: at({ x: 60, y: 60 }, aiAnswer(772, { p: 1, lines: 8, h: 560 })) }));
         // chutes
@@ -188,7 +188,7 @@ export default function (n) {
         s += at({ x: 800, y: 1236, s: 0.8 }, coinJar({ w: 300, h: 360, fill: lerp(0.15, 0.2, ramp(t, 0, ctx.dur, ease.linear)) }));
         // the bot beside the AI page, shrugging on "less"
         const shrug = t > tL;
-        s += at({ x: 990, y: 720 + Math.sin(t * 3) * 6, s: 0.55 }, aiBot({ r: 120, t, mood: shrug ? 'guilty' : 'happy', mouth: shrug ? 'o' : 'smile', look: -0.7, armL: shrug ? [-190, -90] : [-160, 70], armR: shrug ? [190, -90] : [160, 70] }));
+        s += at({ x: 905, y: 730 + Math.sin(t * 3) * 6, s: 0.55 }, aiBot({ r: 120, t, mood: shrug ? 'guilty' : 'happy', mouth: shrug ? 'o' : 'smile', look: -0.7, armL: shrug ? [-190, -90] : [-160, 70], armR: shrug ? [190, -90] : [160, 70] }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06) + 0.04 * k, fx: 560, fy: 820 }, s);
       },
     });
@@ -370,12 +370,12 @@ export default function (n) {
       render(t, ctx) {
         let s = rect(-100, -100, W + 200, H + 200, { fill: '#e8e2d4', stroke: 'none' });
         const cliff = ramp(t, tW, tW + 0.35, ease.in);
-        s += at({ x: 540, y: 740 }, cliffChart({ w: 960, h: 860, p: ramp(t, 0, tW - 0.05, ease.linear) * 0.0 + 1, cliff, t }));
+        s += at({ x: 540, y: 880 }, cliffChart({ w: 960, h: 720, p: ramp(t, 0, tW - 0.05, ease.linear) * 0.0 + 1, cliff, t }));
         s += rect(-100, 1240, W + 200, H, { fill: '#9c8f7c', stroke: 'none' }) + rect(-100, 1216, W + 200, 30, { fill: '#b0a28c' });
         // the boss on the peak (the panel's top-right) then falling
         const fall = ramp(t, tW + 0.1, tW + 0.6, ease.in);
-        const bx = lerp(880, 950, fall), by = lerp(470, 1010, fall);
-        s += at({ x: bx, y: by, s: 0.62, r: fall * 70 }, person(boss, { ...idle(t, 2), face: 0, lookY: fall > 0 ? -0.6 : 0.2, mood: fall > 0 ? 'surprised' : 'happy', mouth: fall > 0 ? 'gasp' : 'smile', wide: fall > 0, armL: fall > 0 ? 'cheer' : 'hip', armR: fall > 0 ? 'cheer' : 'hip' }));
+        const bx = lerp(890, 840, fall), by = lerp(640, 1150, fall);
+        s += at({ x: bx, y: by, s: 0.62, r: -fall * 70 }, person(boss, { ...idle(t, 2), face: 0, lookY: fall > 0 ? -0.6 : 0.2, mood: fall > 0 ? 'surprised' : 'happy', mouth: fall > 0 ? 'gasp' : 'smile', wide: fall > 0, armL: fall > 0 ? 'cheer' : 'hip', armR: fall > 0 ? 'cheer' : 'hip' }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 700, fy: 700 }, at({ x: shake(t, tW + 0.35, 10, 0.35) }, s));
       },
     });

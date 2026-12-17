@@ -36,9 +36,9 @@ export default function (n) {
         // where the reason should be: an empty dashed box with a question mark
         if (hole > 0) sheet += at({ y: 140, s: hole }, `<rect x="-220" y="-110" width="440" height="220" rx="14" fill="#fff6c8" stroke="${C.red}" stroke-width="8" stroke-dasharray="26 18"/>` + text('?', 0, 50, { size: 170, font: 'marker', fill: C.red }));
         s += at({ x: 540, y: 1560, s: 2.2 }, person(dario, { ...idle(t, 1), legs: false, face: back ? 0.2 : -0.05, lookX: back ? 0.3 : 0, lookY: -0.1, mood: back ? 'worried' : 'neutral', mouth: back ? 'wavy' : undefined,
-          armL: [-120, -260], armR: [120, -260] }));
-        s += at({ x: 540, y: 1140, s: 0.62 }, sheet);
-        if (t > tDa) for (const [dx, dy, k, d] of [[-330, -430, 1, 0], [330, -470, 0.85, 0.15], [-260, -700, 0.7, 0.3]]) s += at({ x: 540 + dx, y: 1140 + dy + wob(t, 1, dx) * 8, r: dx > 0 ? 12 : -12 }, qmark(k * pop(t, tDa + d)));
+          armL: [-125, -330], armR: [125, -330] }));
+        s += at({ x: 540, y: 975, s: 0.62 }, sheet);
+        if (t > tDa) for (const [dx, dy, k, d] of [[-330, -430, 1, 0], [330, -470, 0.85, 0.15], [-260, -700, 0.7, 0.3]]) s += at({ x: 540 + dx, y: 1000 + dy + wob(t, 1, dx) * 8, r: dx > 0 ? 12 : -12 }, qmark(k * pop(t, tDa + d)));
         return zcam({ zoom, fx: 540, fy: 960 }, s);
       },
     });
@@ -148,8 +148,8 @@ export default function (n) {
     });
   }
 
-  // 14. back: the machine hall. The wall calendar races from June 12 to June 26; on "Mythos" its chain drops and it wakes;
-  //     on "hundred" a line of people with small US flags files in. Fable 5 stays chained and dark.
+  // 14. back: the machine hall. The wall clock races through two weeks; on "Mythos" its chain drops and it wakes;
+  //     on "small group" a line of people with small US flags files in. Fable 5 stays chained and dark.
   {
     const from = n.start('L13') - 0.1, w = W_(from);
     const tTw = w('L13', 'Two'), tLa = w('L13', 'later'), tMy = w('L13', 'Mythos'), tBa = w('L13', 'back'), tHu = w('L13', 'small');
@@ -160,8 +160,9 @@ export default function (n) {
         const zoom = tween(t, 0, ctx.dur, 1.0, 1.07, ease.linear);
         const on = ramp(t, tBa - 0.1, tBa + 0.3);
         let s = machineHall({ t, floorY: 1300, lights: lerp(0.35, 1, on), logo: { x: 540, y: 260 } });
-        const day = Math.round(lerp(12, 26, ramp(t, tTw - 0.1, tLa + 0.2, ease.linear)));
-        s += at({ x: 150, y: 560 }, wallCalendar({ w: 190, h: 220, header: 'JUNE', big: String(day), color: SPARK }));
+        // two weeks pass: the wall clock's hands race round, then stop
+        const spin = ramp(t, tTw - 0.1, tLa + 0.3, ease.inOut) * 14 * 12;
+        s += at({ x: 150, y: 560 }, wallClock(t, { r: 80, hour: 10 + spin, minute: (spin % 1) * 60 + 10 }));
         s += at({ x: 300, y: 1240, s: 0.7 }, modelTower({ t, label: 'FABLE 5', on: 0, face: 'sleep', chain: 1 }));
         const chainOff = ramp(t, tMy - 0.05, tMy + 0.3);
         s += at({ x: 770, y: 1240 + 0 * chainOff, s: 0.78 }, modelTower({ t: t + 1, label: 'MYTHOS 5', accent: MYTH, on, glow: on, face: on > 0.5 ? 'happy' : 'sleep', chain: 1 - chainOff, look: 0.5 }));
@@ -184,7 +185,7 @@ export default function (n) {
     });
   }
 
-  // 15. july: the calendar shows JULY 1; on "Fable" the chain falls off Fable 5 and it wakes, glowing, confetti.
+  // 15. july: on "Fable" the chain falls off Fable 5 and it wakes, glowing, confetti.
   {
     const from = n.start('L14') - 0.1, w = W_(from);
     const tJu = w('L14', 'July'), tFa = w('L14', 'Fable'), tRe = w('L14', 'returned');

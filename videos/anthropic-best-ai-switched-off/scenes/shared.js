@@ -17,7 +17,7 @@ export function poster(st = {}) {
   const { floorY, towerX, towerY, towerS, gateX, gateY } = P;
   let s = machineHall({ t: c, floorY, lights: 1, logo: { x: 540, y: 300 } });
   // the second machine, smaller, further back on the right
-  s += at({ x: 905, y: towerY - 30, s: 0.5 }, modelTower({ t: c + 1, label: 'MYTHOS 5', accent: '#b9a2ff', glow: 0.6, face: 'happy', look: -0.6 }));
+  s += at({ x: 905, y: towerY - 80, s: 0.5 }, modelTower({ t: c + 1, label: 'MYTHOS 5', accent: '#b9a2ff', glow: 0.6, face: 'happy', look: -0.6 }));
   s += at({ x: towerX, y: towerY, s: towerS }, modelTower({ t: c, label: 'FABLE 5', glow: st.glow ?? 1, face: st.face || 'happy', look: -0.3 }));
   for (const [dx, dy, r, ph] of [[-230, -660, 24, 0], [230, -720, 18, 1.9], [200, -470, 14, 3.3]]) s += at({ x: towerX + dx, y: towerY + dy, s: 0.7 + 0.3 * Math.sin(c * 5 + ph) }, sparkle(r, {}));
   // the barrier, arm pointing left across the hall
@@ -29,7 +29,7 @@ export function poster(st = {}) {
   // the Anthropic engineer in the middle, her staff badge held up high
   s += at({ x: 650, y: 1490 + push, s: 1.06 }, person(staff[2], { ...idle(c, 5), face: lerp(-0.5, 0, shock), lookX: lerp(-0.6, 0, shock), lookY: shock > 0.5 ? 0 : -0.7,
     mood: shock > 0.5 ? 'surprised' : 'neutral', mouth: shock > 0.5 ? 'gasp' : undefined, wide: shock > 0.5, sweat: shock > 0.5,
-    armR: [112, -480], armL: 'hip', holdR: at({ x: 6, y: -6 }, badge({ w: 122, h: 158, denied: st.denied || 0 })) }));
+    armR: [150, -545], armL: 'hip', holdR: at({ x: 22, y: -6 }, badge({ w: 122, h: 158, denied: st.denied || 0 })) }));
   // Trump, left foreground, pointing up at the barrier
   const pt = st.point ?? 1;
   s += at({ x: 150, y: 1640, s: 1.36 }, trump({ ...idle(c, 1), face: 0.45, lookX: 0.7, lookY: -0.3, mood: 'smug', armR: [lerp(90, 176, pt), lerp(-150, -420, pt)], armL: 'hip' }));

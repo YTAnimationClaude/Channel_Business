@@ -131,15 +131,16 @@ export default function (n) {
         s += at({ x: 200, y: 760 }, wallClock(t, { r: 96, hour: h12, minute: (h12 % 1) * 60 }));
         // Dario at his desk, waist-up
         const seen = t > tLe + 0.2;
-        s += at({ x: 560, y: 1480, s: 2.0 }, person(dario, { ...idle(t, 1), legs: false, face: seen ? 0 : 0.4, lookX: seen ? 0 : 0.5, lookY: seen ? 0.6 : 0, mood: seen ? 'worried' : 'neutral', armL: [-90, -170], armR: [90, -170] }));
+        s += at({ x: 560, y: 1480, s: 2.0 }, person(dario, { ...idle(t, 1), legs: false, face: seen ? 0 : 0.4, lookX: seen ? 0 : 0.5, lookY: seen ? 0.6 : 0, mood: seen ? 'worried' : 'neutral', armL: seen ? [-80, -225] : [-90, -170], armR: seen ? [80, -225] : [90, -170] }));
         s += at({ x: 540, y: 1330 }, desk(900, 380, { top: '#c9a477', front: '#a0764e' }));
         s += at({ x: 860, y: 1300, s: 0.5 }, plantPot(1, t));
         s += at({ x: 250, y: 1290, s: 0.7 }, laptop({ screen: chatScreen({ t }) }));
         // the envelope flies in from the right and lands on the desk
         const p = ramp(t, tLe - 0.35, tLe + 0.15, ease.out);
         if (p > 0) {
-          const x = lerp(1300, 560, p), y = lerp(700, 1250, p) - Math.sin(p * Math.PI) * 140, r = lerp(40, -4, p);
-          s += at({ x, y, r, sy: lerp(1, 0.55, ramp(t, tLe + 0.1, tLe + 0.15)) }, envelope({ w: 360, h: 220 }));
+          // it lands in Dario's arms, in front of his chest (clear of the caption band)
+          const x = lerp(1300, 560, p), y = lerp(600, 1040, p) - Math.sin(p * Math.PI) * 140, r = lerp(40, -4, p);
+          s += at({ x, y, r }, envelope({ w: 340, h: 210 }));
         }
         return zcam({ zoom, fx: 560, fy: 960, dx: shake(t, tLe + 0.15, 6, 0.25) }, s);
       },
@@ -164,7 +165,6 @@ export default function (n) {
         s += at({ x: 520, y: 1430, s: 2.05 }, person(lutnick, { ...idle(t, 2), legs: false, face: lerp(0.1, -0.1, up), lookX: up > 0.5 ? -0.2 : 0.2, lookY: up > 0.5 ? 0 : 0.6, mood: 'happy', mouth: up > 0.5 ? 'grin' : 'smile',
           armR: up > 0.5 ? [160, -300] : [70 + Math.sin(t * 18) * 14 * (t < tLu - 0.25 ? 1 : 0), -150], armL: [-90, -160], holdR: up > 0.5 ? hold : '' }));
         s += at({ x: 540, y: 1330 }, execDesk(920, 360));
-        if (up <= 0.5) s += at({ x: 600, y: 1195, sy: 0.35, s: 0.8 }, paper(380, 500, { lines: 7 }));
         s += at({ x: 250, y: 1190, s: 0.9 }, deskLamp({ on: 1 }));
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },

@@ -101,7 +101,14 @@ on the artifact). What the owner decided for it:
 ## Learned from the numbers
 
 Written by the pilot's `review` every 3 days (`ideas/AUTOMATION.md`); every build reads it. One dated line per
-change: what changed, the numbers behind it, when it is judged again. Nothing yet (autopilot started 2026-12-17).
+change: what changed, the numbers behind it, when it is judged again.
+
+- 2026-12-17 (first review, 5 videos, public numbers only): **titles name the famous company and the famous rival or
+  product as a clash or a choice** ("Why Anthropic Let ChatGPT Go First" 14.1 views/hour, "The Week OpenAI Almost
+  Broke" 14.3, against SpaceX 9.7, Samsung 7.0). Rule in `docs/CHANNEL.md`, Packaging. Judged again on 2026-12-20.
+- 2026-12-17: **Ideas:** recent (2022 or later) AI and big-tech power stories first; pre-2000 classics last (the two
+  AI stories of 2022-2023 lead; Samsung 1995 is the weakest normal video). The board's ranking already does this; `refill`
+  keeps at most one older classic in ten new ideas. Judged again on 2026-12-20.
 
 ## Learned from the owner's feedback
 

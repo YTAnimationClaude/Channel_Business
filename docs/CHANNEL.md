@@ -18,8 +18,12 @@ minute as a hand-drawn cartoon. *Every giant started as a sketch.*
 
 ## Packaging rules (for when the owner publishes)
 
-- Title under 40 characters, built on one of: "How X Saved Y", "The Bet That Saved X", "X's $N Mistake",
-  "Why X Started as a Y", "X Was N Days From Dying".
+- Title under 40 characters, built on one of: "Why X Let Y …" / "Why X Did Y" (a choice against a famous rival or
+  product), "The Week X Almost Broke", "How X Saved Y", "X's $N Mistake", "X Was N Days From Dying".
+  **Name the famous company first and, where the story has one, the famous rival or product a stranger already
+  knows (ChatGPT, iPhone, Musk), as a clash or a choice** (review 2026-12-17: the two titles built that way, "Why
+  Anthropic Let ChatGPT Go First" and "The Week OpenAI Almost Broke", drew about 14 views an hour against 7-10 for
+  the others; a hypothesis, judged again at the next review). No "Why X Started as a Y" origin titles.
 - Description: one sentence of story, then the hashtags. No source list and no "Not affiliated / Dialogue is
   dramatised" line (the owner's feedback, 2026-12-06); the sources stay in the video's `SOURCES.md`.
 - 3-5 hashtags: `#shorts #business` plus the company.

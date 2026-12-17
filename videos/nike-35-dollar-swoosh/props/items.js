@@ -1,14 +1,27 @@
 // Props for "nike-35-dollar-swoosh". Each returns an SVG string around the local origin named in its comment.
-// The swoosh is only ever drawn as a rough pencil sketch (a hand-drawn tick with graphite hatching), never as
-// a finished logo (idea caution; docs/STYLE.md: no real logos).
+// The Swoosh has the real mark's silhouette everywhere (owner, 2026-12-12: "make the nike logo look like the real
+// thing and put it on the shoes too"): Carolyn's 1971 drawings are pencil sketches of that shape (swooshSketch);
+// once it is Nike's logo it is the finished, filled mark (swoosh) on shoes, shirts, banners and the ring.
 import { C, INK, path, rect, circle, ellipse, line, poly, text, textBlock, flat, at, lerp, clamp, rnd, clipPathD } from '../../../engine/core.js';
 import { tone } from '../../../engine/character.js';
 
 export const PENCIL = '#4a4a55';
 export const GRAPHITE = '#6f6e78';
 
-// the rough tick shape, centre at the origin, about 400 x 160 at s = 1
-export const TICK = 'M-178,-24 C-210,40 -168,86 -92,62 L204,-78 L-98,22 C-142,36 -166,14 -178,-24 Z';
+// The Swoosh, redrawn by hand to the real mark's silhouette: a pointed hook at the left, a full rounded belly at the
+// bottom left, a long straight blade tapering to a sharp tip at the upper right. About 400 x 140 (2.86 : 1) at s = 1,
+// centre at the origin.
+export const SWOOSH = 'M200,-70 L-92.6,54.6 C-116.9,64.9 -137.3,70 -153.8,70 C-172.5,70 -186,63.5 -194.4,50.4 ' +
+  'C-199.7,42 -201.2,31.3 -199,18.4 C-196.8,5.4 -191,-8.3 -181.8,-22.9 C-174,-34.7 -161.3,-50.3 -143.5,-69.5 ' +
+  'Q-153,-58 -156.6,-38.7 C-161.3,-18.8 -157.1,-4.2 -144,5.1 C-137.8,9.5 -129.2,11.7 -118.3,11.7 ' +
+  'C-109.6,11.7 -99.8,10.3 -88.9,7.5 Z';
+export const TICK = SWOOSH;
+
+// The finished Swoosh: filled with col, INK outline. flip = mirrored (on a shoe whose toe points right the hook sits
+// at the toe and the blade sweeps back to the heel, as on the real shoes). Origin = centre.
+export function swoosh({ col = INK, sw = 6, flip = false, line: ln = INK } = {}) {
+  return at({ sx: flip ? -1 : 1 }, path(SWOOSH, { fill: col, stroke: ln, sw }));
+}
 
 // Pencil sketch of the tick. p = how much is drawn (0..1); hatch = graphite shading inside; col = line colour.
 // Origin = centre.
@@ -148,8 +161,8 @@ export function goldRing({ r = 62, shine = 0 } = {}) {
   let s = '';
   s += ellipse(0, -r, r, r, { fill: 'none', stroke: INK, sw: 30 }) + ellipse(0, -r, r, r, { fill: 'none', stroke: '#e3b341', sw: 18 });
   s += path(`M${-r * 0.7},${-r * 1.7} A${r},${r} 0 0 1 ${r * 0.5},${-r * 1.86}`, { stroke: '#fff3b8', sw: 6 });
-  // crest: a small gold tick with a diamond set where the sweep starts
-  s += at({ x: 0, y: -2 * r - 6, s: 0.26 }, path(TICK, { fill: '#e3b341', sw: 22 }) + path('M-120,-20 L120,-80', { stroke: '#fff3b8', sw: 10, op: 0.8 }));
+  // crest: a small gold Swoosh with a diamond set where the sweep starts
+  s += at({ x: 0, y: -2 * r - 6, s: 0.28 }, path(SWOOSH, { fill: '#e3b341', sw: 20 }) + path('M-150,40 L150,-40', { stroke: '#fff3b8', sw: 10, op: 0.8 }));
   s += at({ x: -26, y: -2 * r - 14 }, poly([[0, -16], [14, -2], [0, 16], [-14, -2]], { fill: '#dff4ff', sw: 5 }) + line(-14, -2, 14, -2, { sw: 3, op: 0.5 }));
   // sparkle
   const sp = 0.6 + 0.4 * Math.sin(shine * 6);

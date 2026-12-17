@@ -4,13 +4,13 @@ import { person, idle, talk } from '../../../engine/character.js';
 import { confettiBurst } from '../../../engine/props/stagecraft.js';
 import { mug } from '../../../engine/props/basics.js';
 import { studioSet, trackSet, partySet } from '../props/sets.js';
-import { invoice, swooshSketch, runningShoe, ringBox, goldRing, shareEnvelope, pencil } from '../props/items.js';
+import { invoice, swoosh, runningShoe, ringBox, goldRing, shareEnvelope, pencil } from '../props/items.js';
 import { poster } from './shared.js';
 import { zcam, twinkle, speedLines, dust } from '../props/ui.js';
 import { knight83, carolyn, carolyn83Cfg, colleague, students } from '../cast.js';
 
-// a small pencil tick on a shirt/shoe/banner: always the rough sketch, never a finished logo
-const tick = (s = 0.3) => at({ s }, swooshSketch({ p: 1, sw: 12, wobble: 3 }));
+// the finished Swoosh on a shirt / shoe / banner (real silhouette, filled; INK line kept about 5 px on screen)
+const tick = (s = 0.3, col = INK, flip = false) => at({ s }, swoosh({ col, flip, sw: Math.min(14, 5 / s) }));
 
 export default function (n) {
   const out = [];
@@ -57,7 +57,7 @@ export default function (n) {
           const rp = { ...idle(t, 3), face: 0.6, lookX: 0.8, mood: 'happy', mouth: 'grin', stride: Math.sin(ph) * 0.8, lean: 6, armL: [-110 - Math.sin(ph) * 40, -200 + Math.cos(ph) * 26], armR: [110 + Math.sin(ph) * 40, -200 - Math.cos(ph) * 26], bob: -Math.abs(Math.sin(ph)) * 8 };
           const yy = y - Math.abs(Math.sin(ph)) * 16 * sc / 1.5;
           let r = at({ x, y: yy, s: sc }, person({ ...students[0], hair: 'short', outfit: { type: 'tee', color: '#fbf8f0', print: false } }, rp));
-          if (shirtK > 0) r += at({ x: x + 6 * sc, y: yy - 185 * sc, s: shirtK * sc / 1.5, r: 8 }, tick(0.42));
+          if (shirtK > 0) r += at({ x: x + 6 * sc, y: yy - 185 * sc, s: shirtK * sc / 1.5, r: -4 }, tick(0.42));
           return r;
         };
         if (t < tB) {
@@ -68,7 +68,7 @@ export default function (n) {
           const sk = ramp(t, tGr - 0.05, tGr + 0.35, ease.back);
           const hop = Math.abs(Math.sin(t * 5)) * 18;
           s += ellipse(540, 1160, 380, 40, { fill: C.shadow, stroke: 'none' });
-          s += at({ x: 540, y: 1150 - hop, s: 1.0, r: -3 }, runningShoe({ w: 820, col: '#fbf8f0', trim: C.blue, side: sk > 0 ? at({ s: sk * 1.2 }, tick(0.62)) : '' }));
+          s += at({ x: 540, y: 1150 - hop, s: 1.0, r: -3 }, runningShoe({ w: 820, col: '#fbf8f0', trim: C.blue, side: sk > 0 ? at({ x: -10, y: -6, s: sk * 1.05 }, tick(0.62, C.red, true)) : '' }));
           s += speedLines(200, 1040, 0.8, 4, 160);
           if (sk > 0) for (const [dx, dy, r, ph2] of [[-300, -330, 30, 0], [320, -360, 24, 1.4]]) s += at({ x: 540 + dx, y: 1150 + dy, s: sk * (0.7 + 0.3 * Math.sin(t * 6 + ph2)) }, twinkle(r));
           return zcam({ zoom, fx: 540, fy: 1000 }, s);
@@ -127,6 +127,7 @@ export default function (n) {
         let s = partySet({ t });
         s += at({ x: 540, y: 1180 }, rect(-170, 0, 340, 26, { fill: '#fbf8f0', sw: 6 }) + rect(-150, 26, 300, 160, { fill: '#e9e0cc', sw: 6 }) +
           rect(-90, -80, 180, 80, { fill: '#7a4a2c', r: 10, sw: 6 }) + path('M-90,-60 q22,18 45,0 t45,0 t45,0 t45,0', { stroke: '#fbf8f0', sw: 8 }) +
+          at({ x: 0, y: -26 }, tick(0.3, '#fbf8f0')) +
           [-50, 0, 50].map(x => rect(x - 5, -120, 10, 40, { fill: C.blue, sw: 3 }) + path(`M${x},-124 q-8,-14 0,-26 q8,12 0,26 Z`, { fill: C.yellow, sw: 3 })).join(''));
         const out_ = ramp(t, tKn - 0.2, tKn + 0.4, ease.out);
         const kp = { ...idle(t, 1), face: 0.45, lookX: 0.7, mood: 'happy', talk: t > tKn - 0.1 && t < tCut ? talk(t, 1) : 0, armL: 'hip', armR: [lerp(90, 190, out_), lerp(-200, -250, out_)] };

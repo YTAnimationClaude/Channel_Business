@@ -1,12 +1,13 @@
 // nike-35-dollar-swoosh: the custom thumbnail (CLAUDE.md, "Thumbnails"): the student and Knight face to face, the
-// pencil tick between them on a big sheet with its $35 tag, her pencil on one side, his three bills on the other.
+// pencil Swoosh between them on a big sheet with its $35 tag, her pencil on one side, his three bills on the other,
+// and below them the shoe it ended up on, with the finished red Swoosh.
 // Not part of the video. Render: node tools/render.cjs videos/nike-35-dollar-swoosh --entry thumbnail.js --stills 0
 import { makeVideo } from '../../engine/video.js';
-import { C, at, path, rect, circle, text, flat } from '../../engine/core.js';
+import { C, INK, at, path, rect, circle, ellipse, text, flat } from '../../engine/core.js';
 import { person } from '../../engine/character.js';
 import { bill } from '../../engine/props/money.js';
 import { studioSet } from './props/sets.js';
-import { sketchSheet, pencil } from './props/items.js';
+import { sketchSheet, pencil, runningShoe, swoosh } from './props/items.js';
 import { twinkle } from './props/ui.js';
 import { knight, carolyn } from './cast.js';
 
@@ -24,6 +25,9 @@ export function thumbnail() {
   for (const [dx, dy, r] of [[-40, -24, -20], [-14, -8, -6], [12, 6, 10]]) s += at({ x: bx + dx, y: by + dy, r, s: 1.25 }, bill({ w: 150, h: 74 }));
   // a desk front across the bottom (they sit behind it)
   s += rect(-300, 1560, 1700, 50, { fill: C.wood }) + rect(-300, 1610, 1700, 600, { fill: C.woodDark });
+  // what the sketch became: a white running shoe with the red Swoosh, standing on the desk
+  s += ellipse(540, 1592, 400, 34, { fill: 'rgba(0,0,0,0.25)', stroke: 'none' });
+  s += at({ x: 540, y: 1590, r: -2 }, runningShoe({ w: 800, col: '#fbf8f0', trim: C.blue, side: at({ x: -10, y: -6, s: 0.65 }, swoosh({ col: C.red, flip: true, sw: 8 })) }));
   // the sketch, big, between them
   s += at({ x: 540, y: 560, r: -3 }, sketchSheet({ w: 700, h: 440, kind: 'tick' }) + circle(-300, -195, 13, { fill: C.red, sw: 4 }) + circle(300, -195, 13, { fill: C.red, sw: 4 }));
   // the $35 tag on a string from the sheet's corner

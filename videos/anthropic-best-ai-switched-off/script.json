@@ -1,0 +1,23 @@
+{
+ "title": "Why Anthropic Switched Off Its Best AI",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "pronounce": { "Amodei": "ˌɑːmoʊdˈeɪ", "Lutnick": "lˈʌtnɪk" },
+ "lines": [
+  { "id": "L1", "text": "Trump's government cut every *foreigner* off from Anthropic's best AI. Even its *own* staff.", "say": "Trump's government cut every foreigner off from Anthropic's best A.I. Even its own staff.", "gap": 0.3 },
+  { "id": "L2", "text": "On *June 9, 2026,* Anthropic launched its most powerful public model, *Fable 5.*", "say": "On June ninth, twenty twenty-six, Anthropic launched its most powerful public model, Fable five.", "gap": 0.14 },
+  { "id": "L3", "text": "Its stronger sibling, *Mythos 5,* went only to *partners.*", "say": "Its stronger sibling, Mythos five, went only to partners.", "gap": 0.2 },
+  { "id": "L4", "text": "*Three days* later, on a Friday evening, a *letter* landed.", "gap": 0.14 },
+  { "id": "L5", "text": "It came from Commerce Secretary Howard *Lutnick.*", "gap": 0.14 },
+  { "id": "L6", "text": "It put both models under *export controls.*", "gap": 0.14 },
+  { "id": "L7", "text": "No *foreign national* could use them. Not even *inside* America.", "gap": 0.14 },
+  { "id": "L8", "text": "That included Anthropic's *own* foreign staff.", "gap": 0.2 },
+  { "id": "L9", "text": "The letter didn't say what the *danger* was.", "gap": 0.3 },
+  { "id": "L10", "text": "But Anthropic had *no way* to check nationality in real time.", "gap": 0.2 },
+  { "id": "L11", "text": "So it switched both models *off.* For *every* customer.", "gap": 0.2 },
+  { "id": "L12", "text": "*Americans* included.", "gap": 0.35 },
+  { "id": "L13", "text": "*Two weeks* later, Mythos came back for about a *hundred* US organizations.", "say": "Two weeks later, Mythos came back for about a hundred U.S. organizations.", "gap": 0.2 },
+  { "id": "L14", "text": "On *July 1,* Fable 5 returned to the world, *nineteen days* after it went dark.", "say": "On July first, Fable five returned to the world, nineteen days after it went dark.", "gap": 0.25 },
+  { "id": "L15", "text": "It all began one Friday, when...", "gap": 0.0 }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "title": "Why Netflix Let Paramount Win",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Netflix agreed to buy *Warner Bros.* for *$83 billion.* Then *Paramount* went *hostile.*",
+   "say": "Netflix agreed to buy Warner Brothers for eighty-three billion dollars. Then Paramount went hostile.",
+   "gap": 0.24
+  },
+  {
+   "id": "L2",
+   "text": "It was *December 2025.* Netflix had won the studios and *HBO.*",
+   "say": "It was December twenty twenty-five. Netflix had won the studios and H-B-O.",
+   "gap": 0.16
+  },
+  {
+   "id": "L3",
+   "text": "Paramount's boss, *David Ellison,* had bid *six* times... and lost.",
+   "gap": 0.2
+  },
+  {
+   "id": "L4",
+   "text": "*Three days* later, he went straight to the *shareholders.*",
+   "gap": 0.14
+  },
+  {
+   "id": "L5",
+   "text": "*$30* a share, all *cash,* for the *whole* company. CNN *included.*",
+   "say": "Thirty dollars a share, all cash, for the whole company. C-N-N included.",
+   "gap": 0.2
+  },
+  {
+   "id": "L6",
+   "text": "The board called it *inferior* and *illusory.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "text": "So his father, *Larry Ellison,* personally guaranteed *$40.4 billion.*",
+   "say": "So his father, Larry Ellison, personally guaranteed forty point four billion dollars.",
+   "gap": 0.2
+  },
+  {
+   "id": "L8",
+   "text": "The board said no *again.* Paramount *sued.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L9",
+   "text": "In *February,* it raised to *$31.* The board called it *superior.*",
+   "say": "In February, it raised to thirty-one dollars. The board called it superior.",
+   "gap": 0.22
+  },
+  {
+   "id": "L10",
+   "text": "Netflix could have matched. It *walked away.*",
+   "gap": 0.18
+  },
+  {
+   "id": "L11",
+   "text": "A *nice to have,* it said. Not a *must have.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L12",
+   "text": "And it still collected *$2.8 billion,* paid by *Paramount.*",
+   "say": "And it still collected two point eight billion dollars, paid by Paramount.",
+   "gap": 0.22
+  },
+  {
+   "id": "L13",
+   "text": "Paramount got Warner Bros., *HBO* and *CNN,* in a *$110 billion* deal.",
+   "say": "Paramount got Warner Brothers, H-B-O and C-N-N, in a hundred-and-ten-billion-dollar deal.",
+   "gap": 0.24
+  },
+  {
+   "id": "L14",
+   "text": "And it all began the day...",
+   "gap": 0.0
+  }
+ ]
+}

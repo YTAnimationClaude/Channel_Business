@@ -3,7 +3,8 @@ import { W, H, C, INK, at, tween, ramp, keys, pop, popInOut, shake, wob, rnd, te
 import { person, idle, talk, bubble } from '../../../engine/character.js';
 import { sparkle, confettiBurst, wallCalendar } from '../../../engine/props/stagecraft.js';
 import { desk } from '../../../engine/props/basics.js';
-import { deskLamp, execDesk, execChair, nameplate } from '../../../engine/props/office.js';
+import { deskLamp, execDesk, execChair, nameplate, wallClock } from '../../../engine/props/office.js';
+import { paper } from '../../../engine/props/basics.js';
 import { poster, P } from './shared.js';
 import { zcam } from '../props/more.js';
 import { officeSet, plantPot } from '../props/heldback_sets.js';
@@ -21,16 +22,18 @@ export default function (n) {
   //    on "foreigner" the passports shake; on "own staff" the engineer turns to us with her badge.
   {
     const from = 0, w = W_(from);
-    const tCut = w('L1', 'cut'), tFor = w('L1', 'foreigner'), tOwn = w('L1', 'own');
+    const tCut = w('L1', 'cut'), tFor = w('L1', 'foreigner'), tOwn = w('L1', 'own'), tFs = w('L1', 'foreign', 1);
     out.push({
       id: 'hook', from,
-      sfx: [[tCut, 'thud', 0.8], [tFor, 'swish', 0.4], [w('L1', 'best'), 'sparkle', 0.4], [tOwn, 'ding', 0.5]],
+      sfx: [[tCut, 'thud', 0.8], [tFor, 'swish', 0.4], [w('L1', 'best'), 'sparkle', 0.4], [tOwn, 'pop', 0.5], [tFs + 0.05, 'stamp', 0.6]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.04, 1.12, ease.linear);
-        const drop = t < tCut - 0.25 ? 1 : 1 - 0.35 * Math.sin(clamp((t - tCut + 0.25) / 0.25) * Math.PI);
+        // frame 0 = the poster (barrier down); it lifts a little, then slams down on "cut"
+        const drop = t < tCut - 0.12 ? 1 - 0.45 * ramp(t, 0.1, tCut - 0.12, ease.out) : lerp(0.55, 1, ramp(t, tCut - 0.12, tCut + 0.04, ease.in));
         const bonk = t > tCut ? 18 * Math.exp(-(t - tCut) * 5) * Math.sin((t - tCut) * 30) : 0;
         const shock = ramp(t, tOwn - 0.1, tOwn + 0.2);
-        const s = poster({ clock: t, drop, bonk, shock: t < 0.05 ? 1 : (t < tOwn - 0.1 ? Math.max(0, 1 - ramp(t, 0.05, 0.4)) : shock), point: 1 });
+        const denied = ramp(t, tFs, tFs + 0.25);
+        const s = poster({ clock: t, drop, bonk, denied, shock: t < 0.05 ? 1 : (t < tOwn - 0.1 ? Math.max(0, 1 - ramp(t, 0.05, 0.4)) : shock), point: 1 });
         return zcam({ zoom, fx: 540, fy: 900, dx: shake(t, tCut, 10, 0.35) }, s);
       },
     });
@@ -43,16 +46,14 @@ export default function (n) {
     const tJune = w('L2', 'June'), tLa = w('L2', 'launched'), tPub = w('L2', 'public'), tFa = w('L2', 'Fable');
     out.push({
       id: 'launch', from,
-      sfx: [[tJune, 'tick', 0.5], [tLa, 'rise', 0.5], [tLa + 0.35, 'cheer', 0.6], [tPub, 'pop', 0.5], [tFa, 'sparkle', 0.7]],
+      sfx: [[tJune, 'whoosh', 0.3], [tLa, 'rise', 0.5], [tLa + 0.35, 'cheer', 0.6], [tPub, 'pop', 0.5], [tFa, 'sparkle', 0.7]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 0.98, 1.06, ease.linear);
-        let s = machineHall({ t, floorY: 1300, lights: 1, logo: { x: 540, y: 300 } });
-        // a launch calendar on the wall: June 9
-        s += at({ x: 905, y: 560, s: pop(t, tJune - 0.05) }, wallCalendar({ w: 200, h: 230, header: 'JUNE', big: '9', color: SPARK }));
+        let s = machineHall({ t, floorY: 1300, lights: 1, logo: { x: 540, y: 215 } });
         const on = ramp(t, tLa - 0.05, tLa + 0.35);
         const flick = t < tLa ? 0 : t < tLa + 0.3 ? (Math.sin((t - tLa) * 70) > 0 ? 0.8 : 0.3) : 1;
-        s += at({ x: 560, y: 1200, s: 0.86 }, modelTower({ t, on: flick, glow: on, face: t > tFa ? 'happy' : 'o', look: 0.4, bounce: t > tLa + 0.35 ? Math.abs(Math.sin((t - tLa) * 7)) * 10 * (1 - ramp(t, tFa + 0.5, tFa + 1.2)) : 0 }));
-        if (t > tFa) for (const [dx, dy, r] of [[-250, -860, 30], [250, -820, 26], [190, -110, 20]]) s += at({ x: 560 + dx, y: 1200 + dy, s: pop(t, tFa + 0.05) }, sparkle(r, {}));
+        s += at({ x: 560, y: 1265, s: 0.82 }, modelTower({ t, on: flick, glow: on, face: t > tFa ? 'happy' : 'o', look: 0.4, bounce: t > tLa + 0.35 ? Math.abs(Math.sin((t - tLa) * 7)) * 10 * (1 - ramp(t, tFa + 0.5, tFa + 1.2)) : 0 }));
+        if (t > tFa) for (const [dx, dy, r] of [[-250, -860, 30], [250, -820, 26], [190, -110, 20]]) s += at({ x: 560 + dx, y: 1265 + dy, s: pop(t, tFa + 0.05) }, sparkle(r, {}));
         if (t > tLa + 0.3) s += at({ x: 560, y: 520 }, confettiBurst(t - tLa - 0.3, { n: 44, seed: 5, speed: 950 }));
         // Dario at the left, proud
         const cheer = t > tLa + 0.3;
@@ -74,7 +75,7 @@ export default function (n) {
   //    rope; on "partners" three people in suits step up to the rope and are let through.
   {
     const from = n.start('L3') - 0.1, w = W_(from);
-    const tSt = w('L3', 'stronger'), tMy = w('L3', 'Mythos'), tOn = w('L3', 'only'), tPa = w('L3', 'partners');
+    const tSt = w('L3', 'sibling'), tMy = w('L3', 'Mythos'), tOn = w('L3', 'only'), tPa = w('L3', 'partners');
     out.push({
       id: 'sibling', from,
       sfx: [[tSt, 'whoosh', 0.4], [tMy, 'swish', 0.6], [tMy + 0.2, 'rise', 0.4], [tPa, 'ding', 0.6]],
@@ -101,11 +102,11 @@ export default function (n) {
         suits.forEach((cfg, i) => {
           const t0 = tOn - 0.5 + i * 0.18, p = clamp((t - t0) / 0.7);
           if (p <= 0) return;
-          const x = lerp(1250, 640 + i * 150, ease.out(p));
-          s += at({ x, y: 1560 + (i % 2) * 20, s: 1.0 }, person(cfg, { ...idle(t, i + 3), view: 'back', stride: p < 1 ? Math.sin(t * 12 + i) * 0.7 : 0, armR: 'down', armL: 'down' }));
+          const x = lerp(1250, 600 + i * 135, ease.out(p));
+          s += at({ x, y: 1405 + (i % 2) * 14, s: 0.85 }, person(cfg, { ...idle(t, i + 3), view: 'back', stride: p < 1 ? Math.sin(t * 12 + i) * 0.7 : 0, armR: 'down', armL: 'down' }));
         });
         // a VIP pass shown by the first partner on "partners"
-        if (t > tPa) s += at({ x: 600, y: 1000, s: pop(t, tPa) }, rect(-70, -45, 140, 90, { fill: '#fbf8f0', r: 10, sw: 5 }) + at({ x: -30 }, claudeSpark(24)) + rect(4, -18, 50, 10, { fill: '#c9bfae', stroke: 'none', r: 4 }) + rect(4, 4, 40, 10, { fill: '#c9bfae', stroke: 'none', r: 4 }));
+        if (t > tPa) s += at({ x: 520, y: 960, s: pop(t, tPa) }, rect(-70, -45, 140, 90, { fill: '#fbf8f0', r: 10, sw: 5 }) + at({ x: -30 }, claudeSpark(24)) + rect(4, -18, 50, 10, { fill: '#c9bfae', stroke: 'none', r: 4 }) + rect(4, 4, 40, 10, { fill: '#c9bfae', stroke: 'none', r: 4 }));
         return zcam({ zoom, fx: 560, fy: 820 }, s);
       },
     });
@@ -124,9 +125,10 @@ export default function (n) {
         const dusk = ramp(t, tFr - 0.2, tEv + 0.4);
         let s = officeSet({ t, floorY: 1300, doorX: null, winX: 640, winY: 600, winW: 560, winH: 460, dusk: dusk > 0.5 ? 1 : 0, clock: false, board: false, logo: { x: 190, y: 420, s: 0.9 } });
         if (dusk > 0) s += rect(-300, -300, W + 600, 1600, { fill: '#ff9a4a', stroke: 'none', op: 0.12 * dusk });
-        // calendar flips
-        const day = t < tTh ? 9 : t < tTh + 0.25 ? 10 : t < tTh + 0.5 ? 11 : 12;
-        s += at({ x: 200, y: 760, s: 0.95 }, wallCalendar({ w: 210, h: 240, header: day === 12 ? 'FRI' : 'JUNE', big: String(day), color: SPARK }));
+        // the wall clock races through three days, then settles at twenty past five
+        const spin = ramp(t, tTh - 0.1, tFr, ease.inOut);
+        const hh = 5.35 + (spin - 1) * 72, h12 = ((hh % 12) + 12) % 12;
+        s += at({ x: 200, y: 760 }, wallClock(t, { r: 96, hour: h12, minute: (h12 % 1) * 60 }));
         // Dario at his desk, waist-up
         const seen = t > tLe + 0.2;
         s += at({ x: 560, y: 1480, s: 2.0 }, person(dario, { ...idle(t, 1), legs: false, face: seen ? 0 : 0.4, lookX: seen ? 0 : 0.5, lookY: seen ? 0.6 : 0, mood: seen ? 'worried' : 'neutral', armL: [-90, -170], armR: [90, -170] }));
@@ -162,7 +164,7 @@ export default function (n) {
         s += at({ x: 520, y: 1430, s: 2.05 }, person(lutnick, { ...idle(t, 2), legs: false, face: lerp(0.1, -0.1, up), lookX: up > 0.5 ? -0.2 : 0.2, lookY: up > 0.5 ? 0 : 0.6, mood: 'happy', mouth: up > 0.5 ? 'grin' : 'smile',
           armR: up > 0.5 ? [160, -300] : [70 + Math.sin(t * 18) * 14 * (t < tLu - 0.25 ? 1 : 0), -150], armL: [-90, -160], holdR: up > 0.5 ? hold : '' }));
         s += at({ x: 540, y: 1330 }, execDesk(920, 360));
-        if (up <= 0.5) s += at({ x: 600, y: 1205, sy: 0.4 }, govLetter({ sign, p: 1, w: 380, h: 500 }));
+        if (up <= 0.5) s += at({ x: 600, y: 1195, sy: 0.35, s: 0.8 }, paper(380, 500, { lines: 7 }));
         s += at({ x: 250, y: 1190, s: 0.9 }, deskLamp({ on: 1 }));
         return zcam({ zoom, fx: 540, fy: 900 }, s);
       },
@@ -233,7 +235,7 @@ export default function (n) {
         // colleague behind, staring
         s += at({ x: 870, y: 1250, s: 1.2 }, person(staff[0], { ...idle(t, 6), face: -0.6, lookX: -0.8, lookY: 0.3, mood: blocked ? 'surprised' : 'neutral', mouth: blocked ? 'o' : undefined, armL: 'chin', armR: 'hip' }));
         s += at({ x: 470, y: 1500, s: 1.95 }, person(staff[2], { ...idle(t, 5), legs: false, face: blocked ? -0.1 : 0.35, lookX: blocked ? -0.1 : 0.5, lookY: blocked ? 0 : 0.5, mood: blocked ? 'sad' : 'happy', mouth: blocked ? 'wavy' : undefined, sweat: t > tSt,
-          armL: blocked ? [-130, -330] : [-80, -170], armR: [80, -170], holdL: blocked ? at({ y: -10 }, badge({ w: 90, h: 120 })) : '' }));
+          armL: blocked ? [-125, -335] : [-80, -170], armR: [80, -170], holdL: blocked ? at({ x: -44, y: 0 }, badge({ w: 104, h: 136, denied: ramp(t, tSt, tSt + 0.25) })) : '' }));
         s += at({ x: 540, y: 1330 }, desk(900, 380, { top: '#c9a477', front: '#a0764e' }));
         s += at({ x: 650, y: 1290, s: 0.95 }, laptop({ screen: blocked ? chatScreen({ state: 'off' }) : chatScreen({ t }) }));
         s += at({ x: 220, y: 1290, s: 0.6 }, plantPot(1, t));

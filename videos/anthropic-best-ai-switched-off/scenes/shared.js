@@ -24,11 +24,12 @@ export function poster(st = {}) {
   s += at({ x: gateX, y: gateY, sx: -1 }, boomGate({ down: drop, len: 940 }));
   // the locked-out crowd, looking up at the machine, passports held up; the engineer turns to us holding up her badge
   const push = st.bonk || 0;
-  s += at({ x: 440, y: 1480 + push, s: 1.05 }, person(users[0], { ...idle(c, 2), face: 0.35, lookX: 0.5, lookY: -0.7, mood: 'worried', armL: [-112, -440], armR: 'hip', holdL: at({ y: -30 }, passport({ color: '#8a2a34' })) }));
-  s += at({ x: 655, y: 1500 + push, s: 1.08 }, person(users[3], { ...idle(c, 3), face: -0.1, lookX: -0.1, lookY: -0.8, mood: 'angry', armR: [112, -450], armL: 'hip', holdR: at({ y: -30 }, passport({ color: '#2c4a78' })) }));
-  s += at({ x: 875, y: 1490 + push, s: 1.06 }, person(staff[2], { ...idle(c, 5), face: lerp(-0.5, -0.1, shock), lookX: lerp(-0.6, -0.1, shock), lookY: shock > 0.5 ? 0 : -0.7,
+  s += at({ x: 420, y: 1480 + push, s: 1.05 }, person(users[0], { ...idle(c, 2), face: 0.35, lookX: 0.5, lookY: -0.7, mood: 'worried', armL: [-112, -440], armR: 'hip', holdL: at({ y: -30 }, passport({ color: '#8a2a34' })) }));
+  s += at({ x: 890, y: 1500 + push, s: 1.04 }, person(users[3], { ...idle(c, 3), face: -0.3, lookX: -0.3, lookY: -0.8, mood: 'angry', armR: [100, -450], armL: 'hip', holdR: at({ y: -30 }, passport({ color: '#2c4a78' })) }));
+  // the Anthropic engineer in the middle, her staff badge held up high
+  s += at({ x: 650, y: 1490 + push, s: 1.06 }, person(staff[2], { ...idle(c, 5), face: lerp(-0.5, 0, shock), lookX: lerp(-0.6, 0, shock), lookY: shock > 0.5 ? 0 : -0.7,
     mood: shock > 0.5 ? 'surprised' : 'neutral', mouth: shock > 0.5 ? 'gasp' : undefined, wide: shock > 0.5, sweat: shock > 0.5,
-    armR: [104, -450], armL: 'hip', holdR: at({ y: -10 }, badge({ w: 100, h: 132 })) }));
+    armR: [112, -480], armL: 'hip', holdR: at({ x: 6, y: -6 }, badge({ w: 122, h: 158, denied: st.denied || 0 })) }));
   // Trump, left foreground, pointing up at the barrier
   const pt = st.point ?? 1;
   s += at({ x: 150, y: 1640, s: 1.36 }, trump({ ...idle(c, 1), face: 0.45, lookX: 0.7, lookY: -0.3, mood: 'smug', armR: [lerp(90, 176, pt), lerp(-150, -420, pt)], armL: 'hip' }));

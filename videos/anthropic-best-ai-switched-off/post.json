@@ -3,8 +3,19 @@
   "publish_at": "2026-12-18 03:00",
   "youtube": {
     "title": "Why Anthropic Switched Off Its Best AI",
-    "description": "In June 2026 a letter from Commerce Secretary Howard Lutnick put Anthropic's top models under export controls, and Anthropic switched them off for every customer on Earth.\n\n#shorts #business #anthropic #claude #ai",
-    "tags": ["anthropic", "claude", "fable 5", "mythos 5", "export controls", "trump", "lutnick", "ai", "business", "shorts"],
+    "description": "In June 2026 a letter from Commerce Secretary Howard Lutnick put Anthropic's two top AI models under export controls, and Anthropic switched them off for every customer.\n\n#shorts #business #anthropic #claude #ai",
+    "tags": [
+      "anthropic",
+      "claude",
+      "fable 5",
+      "mythos 5",
+      "export controls",
+      "trump",
+      "lutnick",
+      "ai",
+      "business",
+      "shorts"
+    ],
     "category_id": "27",
     "made_for_kids": false,
     "synthetic_media": false,

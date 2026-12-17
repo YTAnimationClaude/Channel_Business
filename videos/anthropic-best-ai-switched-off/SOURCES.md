@@ -188,3 +188,22 @@ No source found gives the number of customers affected or the money lost; do not
 - Mythos 5 access after July 1 beyond the cleared US group is unclear.
 - Who formally issued it: Lutnick's letter (Bloomberg, Wikipedia) vs "the Bureau of Industry and Security" (Lawfare).
   Both are the Commerce Department; "the Commerce Secretary" is safe.
+
+## Added after the gate review (2026-12-17, anthropic.com launch post read directly)
+
+- **"its most powerful public model" (L2).** Anthropic, June 9, 2026 launch post: "Fable 5's capabilities exceed those of any
+  model we've ever made generally available." https://www.anthropic.com/news/claude-fable-5-mythos-5 . Also TechCrunch,
+  June 9 ("its most powerful model publicly"). Primary source plus one independent report.
+- **"Anthropic's best AI" (hook, title).** The two models were Anthropic's top models in June 2026: Fable 5 as above; Mythos 5,
+  launch post: "It's the same underlying model as Fable 5, but with the safeguards lifted in some areas" and "It has the
+  strongest cybersecurity capabilities of any model in the world." Wikipedia, "Claude Mythos": "the two models are identical
+  apart from their safeguards".
+- **"Its sibling, Mythos 5, with fewer safeguards, went only to partners" (L3).** Launch post: "Claude Mythos 5 is restricted to
+  Glasswing partners (with cyber safeguards lifted)"; redeploying post (June 30): "Mythos 5, which has fewer safeguards, was only
+  released to a small number of trusted Project Glasswing partners". The earlier draft's "stronger sibling" was dropped: Anthropic
+  calls them the same underlying model.
+- **"Mythos came back for a small group of US organizations" (L13).** Redeploying post: "We have also restored access to
+  Mythos 5 for a set of US organizations, following the US government's approval on June 26." Wikipedia: "On June 26, Anthropic
+  started to restore access to Mythos to some U.S. organizations." No number is given by Anthropic, so the script gives none (the
+  earlier draft's "about a hundred" rested on search summaries only and was dropped).
+- **"Even its own foreign staff" (hook).** Anthropic, June 12: "including foreign national Anthropic employees" (item 3).

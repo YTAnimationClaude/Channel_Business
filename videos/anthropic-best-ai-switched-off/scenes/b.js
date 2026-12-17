@@ -17,7 +17,8 @@ export default function (n) {
   const out = [];
   const W_ = (from) => (id, word, nth) => n.word(id, word, nth) - from;
 
-  // 9. danger: Dario holds the letter up close and reads; on "say" he flips it to look at the back: blank; on "danger"
+  // 9. danger: Dario holds the letter up close and reads; on "say" an empty dashed box with a "?" pops up where the reason
+  //    should be; on "danger"
   //    question marks pop round his head.
   {
     const from = n.start('L9') - 0.1, w = W_(from);
@@ -29,9 +30,11 @@ export default function (n) {
         const zoom = tween(t, 0, ctx.dur, 1.04, 1.1, ease.linear);
         let s = officeSet({ t, floorY: 1300, doorX: null, winX: 760, winY: 560, winW: 520, winH: 440, dusk: 1, clock: true, board: false, logo: null });
         s += rect(-300, -300, W + 600, 1600, { fill: '#ff9a4a', stroke: 'none', op: 0.12 });
-        const flip = ramp(t, tSay - 0.15, tSay + 0.15);
-        const back = flip > 0.5;
-        const sheet = at({ sx: Math.abs(Math.cos(flip * Math.PI)) * (back ? -1 : 1) }, govLetter({ w: 560, h: 740, blank: back }));
+        const back = t > tSay;
+        const hole = pop(t, tSay);
+        let sheet = govLetter({ w: 560, h: 740, p: 0.35 });
+        // where the reason should be: an empty dashed box with a question mark
+        if (hole > 0) sheet += at({ y: 140, s: hole }, `<rect x="-220" y="-110" width="440" height="220" rx="14" fill="#fff6c8" stroke="${C.red}" stroke-width="8" stroke-dasharray="26 18"/>` + text('?', 0, 50, { size: 170, font: 'marker', fill: C.red }));
         s += at({ x: 540, y: 1560, s: 2.2 }, person(dario, { ...idle(t, 1), legs: false, face: back ? 0.2 : -0.05, lookX: back ? 0.3 : 0, lookY: -0.1, mood: back ? 'worried' : 'neutral', mouth: back ? 'wavy' : undefined,
           armL: [-120, -260], armR: [120, -260] }));
         s += at({ x: 540, y: 1140, s: 0.62 }, sheet);
@@ -149,7 +152,7 @@ export default function (n) {
   //     on "hundred" a line of people with small US flags files in. Fable 5 stays chained and dark.
   {
     const from = n.start('L13') - 0.1, w = W_(from);
-    const tTw = w('L13', 'Two'), tLa = w('L13', 'later'), tMy = w('L13', 'Mythos'), tBa = w('L13', 'back'), tHu = w('L13', 'hundred');
+    const tTw = w('L13', 'Two'), tLa = w('L13', 'later'), tMy = w('L13', 'Mythos'), tBa = w('L13', 'back'), tHu = w('L13', 'small');
     out.push({
       id: 'back', from,
       sfx: [[tTw, 'tick', 0.4], [tTw + 0.15, 'tick', 0.4], [tTw + 0.3, 'tick', 0.4], [tMy, 'crunch', 0.5], [tBa, 'rise', 0.6], [tHu, 'cheer', 0.4]],
@@ -172,9 +175,9 @@ export default function (n) {
         walkers.forEach((cfg, i) => {
           const t0 = tHu - 1.0 + i * 0.25, p = clamp((t - t0) / 1.4);
           if (p <= 0) return;
-          const x = lerp(1250, 480 + i * 170, ease.out(p));
+          const x = lerp(1250, 470 + i * 140, ease.out(p));
           const flag = at({ y: -10, s: 0.32 }, usFlagPole(t + i, { pole: 300, w: 200, h: 130 }));
-          s += at({ x, y: 1590 + (i % 2) * 24, s: 1.0 }, person(cfg, { ...idle(t, i + 3), face: -0.5, lookX: -0.6, lookY: -0.5, mood: 'happy', stride: p < 1 ? Math.sin(t * 12 + i) * 0.7 : 0, armR: [100, -330], armL: 'down', holdR: flag }));
+          s += at({ x, y: 1405 + (i % 2) * 14, s: 0.85 }, person(cfg, { ...idle(t, i + 3), face: -0.5, lookX: -0.6, lookY: -0.5, mood: 'happy', stride: p < 1 ? Math.sin(t * 12 + i) * 0.7 : 0, armR: [100, -330], armL: 'down', holdR: flag }));
         });
         return zcam({ zoom, fx: 560, fy: 900 }, s);
       },
@@ -187,11 +190,10 @@ export default function (n) {
     const tJu = w('L14', 'July'), tFa = w('L14', 'Fable'), tRe = w('L14', 'returned');
     out.push({
       id: 'july', from,
-      sfx: [[tJu, 'pop', 0.6], [tFa, 'crunch', 0.5], [tRe, 'rise', 0.6], [tRe + 0.2, 'cheer', 0.5]],
+      sfx: [[tJu, 'whoosh', 0.4], [tFa, 'crunch', 0.5], [tRe, 'rise', 0.6], [tRe + 0.2, 'cheer', 0.5]],
       render(t, ctx) {
         const zoom = tween(t, 0, ctx.dur, 1.02, 1.08, ease.linear);
         let s = machineHall({ t, floorY: 1300, lights: 1, logo: { x: 540, y: 260 } });
-        s += at({ x: 920, y: 600, s: pop(t, tJu - 0.05) }, wallCalendar({ w: 200, h: 230, header: 'JULY', big: '1', color: SPARK }));
         const free = ramp(t, tFa - 0.05, tFa + 0.3), on = ramp(t, tRe - 0.15, tRe + 0.2);
         s += at({ x: 520, y: 1260, s: 0.9 }, modelTower({ t, label: 'FABLE 5', on, glow: on, face: on > 0.5 ? 'happy' : 'sleep', chain: 1 - free, bounce: on > 0.5 ? Math.abs(Math.sin((t - tRe) * 7)) * 12 : 0 }));
         // the chain links falling to the floor

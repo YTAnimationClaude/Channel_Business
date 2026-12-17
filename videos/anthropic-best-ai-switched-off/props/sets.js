@@ -51,7 +51,8 @@ export function modelTower({ on = 1, face = 'happy', glow = 0, t = 0, look = 0, 
     for (let k = 0; k < 5; k++) b += line(20 + k * 22, y + 12, 20 + k * 22, y + 40, { sw: 5, stroke: 'rgba(0,0,0,0.35)' });
   }
   // name plate
-  if (label) b += rect(-120, -88, 240, 56, { fill: CREAM, r: 8, sw: 5 }) + text(label, 0, -46, { size: 40, font: 'print', fill: INK, weight: 700, ls: 3 });
+  // name plate at the top of the cabinet, so it stays clear of the caption band
+  if (label) b += rect(-120, -604, 240, 56, { fill: CREAM, r: 8, sw: 5 }) + text(label, 0, -562, { size: 40, font: 'print', fill: INK, weight: 700, ls: 3 });
   // head: round screen
   const hy = -790;
   b += rect(-40, -640, 80, 40, { fill: '#3d3c48', sw: 6 });
@@ -219,9 +220,15 @@ export function passport({ color = '#7a2a34', w = 120, h = 168 } = {}) {
 }
 
 // An employee badge on a lanyard. Origin = clip at the top of the card. color = the strap.
-export function badge({ color = CLAY, w = 90, h = 120 } = {}) {
-  return rect(-w / 2, 0, w, h, { fill: '#fbf8f0', r: 10, sw: 5 }) + rect(-w / 2, 0, w, 26, { fill: color, stroke: 'none', r: 8 }) +
-    at({ x: 0, y: 66 }, anthropicMark(36)) + rect(-14, -8, 28, 16, { fill: '#8d8a86', r: 4, sw: 3 });
+// denied 0..1 turns the card red with a cross.
+export function badge({ color = CLAY, w = 110, h = 144, denied = 0 } = {}) {
+  let s = path(`M${-w * 0.3},${-70} L0,-8 L${w * 0.3},${-70}`, { stroke: color, sw: 8, fill: 'none' });
+  s += rect(-w / 2, 0, w, h, { fill: '#fbf8f0', r: 12, sw: 6 }) + rect(-w / 2, 0, w, 30, { fill: color, stroke: 'none', r: 10 }) + rect(-w / 2, 0, w, h, { fill: 'none', r: 12, sw: 6 });
+  s += rect(-16, -10, 32, 18, { fill: '#8d8a86', r: 4, sw: 3 });
+  s += at({ x: 0, y: 84 }, anthropicMark(h * 0.36));
+  if (denied > 0) s += rect(-w / 2, 0, w, h, { fill: '#e2463a', stroke: 'none', r: 12, op: 0.55 * denied }) +
+    at({ x: 0, y: h * 0.56, s: denied }, path('M-34,-34 L34,34 M34,-34 L-34,34', { stroke: '#fff', sw: 16 }) + path('M-34,-34 L34,34 M34,-34 L-34,34', { stroke: '#c2261c', sw: 8 }));
+  return s;
 }
 
 // A boom barrier that swings down. Origin = the post's foot. down 0..1 (0 = up). len = arm length to the right.

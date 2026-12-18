@@ -44,7 +44,7 @@ changes the rules above and the jobs below. With it `false`, everything works by
 "The pilot" below means autopilot's own approval (`approved_by: "autopilot"`). Since 2026-12-17 it is no longer a
 job of its own (the `auto` job, three times a day, was retired with the dispatcher): the daily `round` starts builds
 and settles cards, each `build` session carries its own video through the gate to YouTube ("Auto-advance"), and
-`learn` reviews the numbers every 3 days.
+`learn` reviews the numbers every 2 days.
 
 - **Models (2026-12-17).** Every session that makes, revises, voices, publishes, learns or researches runs on Opus 5.5
   at high effort. Only the round runs on Sonnet 5.5 at medium effort (the owner's shared round contract,
@@ -334,9 +334,9 @@ the final video runs these steps itself ("Auto-advance").
 5. If `published.json` shows the upload failed 3 times: `error` with its `last_error`, status kept, and remove
    this slug from `meta/schedule.reserved`.
 
-### learn: every 3 days, learn from the feedback and the numbers (Opus 5.5 at high effort)
+### learn: every 2 days, learn from the feedback and the numbers (Opus 5.5 at high effort)
 
-Owner, 2026-12-17: "Everyone should have a learner that every 3 days learns from feedback, also for the agents".
+Owner, 2026-12-17: "Everyone should have a learner that every 3 days learns from feedback, also for the agents". Since 2026-12-18 it runs **every 2 days** (owner, 2026-12-18: "move the learner to every 2 days not 3").
 This one job holds both the feedback learner (until 2026-12-17 queued after 5 new notes or within a day) and the
 pilot's `review` of the numbers (owner, 2026-12-17: "every 3 days you do a check to see which videos did better
 than others and you maybe change something to make them better you have full changing powers"); it may also improve
@@ -345,11 +345,11 @@ the catch-all and the look at the numbers.
 
 Started by the round (round step 5), title `Sketchy Business · learn`, when `last_learn` (the latest of
 `meta/learn.last_started`, which the round writes when it STARTS a learn session, `meta/learn.last_run` and
-`meta/autopilot.last_review`, the old review's mark) is 71 hours 30 minutes old or more
+`meta/autopilot.last_review`, the old review's mark) is 47 hours 30 minutes old or more
 (three days, `autopilot.learn_every_days` in `channel.json`, less half an hour so the daily round never slips a
 day). State in `meta/learn`: `last_at` (newest
 feedback handled), `last_started` (written by the round when it starts this session, so the rhythm is counted from
-start to start and never slips to every 4 days), `last_run`, `running_since`, `worker`, `worker_started`,
+start to start and never slips to every 3 days), `last_run`, `running_since`, `worker`, `worker_started`,
 `last_summary` (shown on the board for a week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
 
 1. **Claim.** `get` `meta/learn` (create with `set` `{}` if missing). Stop if another learn worker holds it
@@ -376,7 +376,7 @@ start to start and never slips to every 4 days), `last_run`, `running_since`, `w
       look (`docs/STYLE.md`, `engine/` defaults), which ideas come next (re-rank the board, drop weak ideas, tell
       `refill` what to look for in an "Ideas:" line), the posting times and how many videos a day, the autopilot numbers in `channel.json`. Judge each earlier change by the videos made after it:
       keep it, sharpen it, or undo it and say so.
-4. **The agents' own instructions** ("also for the agents"). Read the last 3 days of `meta/round.log`, the cards'
+4. **The agents' own instructions** ("also for the agents"). Read the last 2 days of `meta/round.log`, the cards'
    `error`s, `restarts`, `round_restarts` and gate failures, the `jobs` documents and the `refill` and `learn`
    summaries. Where an instruction made sessions fail, wait, repeat work or waste tokens (a step that keeps
    failing, an unclear or contradicting rule, a check that catches nothing), sharpen it where it lives: this file,
@@ -518,11 +518,11 @@ not `true`; the rest always run.
    is not read: the page writes it whenever it is open. Then set `meta/refill.running_since` and
    `jobs/job-refill-count-50` `queued` (title `Sketchy Business · new ideas`); step 6 writes `last_started` when it
    starts the session.
-5. **Learner** every 3 days: when `last_learn` (the latest of `meta/learn.last_started`, `meta/learn.last_run` and
-   `meta/autopilot.last_review`) is 71 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
+5. **Learner** every 2 days: when `last_learn` (the latest of `meta/learn.last_started`, `meta/learn.last_run` and
+   `meta/autopilot.last_review`) is 47 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
    `started` with a session still running; the page's `running_since` alone does not count): set
    `meta/learn.running_since` and `jobs/job-learn` `queued` (title `Sketchy Business · learn`); when step 6 starts
-   it, it writes `meta/learn.last_started` = now (with `if_version`), so the next learner is due 3 days after this
+   it, it writes `meta/learn.last_started` = now (with `if_version`), so the next learner is due 2 days after this
    one STARTED, not after it finished. A `job-learn` that the page queued while it is not due stays `queued` and is
    not started.
 6. **Start the sessions.** Every `jobs` document `queued` (or `starting` from the old dispatcher), in this order:

@@ -14,7 +14,7 @@ sketchybusiness | Sketchy Business | https://github.com/YTAnimationClaude/Channe
   `Sketchy Business · round`, tags `["idea-board-auto", "sketchybusiness"]`, prompt line `job=round`. Every round is
   a new session, so nothing reads yesterday's history.
 - The round follows the `round` section of `ideas/AUTOMATION.md`: it settles and requeues cards, starts builds to
-  fill every slot of the next 48 hours, starts `refill` when ideas run low and `learn` every 3 days, then starts
+  fill every slot of the next 48 hours, starts `refill` when ideas run low and `learn` every 2 days, then starts
   every queued job itself with create_session (Opus 5.5 at high effort, at most 10 sessions a round), archives this
   channel's finished sessions and writes `meta/round` on the board.
 - The owner's taps (Request changes, Approve voice, Approve & publish, Retry) wait for the next round, up to 24

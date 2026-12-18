@@ -20,7 +20,7 @@ and written down in this repository as they go.
 5. Keys and tokens are never written into files, commits or chat.
 
 **Autopilot (owner, 2026-12-17, in chat):** the channel posts by itself, three videos a day, 8 hours apart, with no
-taps from the owner, and reviews its own numbers every 3 days with "full changing powers". While
+taps from the owner, and reviews its own numbers every 2 days with "full changing powers". While
 `autopilot.enabled` is `true` in `channel.json`: rule 1 and 2, the pilot's approval stands in for the Approve voice
 tap (exactly one ElevenLabs take per video, nothing else; free Kokoro when credits run low); "do not publish"
 below, the pilot's approval stands in for Approve & publish, only after the gate. **Daily round and learner
@@ -29,7 +29,7 @@ make them run every day on the same session otherwise they read too much cache e
 a learner that every 3 days learns from feedback, also for the agents"):** a fresh `round` session at 09:13 CET
 each day starts the work (it replaced the hourly dispatcher, the three-times-a-day pilot and the daily check), a
 build session carries its video through the gate and the one take to YouTube in the same session, and `learn`
-every 3 days learns from the owner's feedback and the numbers with **full power** (owner, 2026-12-17: "the learner should change anything at any tume so all the videos ideas also if that is the case that its decided by it whatever they want full power"): at any time it may change anything about future videos and the board, every rule in this file included (the standing rules too), every agent's instructions, the posting times and videos per day, the round's and autopilot's numbers, and the ideas themselves (re-rank, rewrite, keep, drop with a written reason, add). Its only limits are the safety floor in `ideas/AUTOMATION.md`, `learn`, "Full power": no keys or tokens anywhere; never `published.json`, `publish/` or `.github/`; never a video already published or scheduled on YouTube; never more than one ElevenLabs take per video and no other credit use; nothing against YouTube's policies (no hook the video does not back up, nothing unproven about a real person or company stated as fact). Every
+every 2 days (since 2026-12-18; owner: "move the learner to every 2 days not 3") learns from the owner's feedback and the numbers with **full power** (owner, 2026-12-17: "the learner should change anything at any tume so all the videos ideas also if that is the case that its decided by it whatever they want full power"): at any time it may change anything about future videos and the board, every rule in this file included (the standing rules too), every agent's instructions, the posting times and videos per day, the round's and autopilot's numbers, and the ideas themselves (re-rank, rewrite, keep, drop with a written reason, add). Its only limits are the safety floor in `ideas/AUTOMATION.md`, `learn`, "Full power": no keys or tokens anywhere; never `published.json`, `publish/` or `.github/`; never a video already published or scheduled on YouTube; never more than one ElevenLabs take per video and no other credit use; nothing against YouTube's policies (no hook the video does not back up, nothing unproven about a real person or company stated as fact). Every
 session that makes, voices, publishes, learns or researches runs on Opus 5.5 at high effort; only the round, which
 starts sessions and settles cards by plain rules, runs on Sonnet 5.5 at medium effort (the owner's shared round
 contract). The whole arrangement, its limits and how to stop it: `ideas/AUTOMATION.md`, "Autopilot", `round` and
@@ -112,7 +112,7 @@ on the artifact). What the owner decided for it:
 
 ## Learned from the numbers
 
-Written by the `learn` job every 3 days (`ideas/AUTOMATION.md`; until 2026-12-17 the pilot's `review`); every build reads it. One dated line per
+Written by the `learn` job every 2 days (`ideas/AUTOMATION.md`; until 2026-12-17 the pilot's `review`); every build reads it. One dated line per
 change: what changed, the numbers behind it, when it is judged again.
 
 - 2026-12-17 (first review, 5 videos, public numbers only): **titles name the famous company and the famous rival or

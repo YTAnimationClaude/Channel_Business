@@ -22,6 +22,16 @@ const contract = (signed = 0) => rect(-150, -190, 300, 380, { fill: '#fffdf6', s
   line(-110, 120, -10, 120, { sw: 4 }) + line(20, 120, 120, 120, { sw: 4 }) +
   (signed ? path('M-104,110 c12,-26 20,-26 18,-4 c-2,18 16,-26 26,-18 c10,8 -4,18 10,12 c14,-6 20,-16 30,-8', { sw: 4, stroke: C.blueDark }) : '');
 
+// A kraft-brown box of desk things (plant, mug, framed photo) carried by a laid-off crew member. Origin = bottom centre.
+function deskBox() {
+  let s = '';
+  s += at({ x: 40, y: -120, r: 8 }, rect(-34, -70, 68, 80, { fill: '#7a5a3a', r: 4, sw: 5 }) + rect(-24, -60, 48, 56, { fill: '#9fc0d8', sw: 3 }));
+  s += at({ x: -40, y: -118 }, path('M0,0 C-30,-40 -40,-80 -10,-100 M0,0 C10,-50 30,-70 40,-90 M0,0 C-6,-40 0,-70 4,-110', { stroke: '#4f8a3c', sw: 10 }) + rect(-26, -10, 52, 34, { fill: '#c0582f', sw: 5, r: 3 }));
+  s += at({ x: 0, y: -122 }, rect(-20, -40, 40, 44, { fill: '#fbf8f0', sw: 5, r: 5 }) + path('M20,-30 C40,-30 40,-6 20,-8', { sw: 5 }));
+  s += cardboardBox({ w: 180, h: 120, d: 36, color: '#a8743f', flaps: 0.5 });
+  return s;
+}
+
 export default function (n) {
   const out = [];
   const W_ = (from) => (id, word, nth) => n.word(id, word, nth) - from;
@@ -192,8 +202,8 @@ export default function (n) {
         }
         // close: two crew members with a box and a roller bag, walking left
         const walk = Math.sin(t * 7);
-        s += at({ x: 640 - t * 40, y: 1560, s: 1.55 }, person(crew[0], { ...idle(t, 1), face: -0.6, lookX: -0.8, lookY: 0.2, mood: 'sad', mouth: 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -6, armL: [-60, -200], armR: [60, -200],
-          holdL: at({ x: 60, y: 0 }, cardboardBox({ w: 170, h: 120, d: 40 })) }));
+        s += at({ x: 640 - t * 40, y: 1560, s: 1.55 }, person(crew[0], { ...idle(t, 1), face: -0.6, lookX: -0.8, lookY: 0.2, mood: 'sad', mouth: 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -6, armL: [-95, -140], armR: [95, -140],
+          holdL: at({ x: 95, y: 62 }, deskBox()) }));
         s += at({ x: 930 - t * 40, y: 1620, s: 1.6 }, person(crew[1], { ...idle(t, 2), face: -0.6, lookX: -0.8, lookY: 0.4, mood: 'sad', mouth: 'frown', stride: -walk * 0.6, bob: Math.abs(walk) * -6, armL: 'down', armR: [130, -150],
           holdR: line(0, 0, 40, 120, { sw: 7 }) + rect(10, 110, 110, 150, { fill: '#2a2932', r: 14 }) + circle(30, 270, 12, { fill: '#5b5a60', sw: 4 }) + circle(100, 270, 12, { fill: '#5b5a60', sw: 4 }) }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.05), fx: 600, fy: 1000 }, s);
@@ -259,9 +269,9 @@ export default function (n) {
         // the two bankruptcies marked on the line, long before the fuel spike
         if (p > 0.6) chart += circle(pts[3][0], pts[3][1], 16, { fill: '#fffdf6', stroke: C.redDark, sw: 6 }) + circle(pts[5][0], pts[5][1], 16, { fill: '#fffdf6', stroke: C.redDark, sw: 6 });
         R += at({ x: 820, y: 700 }, chart);
-        R += at({ x: 840, y: 1620, s: 1.55 }, person(chief, { ...idle(t, 5), face: -0.3, lookX: -0.4, lookY: -0.6, mood: t > tH ? 'determined' : 'neutral', talk: t > tH && t < ctx.dur - 0.15 ? talk(t, 5) : 0, armL: t > tL ? [-60, -500] : 'down', armR: 'hip' }));
-        const slide = ramp(t, 0, 0.3, ease.out), slideR = ramp(t, 0.12, 0.42, ease.out);
-        let s = dl + dr + at({ clip: cl, x: lerp(-600, 0, slide) }, L) + at({ clip: cr, x: lerp(600, 0, slideR) }, R);
+        R += at({ x: 840, y: 1620, s: 1.55 }, person(chief, { ...idle(t, 5), face: -0.3, lookX: -0.4, lookY: -0.6, mood: t > tH ? 'determined' : 'neutral', talk: t > tH && t < ctx.dur - 0.15 ? talk(t, 5) : 0, armL: t > tL ? [-90, -420] : 'down', armR: 'hip' }));
+        const slide = ramp(t, 0, 0.16, ease.out), slideR = ramp(t, 0.06, 0.24, ease.out);
+        let s = rect(X0, -300, XW, H + 600, { fill: '#c9d3dc', stroke: 'none' }) + dl + dr + at({ clip: cl, x: lerp(-600, 0, slide) }, L) + at({ clip: cr, x: lerp(600, 0, slideR) }, R);
         s += path(`M570,-300 L570,${H + 300}`, { sw: 12 });
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.04), fx: 540, fy: 900 }, s);
       },

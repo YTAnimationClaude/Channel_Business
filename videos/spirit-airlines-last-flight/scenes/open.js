@@ -31,7 +31,7 @@ export function posterScene(t, { k = 1, glow = 0, talkT = 0 } = {}) {
     armL: [(cx + 60 - 700) / 1.4, -40], armR: [100, -150] }));
   s += at({ x: 690, y: 1160 }, execDesk(760, 420));
   // the yellow model plane on the desk, right
-  s += at({ x: 830, y: 1125 }, modelPlane(0.36, { lit: 0 }));
+  s += at({ x: 790, y: 1125 }, modelPlane(0.31, { lit: 0 }));
   // the cheque on the desk, sliding left toward the boss
   if (glow > 0) for (const [x, y, r] of [[-230, -110, 30], [230, -130, 24], [250, 100, 20]]) s += at({ x: cx + x, y: 1060 + y, s: glow }, sparkle(r));
   s += at({ x: cx, y: 1070, r: lerp(4, -6, k), s: 0.44 }, bigCheque());
@@ -95,7 +95,7 @@ export default function (n) {
         s += at({ x: 600, y: 1020 }, rect(-70, -40, 140, 40, { fill: '#3a3942', r: 8 }) + line(0, -40, 0, -230, { sw: 16 }));
         s += at({ x: 600, y: 820, s: P * 0.92, r: -4 + wob(t, 0.5, 1) }, plane);
         // the boss, waist-up at left, sweating
-        s += at({ x: 205, y: 1500, s: 2.3 }, person(boss, { ...idle(t, 2), legs: false, face: 0.6, lookX: 0.9, lookY: -0.1, mood: t > t90 ? 'surprised' : 'worried', mouth: t > t90 ? 'gasp' : 'wavy', wide: t > t90, sweat: t * 0.8, armL: 'down', armR: [130, -260] }));
+        s += at({ x: 265, y: 1500, s: 2.3 }, person(boss, { ...idle(t, 2), legs: false, face: 0.6, lookX: 0.9, lookY: -0.1, mood: t > t90 ? 'surprised' : 'worried', mouth: t > t90 ? 'gasp' : 'wavy', wide: t > t90, sweat: t * 0.8, armL: 'down', armR: [130, -260] }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.08), fx: 600, fy: 820 }, at({ x: shake(t, tA, 6, 0.3) }, s));
       },
     });
@@ -179,10 +179,9 @@ export default function (n) {
         s += judgeAt(t, { g, mood: t > tA ? 'surprised' : 'neutral', mouth: t > tA ? 'o' : undefined, look: leaving ? 0.6 : 0.5 });
         s += at({ x: 540, y: 930 }, bench(780, 560));
         s += at({ x: 400, y: 900, r: -4 }, petition());
-        s += at({ x: 440, y: 884, s: pop(t, tA, 0.3), r: 5 }, petition());
         const walk = Math.sin(t * 14) * (leaving ? outK > 0 && outK < 1 : back < 1 && back > 0 ? 1 : 0);
         s += at({ x: bx, y: 1700, s: 1.75 }, person(boss, { ...idle(t, 2), face: leaving ? 0.7 : -0.6, lookX: leaving ? 1 : -0.8, lookY: leaving ? 0 : -0.6,
-          mood: leaving ? 'happy' : 'sad', mouth: leaving ? 'grin' : 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -8, armL: leaving ? 'cheer' : 'down', armR: leaving ? 'cheer' : [80, -240],
+          mood: leaving ? 'happy' : 'sad', mouth: leaving ? 'grin' : 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -8, armL: leaving ? 'cheer' : 'down', armR: leaving ? 'cheer' : [90, -330],
           holdR: leaving ? '' : at({ y: -10, r: 10, s: 0.5 }, petition()) }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.03, 1.08), fx: 540, fy: 1000 }, at({ y: shake(t, tA, 10, 0.35) }, s));
       },

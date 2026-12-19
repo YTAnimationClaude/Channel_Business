@@ -10,7 +10,7 @@ import { washingtonOffice, deskFlag } from '../props/borrowed.js';
 import { spiritPlane } from '../props/plane.js';
 import { spiritSign, SPIRIT_YELLOW } from '../props/logos.js';
 import { googleG } from '../props/google.js';
-import { gate, departureBoard, seatRow, lendersRoom, longTable, apronView, dawnSky, X0, XW } from '../props/sets.js';
+import { priceGauge, gate, departureBoard, seatRow, lendersRoom, longTable, apronView, dawnSky, X0, XW } from '../props/sets.js';
 import { bigCheque } from './open.js';
 import { boss, officials, lenders, passengers, crew, chief } from '../cast.js';
 
@@ -145,10 +145,10 @@ export default function (n) {
   {
     const from = n.start('L12') - 0.1, w = W_(from);
     const t34 = w('L12', '34'), tE = w('L12', 'every'), tC = w('L12', 'cancelled');
-    const rows = [['MIAMI', '6:00', 'ON TIME'], ['NEWARK', '6:20', 'ON TIME'], ['HOUSTON', '6:40', 'ON TIME'], ['SAN JUAN', '7:00', 'ON TIME'], ['BOSTON', '7:15', 'ON TIME'], ['CHICAGO', '7:30', 'ON TIME']];
+    const rows = [['FT LAUDERDALE', '6:00', 'ON TIME'], ['ORLANDO', '6:20', 'ON TIME'], ['LAS VEGAS', '6:40', 'ON TIME'], ['DETROIT', '7:00', 'ON TIME'], ['ATLANTA', '7:15', 'ON TIME'], ['LOS ANGELES', '7:30', 'ON TIME']];
     out.push({
       id: 'board', from,
-      sfx: [[tE, 'type', 0.8], [tC, 'fail', 0.25], [tC + 0.1, 'thud', 0.5]],
+      sfx: [[tE, 'type', 0.8], [tC + 0.1, 'thud', 0.6]],
       render(t, ctx) {
         const flips = rows.map((_, i) => i < 2 ? 1 : ramp(t, tE + (i - 2) * 0.12, tE + 0.25 + (i - 2) * 0.12, ease.linear));
         let s = rect(X0, -300, XW, 1550, { fill: '#9fa4ae', stroke: 'none' }) + rect(X0, -300, XW, 380, { fill: '#c8ccd2', stroke: 'none' }) + line(X0, 80, X0 + XW, 80, { sw: 5 });
@@ -247,7 +247,7 @@ export default function (n) {
         // left half: Spirit's gate wall
         let L = rect(X0, -300, XW, H + 600, { fill: '#d9c96a', stroke: 'none' }) + rect(X0, 1250, XW, H, { fill: '#5a5f7a', stroke: 'none' }) + line(X0, 1250, 600, 1250);
         L += at({ x: 300, y: 330 }, spiritSign({ w: 280, h: 90 }));
-        L += at({ x: 330, y: 640, s: 0.85 * (0.8 + 0.2 * pop(t, tF - 0.1, 0.35)) }, payrollGauge({ value: 1.0 + Math.sin(t * 30) * 0.01, label: 'FUEL', r: 150, warn: Math.floor(t * 6) % 2 }));
+        L += at({ x: 330, y: 640, s: 0.85 * (0.8 + 0.2 * pop(t, tF - 0.1, 0.35)) }, priceGauge({ value: 1.0 + Math.sin(t * 30) * 0.01, label: 'FUEL', r: 150, warn: Math.floor(t * 6) % 2 }));
         L += at({ x: 250, y: 1620, s: 1.55 }, person(boss, { ...idle(t, 2), face: 0.2, lookX: 0.3, lookY: -0.7, mood: 'worried', mouth: t > 0.2 && t < tH ? undefined : 'wavy', talk: t > 0.2 && t < tH - 0.2 ? talk(t, 2) : 0, armL: 'down', armR: [150, -400] }));
         // right half: the government's chart wall
         let R = rect(X0, -300, XW, H + 600, { fill: '#c9d3dc', stroke: 'none' }) + rect(X0, 1250, XW, H, { fill: '#2f3f63', stroke: 'none' }) + line(540, 1250, X0 + XW, 1250);

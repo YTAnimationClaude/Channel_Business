@@ -45,7 +45,7 @@ export function spiritPlane({ gear = 1, lit = 0, word = true, yellow = SPIRIT_YE
   if (gear > 0.02) {
     const g = gear;
     const wheel = (x, y, r) => circle(x, y, r, { fill: '#2a2932', sw: 5 }) + circle(x, y, r * 0.42, { fill: '#8d8a86', sw: 3 });
-    s += line(-30, -74, -30, -74 + 50 * g, { sw: 9 }) + wheel(-44, -74 + 50 * g, 24 * g) + wheel(-14, -74 + 50 * g, 24 * g);
+    s += line(110, -74, 110, -74 + 50 * g, { sw: 9 }) + wheel(96, -74 + 50 * g, 24 * g) + wheel(126, -74 + 50 * g, 24 * g);
     s += line(370, -76, 370, -76 + 52 * g, { sw: 8 }) + wheel(370, -76 + 56 * g, 19 * g);
   }
   if (dim) s += path(FUSE, { fill: '#0b1020', stroke: 'none', op: dim });

@@ -3,7 +3,7 @@
 // Spirit's yellow model plane stands on the table between them; through the window a grounded yellow jet at night.
 // Render: node tools/render.cjs videos/spirit-airlines-last-flight --entry thumbnail.js --stills 0
 import { makeVideo } from '../../engine/video.js';
-import { W, H, C, at, rect, circle, line, path } from '../../engine/core.js';
+import { W, H, C, at, rect, circle, line, path, zoomAt } from '../../engine/core.js';
 import { person } from '../../engine/character.js';
 import { sparkle } from '../../engine/props/stagecraft.js';
 import { moneyBag } from '../../engine/props/money.js';
@@ -16,6 +16,9 @@ import { bigCheque, modelPlane } from './scenes/open.js';
 import { lenders } from './cast.js';
 
 export function thumbnail() {
+  return zoomAt({ zoom: 1.17, fx: 540, fy: 330 }, inner());
+}
+function inner() {
   let s = lendersRoom({ t: 0.5 });
   s += at({ x: 540, y: 760, s: 0.95 }, spiritPlane({ dim: 0.25, lit: 0 }));
   s += at({ x: 540, y: 330 }, spiritSign({ w: 440, h: 150, glow: 1 }));

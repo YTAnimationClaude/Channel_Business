@@ -138,3 +138,23 @@ export function longTable(w = 1200, { h = 500, top = '#2a2525', front = '#3a3232
   return path(`M${-w / 2 + 40},-50 L${w / 2 - 40},-50 L${w / 2},0 L${-w / 2},0 Z`, { fill: top }) + rect(-w / 2, 0, w, 30, { fill: top }) +
     rect(-w / 2 + 30, 30, w - 60, h, { fill: front }) + line(-w / 2 + 60, 30 + h * 0.4, w / 2 - 60, 30 + h * 0.4, { sw: 4, op: 0.3 });
 }
+
+// a price gauge for jet fuel: green on the cheap side, red on the expensive side, "$" marks; value 0..1 (1 = very
+// expensive), warn 0..1 lights the lamp. Origin = needle pivot. (A tank gauge from E to F would read "full, all good".)
+export function priceGauge({ value = 0.1, label = 'FUEL', r = 120, warn = 0 } = {}) {
+  const R = r, A = v => Math.PI + v * Math.PI;
+  const arc = (a0, a1, col, rr = R - 18) => {
+    const p = a => [Math.cos(a) * rr, Math.sin(a) * rr];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return path(`M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`, { stroke: col, sw: 26, cap: 'butt' });
+  };
+  let s = circle(0, 30, R + 34, { fill: '#5b5a60', sw: 7 }) + circle(0, 30, R + 18, { fill: '#f6f0e0', sw: 6 });
+  s += arc(A(0), A(0.55), C.green) + arc(A(0.55), A(0.8), C.yellow) + arc(A(0.8), A(1), C.red);
+  for (let i = 0; i <= 8; i++) { const a = A(i / 8); s += line(Math.cos(a) * (R - 36), Math.sin(a) * (R - 36), Math.cos(a) * (R - 52), Math.sin(a) * (R - 52), { sw: 4 }); }
+  s += text('$', -R + 50, -14, { size: 40, font: 'marker', fill: C.greenDark }) + text('$$$', R - 58, -14, { size: 40, font: 'marker', fill: C.redDark });
+  if (warn > 0) s += circle(0, -R * 0.42, 16, { fill: warn > 0.5 ? '#ff5a3c' : '#7a2a22', sw: 5 }) + (warn > 0.5 ? circle(0, -R * 0.42, 30, { fill: '#ff5a3c', stroke: 'none', op: 0.3 }) : '');
+  const a = A(clamp(value, -0.02, 1.02));
+  s += line(0, 0, Math.cos(a) * (R - 30), Math.sin(a) * (R - 30), { sw: 13 }) + line(0, 0, Math.cos(a) * (R - 30), Math.sin(a) * (R - 30), { sw: 6, stroke: C.red });
+  s += circle(0, 0, 16, { fill: INK, stroke: 'none' }) + text(label, 0, 82, { size: 46, font: 'marker', fill: INK });
+  return s;
+}

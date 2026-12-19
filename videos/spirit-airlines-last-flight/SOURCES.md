@@ -85,6 +85,10 @@ CNN articles in a browser to confirm the exact quotes.
 - "Its planes were sold off. Its data went to Google." (true by Nov 2026)
 - Setup/loop line: "In 2024, a judge blocked JetBlue from buying Spirit."
 
+- Title "Trump Tried to Buy Spirit Airlines" (build session, 2026-12-19): backed by Trump's "I think we just buy it" (23 Apr 2026), his "We gave them a final proposal" (1 May 2026) and the reported terms (financing for warrants worth up to 90% of the equity). It says "tried", not that a purchase was agreed.
+- Pinned comment: "JetBlue had agreed to buy Spirit for about $3.8 billion in 2022, until a federal judge blocked the deal in January 2024." (NPR 2024-01-17; CBS; Boston Globe; row "JetBlue rival tie-in" above.)
+- On-screen departure boards use only cities Spirit is widely known to have served (Fort Lauderdale, Orlando, Las Vegas, Detroit, Atlanta, Los Angeles); the times are decoration.
+
 ## Do not say
 
 - Do not name Citadel, Ares, Cyrus or any bondholder, or say a named firm "killed" Spirit.

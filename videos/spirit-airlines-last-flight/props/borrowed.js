@@ -54,7 +54,7 @@ export function washingtonOffice({ t = 0, floorY = 1240, winX = 560, winY = 560,
   s += rect(X0, wainTop, XW, floorY - wainTop, { fill: '#eae4d6', stroke: 'none' }) + rect(X0, wainTop - 14, XW, 20, { fill: '#f6f1e6', sw: 5 });
   for (let x = -220; x < W + 220; x += 200) s += rect(x, wainTop + 36, 160, floorY - wainTop - 80, { stroke: 'rgba(0,0,0,0.16)', sw: 4, r: 4 });
   // window with a dome view
-  const view = at({ x: 0, y: winH / 2 + 10 }, rect(-winW, -110, winW * 2, 140, { fill: '#9fc07e', stroke: 'none' }) + at({ x: 30, y: -96, s: 0.62 }, domeBuilding({ w: 560 })) +
+  const view = at({ x: 0, y: winH / 2 + 10 }, rect(-winW, -110, winW * 2, 140, { fill: '#9fc07e', stroke: 'none' }) + at({ x: 40, y: -96 }, path('M-22,0 L-16,-300 L0,-336 L16,-300 L22,0 Z', { fill: '#efe9dc', sw: 5 }) + path('M8,-300 L14,-10', { stroke: '#cfc6b4', sw: 6 })) +
     path(`M${-winW},-90 C-120,-120 120,-120 ${winW},-90 V40 H${-winW} Z`, { fill: '#86ad66', stroke: 'none' }));
   const cloud = at({ x: -winW * 0.2 + wob(t, 0.2, 3) * 10, y: -winH * 0.3 }, path('M-70,14 C-80,-12 -50,-32 -30,-22 C-24,-46 20,-48 28,-24 C52,-36 82,-12 66,14 Z', { fill: '#fbf8f0', sw: 5 }));
   s += at({ x: winX, y: winY }, bigWindow(winW, winH, { sky: '#cfe8f4', view: cloud + view, cols: 2, frame: '#f4efe4' }));

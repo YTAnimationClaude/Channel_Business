@@ -10,7 +10,7 @@ import { washingtonOffice, deskFlag } from '../props/borrowed.js';
 import { trump } from '../props/trump.js';
 import { spiritPlane } from '../props/plane.js';
 import { spiritSign, spiritWord, SPIRIT_YELLOW } from '../props/logos.js';
-import { gate, departureBoard, seatRow, courtroom, bench, apronView, X0, XW } from '../props/sets.js';
+import { priceGauge, gate, departureBoard, seatRow, courtroom, bench, apronView, X0, XW } from '../props/sets.js';
 import { boss, officials, judge, passengers, crew } from '../cast.js';
 
 const push = (t, dur, a = 1, b = 1.06) => tween(t, 0, dur, a, b, ease.linear);
@@ -26,7 +26,7 @@ export function posterScene(t, { k = 1, glow = 0, talkT = 0 } = {}) {
   let s = washingtonOffice({ t, winX: 690, winY: 520, winW: 400, winH: 480, flagX: 1010, shelfX: 120 });
   // Trump behind the desk, sliding the cheque across with his left arm
   s += at({ x: 700, y: 1150, s: 1.4 }, execChair({ color: '#3a2a22', top: 560 }));
-  const cx = lerp(690, 585, k);
+  const cx = lerp(730, 630, k);
   s += at({ x: 700, y: 1130, s: 1.4 }, trump({ ...idle(t, 4), legs: false, face: -0.4, lookX: -0.8, lookY: 0.25, mood: 'happy', mouth: talkT > 0 ? undefined : 'smile', talk: talkT,
     armL: [(cx + 60 - 700) / 1.4, -40], armR: [100, -150] }));
   s += at({ x: 690, y: 1160 }, execDesk(760, 420));
@@ -172,7 +172,7 @@ export default function (n) {
         const g = ramp(t, tA - 0.12, tA, ease.in) * (1 - ramp(t, tA + 0.3, tA + 0.7));
         // boss: walks out to the right (0 -> tO), then back in (tF-0.35 -> tF)
         const outK = ramp(t, 0.1, tO + 0.1, ease.inOut), back = ramp(t, tF - 0.45, tF, ease.out);
-        const bx = lerp(lerp(560, 1260, outK), 760, back);
+        const bx = lerp(lerp(560, 1260, outK), 700, back);
         const leaving = back < 0.01;
         let s = courtroom({ t });
         s += at({ x: 120, y: 1250 }, deskFlag({ kind: 'us', t, pole: 700, w: 220, h: 140 }));
@@ -182,7 +182,7 @@ export default function (n) {
         s += at({ x: 440, y: 884, s: pop(t, tA, 0.3), r: 5 }, petition());
         const walk = Math.sin(t * 14) * (leaving ? outK > 0 && outK < 1 : back < 1 && back > 0 ? 1 : 0);
         s += at({ x: bx, y: 1700, s: 1.75 }, person(boss, { ...idle(t, 2), face: leaving ? 0.7 : -0.6, lookX: leaving ? 1 : -0.8, lookY: leaving ? 0 : -0.6,
-          mood: leaving ? 'happy' : 'sad', mouth: leaving ? 'grin' : 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -8, armL: leaving ? 'cheer' : 'down', armR: leaving ? 'cheer' : [130, -260],
+          mood: leaving ? 'happy' : 'sad', mouth: leaving ? 'grin' : 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -8, armL: leaving ? 'cheer' : 'down', armR: leaving ? 'cheer' : [80, -240],
           holdR: leaving ? '' : at({ y: -10, r: 10, s: 0.5 }, petition()) }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.03, 1.08), fx: 540, fy: 1000 }, at({ y: shake(t, tA, 10, 0.35) }, s));
       },
@@ -209,7 +209,7 @@ export default function (n) {
         s += at({ x: 700, y: 1380 }, truck);
         // the gauge on a post by the truck, needle up on "shot up"
         const v = keys(t, [[0, 0.12], [tF, 0.15], [tS - 0.05, 0.18], [tS + 0.45, 1.02, ease.out]]) + (t > tS + 0.45 ? Math.sin(t * 40) * 0.01 : 0);
-        s += at({ x: 690, y: 900, s: 1.15 + 0.08 * pop(t, tS, 0.3) - 0.08 * (t > tS ? 1 : 0) }, payrollGauge({ value: v, label: 'FUEL', r: 170, warn: t > tS + 0.3 && Math.floor(t * 6) % 2 ? 1 : 0.2 }));
+        s += at({ x: 690, y: 900, s: 1.15 + 0.08 * pop(t, tS, 0.3) - 0.08 * (t > tS ? 1 : 0) }, priceGauge({ value: v, label: 'FUEL', r: 170, warn: t > tS + 0.3 && Math.floor(t * 6) % 2 ? 1 : 0.2 }));
         // upward arrow streak
         const ar = ramp(t, tS, tS + 0.4, ease.out);
         if (ar > 0) s += at({ x: 930, y: lerp(1000, 640, ar), op: 1 - ramp(t, tS + 0.6, tS + 1) }, path('M0,-70 L46,0 L18,0 L18,90 L-18,90 L-18,0 L-46,0 Z', { fill: C.red, sw: 6 }));

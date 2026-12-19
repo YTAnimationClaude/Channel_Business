@@ -1,5 +1,5 @@
 {
- "title": "SpaceX Lost $4B. Wall Street Lined Up",
+ "title": "SpaceX Lost $4B. Wall Street Paid $75B",
  "voice": "am_michael",
  "speed": 1.25,
  "pronounce": {},
@@ -33,8 +33,8 @@
   },
   {
    "id": "L6",
-   "text": "So on *June 11,* shares were priced at *$135.*",
-   "say": "So on June eleventh, shares were priced at a hundred and thirty-five dollars.",
+   "text": "SpaceX still didn't raise its *$135* price.",
+   "say": "SpaceX still didn't raise its hundred and thirty-five dollar price.",
    "gap": 0.16
   },
   {

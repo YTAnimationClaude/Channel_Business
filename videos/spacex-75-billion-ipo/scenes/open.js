@@ -48,7 +48,7 @@ export default function (n) {
     });
   }
 
-  // 2. nasdaq: Times Square at dusk. The Nasdaq tower's screen first shows the Nasdaq mark; on "Elon Musk's" a video
+  // 2. nasdaq: Times Square at dusk. The Nasdaq tower's screen first shows a live feed of a Falcon 9 on its pad; on "Elon Musk's" a video
   //    tile of Musk (he joined by video from Starbase) pops onto it; on "SpaceX" the screen wipes to the SpaceX logo
   //    over a rising Falcon 9; on "public" confetti bursts and the crowd below cheers; on "Nasdaq" the crown sign glints.
   {
@@ -63,7 +63,15 @@ export default function (n) {
         // screen content, drawn around (0,0) inside a 560 x 780 box
         let scr = '';
         scr += rect(-300, -400, 600, 800, { fill: '#0b3a63', stroke: 'none' });
-        scr += at({ y: -200, op: 1 - wipe }, rect(-230, -70, 460, 140, { fill: '#fbf8f0', r: 16, stroke: 'none' }) + at({ x: 20 }, nasdaqLogo(58)));
+        // the opening feed: a Falcon 9 on its pad at dawn (one flew Starlink satellites hours before trading began)
+        if (wipe < 1) {
+          let feed = rect(-300, -400, 600, 800, { fill: '#f19f74', stroke: 'none' }) + rect(-300, -400, 600, 300, { fill: '#e98a6a', stroke: 'none' });
+          feed += circle(-150, 120, 80, { fill: '#ffe4a3', sw: 5 }) + rect(-300, 120, 600, 60, { fill: '#5d8fb0', stroke: 'none' }) + rect(-300, 180, 600, 260, { fill: '#c9b48a', stroke: 'none' }) + line(-300, 120, 300, 120, { sw: 5 });
+          feed += at({ x: 40, y: 160, s: 0.36 }, falcon9({ flame: 0, t }));
+          feed += at({ x: 40, y: 182 }, rect(-70, -10, 140, 20, { fill: '#6d6b72', sw: 5, r: 4 }));
+          feed += at({ x: -230, y: -350 }, circle(0, 0, 12, { fill: C.red, stroke: 'none', op: 0.5 + 0.5 * Math.abs(Math.sin(t * 4)) }));
+          scr += feed;
+        }
         // Musk's video tile (bottom of the screen) from "Elon"
         const tile = pop(t, tMusk, 0.35) * (1 - ramp(t, tSx - 0.1, tSx + 0.2));
         if (tile > 0) scr += at({ x: 0, y: 190, s: tile }, rect(-200, -150, 400, 300, { fill: '#e98a6a', r: 14, sw: 7 }) + rect(-200, 90, 400, 60, { fill: '#c9b48a', stroke: 'none' }) +

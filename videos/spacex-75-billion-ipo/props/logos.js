@@ -47,14 +47,24 @@ export function nasdaqLogo(h = 60, { color = INK, mark = '#0996c7' } = {}) {
   return s;
 }
 
-// xAI mark: a bold slanted "x" with one stroke run long like a slash, then "AI". Origin = centre. h = height.
+// xAI wordmark (the 2023-2026 mark, before the July 2026 SpaceXAI rename): geometric, built from slanted solid
+// strokes: an "x" of one thick back-slash stroke and one thin forward stroke that runs on past the cap height, an "A"
+// drawn as two slanted legs meeting in a point with no crossbar, and a plain upright bar for the "I".
+// Origin = centre. h = cap height.
 export function xaiLogo(h = 60, { color = INK } = {}) {
-  const sw = h * 0.17;
+  const P = (pts) => `<path d="M${pts.map(([x, y]) => `${(x * h).toFixed(1)},${(y * h).toFixed(1)}`).join(' L')} Z" fill="${color}"/>`;
+  const y0 = -0.5, y1 = 0.5, t = 0.19;     // top, bottom, thick stroke width (in h)
   let s = '';
-  s += `<path d="M${-h * 1.05},${-h / 2} L${-h * 0.25},${h / 2}" stroke="${color}" stroke-width="${sw}" stroke-linecap="butt" fill="none"/>`;
-  s += `<path d="M${-h * 0.2},${-h * 0.72} L${-h * 1.1},${h / 2}" stroke="${color}" stroke-width="${sw * 0.7}" stroke-linecap="butt" fill="none"/>`;
-  s += text('AI', h * 0.45, h * 0.47, { size: h * 1.32, font: 'Fredoka', weight: 500, fill: color });
-  return s;
+  // x: thick "\" stroke
+  s += P([[-1.32, y0], [-1.32 + t * 1.15, y0], [-0.62, y1], [-0.62 - t * 1.15, y1]]);
+  // x: thin "/" stroke, longer, running above the cap line
+  s += P([[-1.36, y1], [-1.36 + 0.09, y1], [-0.5, y0 - 0.32], [-0.5 - 0.09, y0 - 0.32]]);
+  // A: two legs meeting in a point, no crossbar
+  s += P([[-0.36, y1], [-0.36 + t * 1.1, y1], [0.06 + t * 0.55, y0], [0.06 - t * 0.55, y0]]);
+  s += P([[0.06 - t * 0.55, y0], [0.06 + t * 0.55, y0], [0.48, y1], [0.48 - t * 1.1, y1]]);
+  // I
+  s += P([[0.72, y0], [0.72 + t, y0], [0.72 + t, y1], [0.72, y1]]);
+  return at({ x: 0.2 * h }, s);
 }
 
 // Aramco wordmark: lower-case "aramco" and its round star mark in blue and green. Origin = centre. h = letter height.

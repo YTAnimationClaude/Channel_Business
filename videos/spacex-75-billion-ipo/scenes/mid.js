@@ -233,16 +233,16 @@ export default function (n) {
     });
   }
 
-  // 5. price: a Wall Street office. The banker studies a big SpaceX share certificate on an easel; a light bulb on
-  //    "June"; he winds up on "shares" and on "priced" flings a price tag that lassoes the certificate's corner and
+  // 5. price: a Wall Street office. The banker studies a big SpaceX share certificate on an easel (no light bulb: the
+  //    price was fixed before the demand came in); he winds up on "still" and on "raise" flings a price tag that lassoes the certificate's corner and
   //    swings, spinning, until it shows "$135" on the word.
   {
     const from = n.start('L6') - 0.1, w = W_(from);
-    const tJ = w('L6', 'june'), tSh = w('L6', 'shares'), tPr = w('L6', 'priced'), t135 = w('L6', '135');
+    const tJ = w('L6', 'SpaceX'), tSh = w('L6', 'still'), tPr = w('L6', 'raise'), t135 = w('L6', '135');
     const tCatch = tPr + 0.24;
     out.push({
       id: 'price', from,
-      sfx: [[tJ, 'pop', 0.55], [tJ + 0.05, 'ding', 0.35], [tSh + 0.05, 'swish', 0.45], [tPr, 'whoosh', 0.65], [tCatch, 'thud', 0.4], [t135, 'cash', 0.95], [t135 + 0.05, 'sparkle', 0.5]],
+      sfx: [[tSh + 0.05, 'swish', 0.45], [tPr, 'whoosh', 0.65], [tCatch, 'thud', 0.4], [t135, 'cash', 0.95], [t135 + 0.05, 'sparkle', 0.5]],
       render(t, ctx) {
         let s = wallStOffice({ t, floorY: 1230 });
         // easel + certificate
@@ -262,7 +262,7 @@ export default function (n) {
           armL: t < tSh ? 'chin' : (done ? 'hip' : 'down'), armR: done ? 'hip' : hand, lean: thrown ? lerp(6, 0, ramp(t, tPr + 0.2, tPr + 0.7)) : -wind * 6,
         }));
         // the idea bulb on "June"
-        const kb = popInOut(t, tJ, tSh + 0.1, 0.25);
+        const kb = 0;
         if (kb > 0) s += at({ x: bx + 40, y: by - 372 * bs - 230 + Math.sin(t * 6) * 6, s: kb }, bulb({ on: 1, r: 46 }));
         // the price tag: in his hand, then flying, then caught by the pin and swinging
         if (!thrown || t < tPr) {

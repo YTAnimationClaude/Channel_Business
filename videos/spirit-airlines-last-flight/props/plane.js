@@ -22,7 +22,7 @@ export function spiritPlane({ gear = 1, lit = 0, word = true, yellow = SPIRIT_YE
   // windows
   for (let x = -240; x <= 300; x += 34) {
     if (x > -10 && x < 30) continue;
-    inner += rect(x, -158, 16, 22, { r: 8, fill: lit ? '#fff2b8' : '#3a4a5c', sw: 3.5 });
+    inner += rect(x, -174, 14, 18, { r: 7, fill: lit ? '#fff2b8' : '#3a4a5c', sw: 3.5 });
   }
   // doors
   inner += rect(312, -170, 36, 80, { r: 10, stroke: 'rgba(0,0,0,0.35)', sw: 4 }) + rect(-292, -168, 34, 78, { r: 10, stroke: 'rgba(0,0,0,0.35)', sw: 4 });
@@ -30,7 +30,7 @@ export function spiritPlane({ gear = 1, lit = 0, word = true, yellow = SPIRIT_YE
   // cockpit windows
   inner += path('M382,-162 L420,-162 L440,-142 L380,-140 Z', { fill: '#3a4a5c', sw: 4 }) + line(408, -162, 404, -140, { sw: 4 });
   // the wordmark, big and black on the forward fuselage (the real livery's place for it)
-  if (word) inner += at({ x: 120, y: -82 }, spiritWord(64, { fill: INK }));
+  if (word) inner += at({ x: 150, y: -86 }, spiritWord(52, { fill: INK }));
   s += path(FUSE, { fill: yellow }) + cd + `<g clip-path="url(#${cid})">${inner}</g>` + path(FUSE);
   // horizontal tail
   s += path('M-352,-150 L-470,-136 L-486,-124 L-372,-128 Z', { fill: yellow, sw: 6 });

@@ -13,13 +13,13 @@ export const officials = [
 ];
 // the senior lenders (generic, unnamed)
 export const lenders = [
-  { skin: C.skin1, hair: 'sides', hairColor: '#b9b3a6', glasses: 'round', outfit: { type: 'suit', color: '#3a3f4a', tie: '#5b5a60' } },
+  { skin: C.skin1, hair: 'spiky', hairColor: '#c98a3a', outfit: { type: 'suit', color: '#3a3f4a', tie: '#5b5a60' } },
   { skin: C.skin3, hair: 'short', hairColor: '#1c1b22', outfit: { type: 'suit', color: '#2a2932', tie: '#7a2a3a' } },
   { skin: C.skin2, hair: 'bun', hairColor: '#2a1d18', glasses: 'rect', outfit: { type: 'jacket', color: '#4b4f58', shirt: '#e9e4d8' } },
   { skin: C.skin1, hair: 'parted', hairColor: '#8a6a4a', outfit: { type: 'suit', color: '#24305a', tie: '#c9c6c0' } },
 ];
-// the bankruptcy judge (generic), black robe
-export const judge = { skin: C.skin1, hair: 'sides', hairColor: '#d8d4cc', glasses: 'round', outfit: { type: 'suit', color: '#1f1e26', shirt: '#fbf8f0', tie: '#1f1e26' } };
+// the bankruptcy judge (generic): black robe, grey bun, so she never looks like one of the lenders
+export const judge = { skin: C.skin3, hair: 'bob', hairColor: '#b9b6b0', glasses: 'rect', outfit: { type: 'dress', color: '#1f1e26' } };
 // Spirit crew (generic): black uniforms with a yellow tie or scarf
 export const crew = [
   { skin: C.skin2, hair: 'bun', hairColor: '#1c1b22', outfit: { type: 'suit', color: '#2a2932', tie: SPIRIT_YELLOW } },

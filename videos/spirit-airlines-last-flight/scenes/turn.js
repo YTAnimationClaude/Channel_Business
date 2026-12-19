@@ -97,7 +97,7 @@ export default function (n) {
     const tR = w('L10', 'rescue'), tA = w('L10', 'apart');
     out.push({
       id: 'apart', from,
-      sfx: [[tA - 0.05, 'crunch', 0.6], [tA + 0.1, 'swish', 0.7], [tA + 0.5, 'thud', 0.5]],
+      sfx: [[tA - 0.05, 'swish', 0.9], [tA + 0.1, 'scribble', 0.5], [tA + 0.5, 'thud', 0.5]],
       render(t, ctx) {
         let s = rect(X0, -300, XW, H + 600, { fill: '#232a44', stroke: 'none' });
         for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + t * 0.1; s += path(`M540,820 L${540 + Math.cos(a) * 1600},${820 + Math.sin(a) * 1600} L${540 + Math.cos(a + 0.12) * 1600},${820 + Math.sin(a + 0.12) * 1600} Z`, { fill: 'rgba(255,255,255,0.04)', stroke: 'none' }); }
@@ -107,7 +107,7 @@ export default function (n) {
         const jag = 'M0,-200 L18,-150 L-14,-100 L16,-50 L-12,0 L14,50 L-10,100 L16,150 L0,200';
         const L = `<clipPath id="tl"><path d="M-500,-300 L0,-300 ${jag.replace('M', 'L')} L0,300 L-500,300 Z"/></clipPath>`;
         const R = `<clipPath id="tr"><path d="M500,-300 L0,-300 ${jag.replace('M', 'L')} L0,300 L500,300 Z"/></clipPath>`;
-        const ch = bigCheque({ w: 800, h: 370 });
+        const ch = at({ s: 0.8 }, bigCheque());
         const wig = t < tA ? Math.sin(t * 30) * 2 * ramp(t, tR, tA) : 0;
         s += L + R;
         s += at({ x: 540 - tear * 160, y: 820 + tear * tear * 900, r: -tear * 25 + wig }, `<g clip-path="url(#tl)">${ch}</g>` + path(jag, { sw: 4 }));
@@ -150,7 +150,7 @@ export default function (n) {
       id: 'board', from,
       sfx: [[tE, 'type', 0.8], [tC, 'fail', 0.25], [tC + 0.1, 'thud', 0.5]],
       render(t, ctx) {
-        const flips = rows.map((_, i) => ramp(t, tE + i * 0.1, tE + 0.25 + i * 0.1, ease.linear));
+        const flips = rows.map((_, i) => i < 2 ? 1 : ramp(t, tE + (i - 2) * 0.12, tE + 0.25 + (i - 2) * 0.12, ease.linear));
         let s = rect(X0, -300, XW, 1550, { fill: '#9fa4ae', stroke: 'none' }) + rect(X0, -300, XW, 380, { fill: '#c8ccd2', stroke: 'none' }) + line(X0, 80, X0 + XW, 80, { sw: 5 });
         for (let x = -200; x < W + 200; x += 260) s += rect(x, 30, 180, 22, { fill: '#d9dde3', sw: 4, r: 6 });
         // an old yellow plane poster on the wall: 34 years
@@ -248,7 +248,7 @@ export default function (n) {
         let L = rect(X0, -300, XW, H + 600, { fill: '#d9c96a', stroke: 'none' }) + rect(X0, 1250, XW, H, { fill: '#5a5f7a', stroke: 'none' }) + line(X0, 1250, 600, 1250);
         L += at({ x: 300, y: 330 }, spiritSign({ w: 280, h: 90 }));
         L += at({ x: 330, y: 640, s: 0.85 * (0.8 + 0.2 * pop(t, tF - 0.1, 0.35)) }, payrollGauge({ value: 1.0 + Math.sin(t * 30) * 0.01, label: 'FUEL', r: 150, warn: Math.floor(t * 6) % 2 }));
-        L += at({ x: 250, y: 1620, s: 1.55 }, person(boss, { ...idle(t, 2), face: 0.2, lookX: 0.3, lookY: -0.7, mood: 'worried', mouth: t > 0.2 && t < tH ? undefined : 'wavy', talk: t > 0.2 && t < tH - 0.2 ? talk(t, 2) : 0, armL: 'down', armR: [140, -500] }));
+        L += at({ x: 250, y: 1620, s: 1.55 }, person(boss, { ...idle(t, 2), face: 0.2, lookX: 0.3, lookY: -0.7, mood: 'worried', mouth: t > 0.2 && t < tH ? undefined : 'wavy', talk: t > 0.2 && t < tH - 0.2 ? talk(t, 2) : 0, armL: 'down', armR: [150, -400] }));
         // right half: the government's chart wall
         let R = rect(X0, -300, XW, H + 600, { fill: '#c9d3dc', stroke: 'none' }) + rect(X0, 1250, XW, H, { fill: '#2f3f63', stroke: 'none' }) + line(540, 1250, X0 + XW, 1250);
         const p = ramp(t, tL - 0.2, tL + 0.6, ease.out);
@@ -260,7 +260,7 @@ export default function (n) {
         if (p > 0.6) chart += circle(pts[3][0], pts[3][1], 16, { fill: '#fffdf6', stroke: C.redDark, sw: 6 }) + circle(pts[5][0], pts[5][1], 16, { fill: '#fffdf6', stroke: C.redDark, sw: 6 });
         R += at({ x: 820, y: 700 }, chart);
         R += at({ x: 840, y: 1620, s: 1.55 }, person(chief, { ...idle(t, 5), face: -0.3, lookX: -0.4, lookY: -0.6, mood: t > tH ? 'determined' : 'neutral', talk: t > tH && t < ctx.dur - 0.15 ? talk(t, 5) : 0, armL: t > tL ? [-60, -500] : 'down', armR: 'hip' }));
-        const slide = ramp(t, 0, 0.3, ease.out), slideR = ramp(t, tH - 0.25, tH + 0.05, ease.out);
+        const slide = ramp(t, 0, 0.3, ease.out), slideR = ramp(t, 0.12, 0.42, ease.out);
         let s = dl + dr + at({ clip: cl, x: lerp(-600, 0, slide) }, L) + at({ clip: cr, x: lerp(600, 0, slideR) }, R);
         s += path(`M570,-300 L570,${H + 300}`, { sw: 12 });
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.04), fx: 540, fy: 900 }, s);

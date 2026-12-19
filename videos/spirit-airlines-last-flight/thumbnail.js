@@ -27,7 +27,7 @@ export function thumbnail() {
   s += at({ x: 110, y: 1395, s: 0.9 }, deskFlag({ kind: 'us', t: 0.4, pole: 300, w: 170, h: 110 }));
   s += at({ x: 975, y: 1405, s: 1.1 }, moneyBag({ size: 1 }));
   s += at({ x: 545, y: 1395 }, modelPlane(0.4));
-  s += at({ x: 540, y: 1090, r: -6, s: 0.4 }, bigCheque());
+  s += at({ x: 540, y: 1090, r: -6, s: 0.33 }, bigCheque());
   for (const [x, y, r] of [[400, 990, 24], [690, 1010, 20], [660, 1170, 16]]) s += at({ x, y }, sparkle(r));
   return s;
 }

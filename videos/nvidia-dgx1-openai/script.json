@@ -1,0 +1,81 @@
+{
+ "title": "Why Nvidia Gave OpenAI a $129K Computer",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Elon Musk asked to buy Nvidia's *$129,000* AI computer. Jensen Huang gave it *away.*",
+   "say": "Elon Musk asked to buy In-vidia's hundred-and-twenty-nine-thousand-dollar A-I computer. Jensen Huang gave it away.",
+   "gap": 0.26
+  },
+  {
+   "id": "L2",
+   "text": "It was *2016.* Nvidia had just unveiled a supercomputer in a *box.*",
+   "say": "It was twenty sixteen. In-vidia had just unveiled a supercomputer in a box.",
+   "gap": 0.14
+  },
+  {
+   "id": "L3",
+   "text": "One machine with the power of *250 servers.*",
+   "say": "One machine with the power of two hundred fifty servers.",
+   "gap": 0.2
+  },
+  {
+   "id": "L4",
+   "text": "Musk emailed Huang. Could his new lab buy one of the *first* ones?",
+   "gap": 0.16
+  },
+  {
+   "id": "L5",
+   "text": "The lab was a small nonprofit called *OpenAI.*",
+   "say": "The lab was a small nonprofit called Open A-I.",
+   "gap": 0.22
+  },
+  {
+   "id": "L6",
+   "text": "That August, Huang delivered the very *first* one himself. For *free.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "text": "He signed it: To the future of *computing* and *humanity.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L8",
+   "text": "OpenAI planned to teach it to *talk*, using years of *Reddit* chats.",
+   "say": "Open A-I planned to teach it to talk, using years of Reddit chats.",
+   "gap": 0.24
+  },
+  {
+   "id": "L9",
+   "text": "Six years later, OpenAI launched *ChatGPT.*",
+   "say": "Six years later, Open A-I launched Chat G-P-T.",
+   "gap": 0.16
+  },
+  {
+   "id": "L10",
+   "text": "It was trained on Microsoft supercomputers packed with *Nvidia chips.*",
+   "say": "It was trained on Microsoft supercomputers packed with In-vidia chips.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "In the AI boom that followed, Nvidia became the first *$5 trillion* company.",
+   "say": "In the A-I boom that followed, In-vidia became the first five-trillion-dollar company.",
+   "gap": 0.2
+  },
+  {
+   "id": "L12",
+   "text": "And in 2026, it put *$30 billion* into OpenAI.",
+   "say": "And in twenty twenty-six, it put thirty billion dollars into Open A-I.",
+   "gap": 0.28
+  },
+  {
+   "id": "L13",
+   "text": "It all began when...",
+   "gap": 0.0
+  }
+ ]
+}

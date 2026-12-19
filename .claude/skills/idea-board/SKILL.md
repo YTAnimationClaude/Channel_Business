@@ -15,8 +15,8 @@ database tool with ToolSearch `select:ArtifactData`; every call takes the board'
 1. Read everything already there: `ArtifactData list` on `ideas` (page with `query.cursor` to the end), plus
    `videos/CATALOG.md` and, once YouTube is connected, `ideas/youtube_uploads.sh`. Nothing may come back, in any
    status, even under another title.
-2. Research and write the ideas with every field of `ideas/IDEA_BOARD.md`. Research subagents run on Opus 5.5 at
-   high effort. Check each key fact against its source.
+2. Research and write the ideas with every field of `ideas/IDEA_BOARD.md`. No subagents on this channel since
+   2026-12-19 (owner: "Remove them on sketchy"): the session researches itself. Check each key fact against its source.
 3. Write them as new documents: `batch`, up to 50 per call, `op: "set"`, `collection: "ideas"`,
    `doc_id: <slug>`, with `status: "new"`, `added` (ISO now), `added_by` (this session's title).
 4. Tell the owner how many were added and give the board link.

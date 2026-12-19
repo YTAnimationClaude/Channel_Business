@@ -8,7 +8,7 @@ tools/build.sh videos/<id>             script.json -> narration -> frames -> sou
 ## 1. Research (per video, never reused)
 
 - Pick one company and one turning point. Write the hook first; if it is not a strong title, pick again.
-- Send a research subagent (Opus 5.5, high effort) to verify every claim with sources and to list
+- Verify every claim with sources yourself (no subagents since 2026-12-19, owner: "Remove them on sketchy") and list
   "safe to say" and "do not say" items. Save the result as `videos/<id>/SOURCES.md`.
 
 ## 2. Script
@@ -23,9 +23,8 @@ tools/build.sh videos/<id>             script.json -> narration -> frames -> sou
 
 - One shot per idea, a cut every 2-4 seconds, each `from` taken from a narrated word.
 - Write `videos/<id>/cast.js` (who appears, same look all video) and the shot list.
-- Build shots in `videos/<id>/scenes/*.js` following `docs/SCENE-BRIEF.md`. For speed, split the shot list
-  between two or three subagents (Opus 5.5, high effort), each with its own scene file, prop files and dev
-  entry; give each the brief, fixed shot ids and exact `from` expressions so the parts fit together.
+- Build shots in `videos/<id>/scenes/*.js` following `docs/SCENE-BRIEF.md`. Build every shot in this session,
+  one scene file at a time (no subagents since 2026-12-19), with fixed shot ids and exact `from` expressions.
 - `videos/<id>/video.js` joins the scene files and sets the music sections
   (`intro`, `tense`, `hold`, `lift`, `calm`, `out`).
 
@@ -40,11 +39,10 @@ node tools/render.cjs videos/<id> --range 27-33                          motion 
 Look at the frames, not at the code. Check: first frame works as a poster; every shot reads in half a
 second; nothing important in the caption band or under the Shorts UI; characters alive; events land on
 the words; consistent line weight and palette across builders; last frame equals first frame.
-After the first full build, have a fresh reviewer subagent (one that built nothing) go through the MP4 with
+After the first full build, go through the MP4 yourself as a strict reviewer (no subagent since 2026-12-19) with
 ffmpeg frame grabs: frame 0 as a poster, contact sheets at 3 fps, a frame after every cut, consecutive
 frames of the fastest moments, last frame against first, Shorts UI zones, on-screen text against
-`SOURCES.md`. Send its must-fix list back to the builders (they keep their context if you message them
-again), rebuild, and look once more yourself.
+`SOURCES.md`. Fix the must-fix list, rebuild, and look once more.
 
 ## 5. Build
 

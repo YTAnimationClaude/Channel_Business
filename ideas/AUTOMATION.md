@@ -25,7 +25,10 @@ Board url: `https://claude.ai/artifact/Ke4psNTZSrjd81jZpEYLH2`. Title prefix: `S
    never by a subagent, never for auditions. The owner's Approve voice tap is that yes for exactly one take of that
    video (owner, 2026-12-07; `eleven.tap_is_consent` is `true` in `channel.json`). If that flag is ever `false`
    again, the `voice` job spends nothing (see its step 1).
-2. Subagents run on Opus 5.5 at high effort (`model: "opus"`, `effort: "high"`).
+2. **No subagents (owner, 2026-12-19: "Remove them on sketchy", to cut Claude usage).** Every job on this channel
+   (build, revise, voice, publish, learn, refill, round) does all its work in its own session: research, scenes,
+   review and the gate. Never call the Agent tool or start a Workflow. (Before 2026-12-19: research, scene and
+   reviewer subagents on Opus 5.5 high, about $20 a video.)
 3. Nothing is published without the owner's Approve & publish tap.
 4. This repository only. Keys and tokens are never written into files, commits, the board or chat.
 5. Never move an idea out of `new`; never keep, drop or delete ideas. The owner decides, except the round under autopilot and the `learn` job, which has full power over ideas (owner, 2026-12-17: "whatever they want full power"; `learn`, "Full power"). Nobody deletes ideas.
@@ -72,14 +75,14 @@ and settles cards, each `build` session carries its own video through the gate t
   "The jobs queue") for the next round. The `voice` and `publish` jobs stay for those cases, retries and the
   owner's taps. A closing update with an `error` stays in its review status: the round settles it (round step 2).
 - **The gate (build step 5, and again whenever the script changes).** It runs inside the Opus session that made or
-  changed the video, never in the round. Nobody watches before YouTube, so one
-  fresh reviewer subagent (Opus 5.5, high effort) that did not make the video gets `script.json`, `SOURCES.md`,
-  the texts, the thumbnail and contact sheets of the finished file, and must confirm all of: (a) every spoken or
+  changed the video, never in the round. Nobody watches before YouTube, so the session itself (no subagent,
+  standing rule 2) re-reads `script.json`, `SOURCES.md`, the texts, the thumbnail and contact sheets of the
+  finished file as a strict reviewer would, claim by claim, and must confirm all of: (a) every spoken or
   written claim is in `SOURCES.md` with a primary source or two independent ones, numbers and dates exact;
   (b) nothing unproven about a real person or company is stated as fact (allegations are worded as reports, with
   who said it), no private person is named or drawn, living people are not mocked beyond a loose caricature;
   (c) monetisation safety of `docs/CHANNEL.md`; (d) it is not a repeat; (e) the picture reaches
-  `videos/001-nvidia-sega/` and every lesson in `CLAUDE.md`. Fix what it finds and ask a fresh reviewer again.
+  `videos/001-nvidia-sega/` and every lesson in `CLAUDE.md`. Fix what it finds and run the whole check again.
   Fails twice on (a)-(d): closing update with `error` ("gate: …"), status `kept`, `job` removed; that story is
   not published. The owner's "don't worry too much about fact checking" (long-form, 2026-12-08) does not loosen
   (a) and (b) for videos nobody reviews.
@@ -184,12 +187,12 @@ Steps 3-6 are for jobs about one idea. `learn`, `refill` and `round` claim their
 2. **Branch** `short-<slug>` from the latest `main` (`git fetch origin main`). Read "Learned from the owner's
    feedback" in `CLAUDE.md` and `ideas/FEEDBACK_LOG.md`: every lesson applies. The idea's `summary`, `hook`,
    `reveal`, `caution`, `source_url` and the owner's `note` are the brief.
-3. **Make the video** in `videos/<slug>/` exactly as `docs/PIPELINE.md` says, steps 1-5: research subagent →
+3. **Make the video** in `videos/<slug>/` exactly as `docs/PIPELINE.md` says, steps 1-5, all in this session (no subagents, standing rule 2): research →
    `SOURCES.md` (every claim verified; if the key fact does not hold, closing update with `error` saying what
    failed, status `kept`, `job` removed, and stop); `script.json` by `docs/SCRIPTING.md` (the first line is the
    idea's hook; 45-52 s; loop line); free voice with `tools/tts.py`; `cast.js`, `scenes/`, `video.js` by
-   `docs/STYLE.md`, `docs/ENGINE.md` and `docs/SCENE-BRIEF.md`; the review loop with stills, previews and a
-   fresh reviewer subagent; `tools/build.sh videos/<slug>`. New props and sets for this video go in
+   `docs/STYLE.md`, `docs/ENGINE.md` and `docs/SCENE-BRIEF.md`; the review loop with stills, previews and the
+   gate's own check; `tools/build.sh videos/<slug>`. New props and sets for this video go in
    `videos/<slug>/props/`, not in `engine/`: a video branch never changes `engine/`, `tools/`, `docs/` or
    `ideas/` (parallel workers would collide; shared changes reach `main` only as lessons, see `revise` step 6).
    `videos/001-nvidia-sega/` is the quality bar: sets with depth and detail, characters alive, events on the
@@ -404,11 +407,11 @@ round when it starts the session), `last_run`, `added`, `worker`, `worker_starte
    `ideas/youtube_uploads.sh` if YouTube is connected. Same company and same story is a repeat.
 2. **Learn the owner's taste**: compare kept, starred and published with dropped; read notes, feedback and the
    "Ideas:" lessons. Write three or four lines of what they like and dislike.
-3. **Research with subagents in parallel** (Opus 5.5, high effort), four or five, one area each (for example:
+3. **Research in this session** (no subagents, standing rule 2), area by area, four or five areas (for example:
    technology and games; food, retail and consumer brands; cars, transport and space; entertainment, media and
    finance; older industrial giants and international brands), about 20 candidates each. Give each the taste
    notes, the full list of what exists, `docs/CHANNEL.md`, `docs/SCRIPTING.md` and "What makes an idea fit this
-   channel" and "Hooks" from `ideas/IDEA_BOARD.md`. Each returns every field of `IDEA_BOARD.md`.
+   channel" and "Hooks" from `ideas/IDEA_BOARD.md` in mind. Write every field of `IDEA_BOARD.md` for each.
    Owner, 2026-12-07: at least three quarters of every refill are events of the last two or three years
    (search the news for them: firings, bans, lawsuits, collapses, record deals, fights with governments), mostly
    AI, chips and big tech; hooks follow "Shocking, and true" in `ideas/IDEA_BOARD.md`.

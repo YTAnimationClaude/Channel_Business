@@ -12,7 +12,9 @@ and written down in this repository as they go.
 2. **No ElevenLabs credits without the owner's yes** for that specific use: a yes in chat, or, on the Idea Board,
    the owner's Approve voice tap, which pays for exactly one take of that video (owner, 2026-12-07). State what would be
    generated and roughly how many credits first. Subagents never call ElevenLabs.
-3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always.
+3. **Subagents run on Opus 5.5 at high effort** (`model: "opus"`, `effort: "high"`), always. Since 2026-12-19 no
+   subagents are used on this channel at all (owner: "Remove them on sketchy", to cut Claude usage;
+   `ideas/AUTOMATION.md`, standing rule 2): every session does its research, scenes and review itself.
 4. **This repository only.** Do not read, clone or copy from any other repository; build everything fresh. The
    one exception, approved by the owner on 2026-12-07 ("same as the others"): the board page is the owner's
    shared Idea Board page, and the board's daily round is started by the owner's shared scheduled tasks
@@ -51,7 +53,7 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 | `docs/STYLE.md` | the look: frame zones, line, colour, characters, lettering, motion |
 | `docs/ENGINE.md` | API of `engine/` (core, character rig, video timeline, props) |
 | `docs/PIPELINE.md` | step-by-step production, review loop, build, voice rules |
-| `docs/SCENE-BRIEF.md` | the brief handed to anyone (subagent) who builds shots |
+| `docs/SCENE-BRIEF.md` | the brief for whoever builds shots (the session itself; no subagents since 2026-12-19) |
 | `docs/research/` | the research behind the rules |
 | `ideas/IDEA_BOARD.md` | the Idea Board: link, idea fields, what fits the channel, hooks |
 | `ideas/AUTOMATION.md` | the automatic jobs (build, revise, voice, publish, learn, refill) and the daily `round` that starts them |
@@ -64,7 +66,7 @@ No stock assets, no footage, no copied logo files (company logos are redrawn by 
 - New container: run `tools/setup.sh` first (models are not in git).
 - Make a video: new folder `videos/NNN-slug/` with `script.json`, `SOURCES.md`, `cast.js`, `scenes/`, `video.js`,
   then `tools/build.sh videos/NNN-slug`. `videos/001-nvidia-sega/` is the worked example.
-- Every factual claim is verified by a research subagent and recorded in the video's `SOURCES.md` before
+- Every factual claim is verified (by the session itself: no subagents on this channel since 2026-12-19) and recorded in the video's `SOURCES.md` before
   the script is final. Prefer dated milestones over present-tense superlatives.
 - All picture timing comes from the narration helper (`n.start`, `n.word`), never hard-coded seconds, so a
   new voice take re-syncs the picture automatically.
@@ -134,7 +136,7 @@ Every build, revision and voice job reads this section; the `revise` and `learn`
   characters now follow that; see `docs/STYLE.md`.
 - "Make the video with Fable 5.2." This session's reading: picture work on a video (rig, captions, shot
   fixes, final assembly) is done by the main session, which runs on Fable 5.2, not handed to subagents.
-  Subagents, when used at all, still run on Opus 5.5 at high effort (standing rule 3). Ask the owner if a
+  No subagents are used since 2026-12-19 (standing rule 3). Ask the owner if a
   future session needs this settled differently.
 - On the revised cut (straight captions, detailed rig, line arms without hands) the owner said: "i like this
   look". Treat this look as the channel's approved style. It is not the final approval of video 001 and not a

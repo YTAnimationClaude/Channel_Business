@@ -1,12 +1,12 @@
 // Cast for "nvidia-dgx1-openai". Jensen Huang is the channel's loose caricature (video 001: side-swept hair, rectangular
 // glasses, black leather jacket): dark hair in 2016, grey from 2025 on. Elon Musk, named in the narration, is a loose
-// caricature by two features only (short swept-back brown hair, dark suit jacket over a black shirt), never mocked.
+// caricature by two features only (short swept-back brown hair, dark jacket over an open black shirt), never mocked.
 // Everyone else is generic: OpenAI's researchers, the people at Microsoft, the person who takes the 2026 money.
 import { C } from '../../engine/core.js';
 
 export const jensen = { skin: C.skin1, hair: 'side', hairColor: '#2b2a33', glasses: 'rect', outfit: { type: 'jacket', color: '#26252d', shirt: '#4b4a55' } };
 export const jensenNow = { ...jensen, hairColor: '#c9c6c0' };
-export const musk = { skin: C.skin1, hair: 'short', hairColor: '#6a4a30', outfit: { type: 'suit', color: '#2f3442', tie: '#1c1b22' } };
+export const musk = { skin: C.skin1, hair: 'short', hairColor: '#6a4a30', outfit: { type: 'jacket', color: '#2f3442', shirt: '#1c1b22' } };
 // OpenAI's 2016 researchers (generic)
 export const team = [
   { skin: C.skin2, hair: 'curly', hairColor: '#3a2a20', outfit: { type: 'hoodie', color: '#4a7fc1' } },

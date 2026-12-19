@@ -37,7 +37,7 @@ function hqRoom(t, { p = 0, floorY = 1240 } = {}) {
   if (m < pts.length - 1 && p > 0) { const [x0, y0] = pts[m], [x1, y1] = pts[m + 1], f = k - m; last = [-340 + lerp(x0, x1, f) * 680, 200 - lerp(y0, y1, f) * 400]; d += ` L${last[0]},${last[1]}`; }
   if (d) ch += path(d, { stroke: NV_GREEN, sw: 12 }) + circle(last[0], last[1], 14, { fill: '#b8ff4a', sw: 5 });
   s += at({ x: 540, y: 660 }, ch);
-  s += at({ x: 540, y: 300 }, nvidiaSign({ w: 380, h: 100 }));
+  s += at({ x: 540, y: 345 }, nvidiaSign({ w: 380, h: 90 }));
   return s;
 }
 

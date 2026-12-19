@@ -10,7 +10,7 @@ const pts = a => a.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(
 // The machine. Origin = bottom centre of the front face. w = width of the front face (height is w * 0.3).
 // d = how far the top recedes (depth shown), sign = 0..1 how much of the inscription is written on the lid,
 // glow = 0..1 the green status light, lines = the inscription lines (only drawn when sign > 0).
-export function dgx1(w = 600, { d = 0.34, sign = 0, glow = 0.6, lines = [], seed = 3, ink = '#1b2a6b' } = {}) {
+export function dgx1(w = 600, { d = 0.34, sign = 0, glow = 0.6, lines = [], seed = 3, ink = '#1b2a6b', size: fsize = 0 } = {}) {
   const h = w * 0.3, dx = w * 0.16, dy = -w * d * 0.55;      // top face offset (up and to the right)
   const x0 = -w / 2, x1 = w / 2, yT = -h;
   let s = '';
@@ -27,7 +27,7 @@ export function dgx1(w = 600, { d = 0.34, sign = 0, glow = 0.6, lines = [], seed
     // the inscription, written line by line in silver-white marker, slanted along the lid
     const total = lines.join('').length, shown = Math.floor(total * clamp(sign));
     let used = 0, out = '';
-    const lh = Math.abs(dy) / (lines.length + 0.8), size = Math.min(lh * 0.95, w * 0.06);
+    const lh = Math.abs(dy) / (lines.length + 0.8), size = fsize || Math.min(lh * 0.95, w * 0.06);
     lines.forEach((ln, i) => {
       const k = clamp(shown - used, 0, ln.length); used += ln.length;
       if (k <= 0) return;

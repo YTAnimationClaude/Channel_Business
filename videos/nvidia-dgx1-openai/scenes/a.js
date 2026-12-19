@@ -22,10 +22,10 @@ export function posterScene(t, { offer = 1, tag = 1, rip = 0, gift = 0, muskMood
   let s = startupRoom({ t, sign, doorX: 900, boardX: 560, winX: 150 });
   const cx = 540, fy = 1660;
   const load = dgx1(440, { glow: 0.5 + 0.5 * Math.abs(Math.sin(t * 2)) }) + (gift > 0 ? at({ x: 40, y: -150, s: pop(gift, 0, 1) * 0.85 }, bow({})) : '') +
-    (rip <= 0 ? at({ x: -20, y: -160, s: tag }, priceCard('$129,000', { w: 340, h: 150, size: 70 })) : '');
+    (rip <= 0 ? at({ x: 15, y: -160, s: tag }, priceCard('$129,000', { w: 340, h: 150, size: 70 })) : '');
   s += at({ x: cx, y: fy }, trolley({ w: 470, ht: 500, hh: 140, load }));
   // Musk on the left, holding up a fan of money
-  const mArm = [lerp(120, 140, offer), lerp(-400, -470, offer)];
+  const mArm = [lerp(95, 105, offer), lerp(-410, -480, offer)];
   s += at({ x: 130, y: fy, s: 2.0 }, person(musk, { ...idle(t, 2), face: 0.45, lookX: 0.7, lookY: 0.1, mood: muskMood, mouth: muskMood === 'surprised' ? 'o' : 'smile',
     armL: 'down', armR: mArm, holdR: at({ r: -14, s: 0.62 }, billStack({ w: 170, h: 56 }) + at({ y: -36, r: 6 }, billStack({ w: 170, h: 56 }))) }));
   // Jensen on the right, one arm on the cart handle
@@ -149,7 +149,7 @@ export default function (n) {
         s += at({ x: 860, y: 1090 }, mug({ color: '#d9483b' })) + at({ x: 160, y: 1090 }, rect(-40, -20, 80, 20, { fill: '#5b5a60', sw: 5 }) + path('M-16,-20 L-16,-170 Q0,-230 16,-170 L16,-20 Z', { fill: '#fbf8f0', sw: 5 }) + path('M-16,-60 L-36,-20 L-16,-20 Z', { fill: '#5b5a60', sw: 4 }) + path('M16,-60 L36,-20 L16,-20 Z', { fill: '#5b5a60', sw: 4 }));
         const k = ramp(t, tE, tE + 0.7, ease.inOut);
         if (t > tE) s += at({ x: lerp(470, 1250, k), y: lerp(1000, 520, k) - Math.sin(k * Math.PI) * 160, r: lerp(0, 25, k), s: lerp(0.6, 1.3, k) }, envelope({ w: 160 }));
-        return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 470, fy: 900 }, s);
+        return zoomAt({ zoom: push(t, ctx.dur, 1.16, 1.22), fx: 470, fy: 820 }, s);
       },
     });
   }
@@ -231,7 +231,7 @@ export default function (n) {
       sfx: [[tS, 'scribble', 0.7], [tFu, 'scribble', 0.6], [tHu, 'scribble', 0.6]],
       render(t, ctx) {
         let s = startupRoom({ t, sign: 1, doorX: 1180, boardX: 560, winX: 140, couch: false });
-        const MW = 640, MX = 440;
+        const MW = 640, MX = 395;
         const total = INSCRIPTION.join('').length, l0 = INSCRIPTION[0].length, l1 = INSCRIPTION[1].length;
         const chars = keys(t, [[tS - 0.1, 0], [tFu - 0.05, l0], [tHu - 0.05, l0 + l1], [tHu + 0.6, total]], ease.linear);
         // watchers and Jensen, all behind the machine
@@ -240,15 +240,15 @@ export default function (n) {
         s += at({ x: 1000, y: 1100, s: 1.2 }, person(team[0], { ...idle(t, 7), legs: false, face: -0.4, lookX: -0.6, lookY: 0.5, mood: 'happy', mouth: 'smile' }));
         // the table and the machine, big
         s += rect(X0, 1150, XW, 60, { fill: '#d8c7a6' }) + rect(X0, 1210, XW, H, { fill: '#b8a586', stroke: 'none' });
-        s += at({ x: MX, y: 1180 }, dgx1(MW, { d: 0.55, sign: chars / total, lines: INSCRIPTION, glow: 0.7 }));
+        s += at({ x: MX, y: 1180 }, dgx1(MW, { d: 0.55, sign: chars / total, lines: INSCRIPTION, glow: 0.7, size: 46 }));
         // Jensen in front at the right, leaning over the lid; his arm reaches up to the marker's tip from below right,
         // so it never covers what is already written
         const line_i = chars < l0 ? 0 : chars < l0 + l1 ? 1 : 2;
         const len = INSCRIPTION[line_i].length, done = line_i === 0 ? chars : line_i === 1 ? chars - l0 : chars - l0 - l1;
         const writing = t > tS - 0.1 && t < tHu + 0.7;
         const f = 1 - (line_i + 0.75) / 3.3, dy = -MW * 0.55 * 0.55, dx = MW * 0.16;
-        const tipX = MX - MW / 2 + dx * f + MW * 0.08 + clamp(done / len) * len * 16, tipY = 1180 - MW * 0.3 + dy * f + 8 + wob(t, 6, 1) * 3;
-        const jx = 870, jy = 1450, js = 1.6;
+        const tipX = MX - MW / 2 + dx * f + MW * 0.08 + clamp(done / len) * len * 19.5, tipY = 1180 - MW * 0.3 + dy * f + 8 + wob(t, 6, 1) * 3;
+        const jx = 960, jy = 1450, js = 1.6;
         const hand = writing ? [(tipX - jx) / js, (tipY - jy) / js] : [-110, -280];
         s += at({ x: jx, y: jy, s: js }, person(jensen, { ...idle(t, 5), legs: false, face: -0.5, lookX: -0.8, lookY: -0.3, mood: 'happy', mouth: 'smile', armL: hand, bendL: 0.1, holdL: writing ? at({ s: 1 / js }, marker({ rot: 35 })) : '', armR: 'down' }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.08, 1.13), fx: 480, fy: 930 }, s);

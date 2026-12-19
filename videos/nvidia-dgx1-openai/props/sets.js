@@ -73,7 +73,7 @@ export function startupRoom({ t = 0, floorY = 1220, sign = 1, doorOpen = 0, winX
   // bookshelf under the whiteboard? no: a low shelf by the window with books and a mug
   // door with the wordmark sign
   s += at({ x: doorX, y: floorY }, door(doorOpen));
-  if (sign > 0) s += at({ x: doorX - 10, y: 330, s: clamp(sign, 0, 1.2) }, openaiDoorSign({ w: 250, h: 84 }));
+  if (sign > 0) s += at({ x: doorX - 10, y: 370, s: clamp(sign, 0, 1.2) }, openaiDoorSign({ w: 250, h: 84 }));
   // couch against the wall
   if (couch) s += at({ x: 420, y: floorY + 10 }, sofa());
   return s;

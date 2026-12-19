@@ -182,3 +182,16 @@ quote below is verbatim from the filing. Before air, if possible, open the NPR a
 - Ticker board in the picture can show: SPCX, $135 (IPO), $150 (open), ~$161 (close, +19%).
 - Logos: SpaceX wordmark (the X with its swoosh), Nasdaq logo on the MarketSite, xAI logo for the AI side, Starlink.
   Musk: loose caricature, shown at Starbase on a video screen, not at the bell.
+
+## Added after the gate review (2026-12-19)
+
+- **The record did not last: Anthropic's IPO (19 Nov 2026) is now the biggest IPO ever.** It priced at $83 a share
+  (upsized, above the range) and raised about **$81.3 billion** in its base deal, beating SpaceX's $75 billion base deal.
+  Coverage that day called it the biggest IPO ever (search summaries, found by the gate reviewer):
+  - Al Jazeera, 2026-11-19, "Charting the world's biggest IPOs as Anthropic overtakes SpaceX"
+  - Renaissance Capital, "Anthropic prices upsized IPO at $83, above the range; raises $81B"
+  - also CTV/Reuters, Boston Globe, Korea JoongAng Daily.
+  - SpaceX's total with its greenshoe ($85.7B) is above Anthropic's $81.3B base, but outlets compare base deals and name
+    Anthropic the record holder, so the video must not say or imply that SpaceX still holds it.
+- **Safe wording now:** "the biggest IPO ever, at the time" / "what was then the biggest IPO ever". Not "the biggest
+  IPO ever" without a time marker (the "Safe wording" list above predates this finding).

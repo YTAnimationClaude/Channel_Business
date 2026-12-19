@@ -48,8 +48,8 @@ function openaiOffice(t, { floorY = 1240, glow = 0 } = {}) {
   s += rect(X0, 300, XW, 10, { fill: '#c9d6dc', stroke: 'none' });
   s += rect(X0, floorY, XW, H, { fill: '#d6c2a0', stroke: 'none' }) + line(X0, floorY, X0 + XW, floorY);
   for (let i = 0; i < 7; i++) s += line(X0, floorY + 40 + i * i * 16, X0 + XW, floorY + 40 + i * i * 16, { sw: 3, stroke: 'rgba(90,60,30,0.18)' });
-  if (glow > 0) s += circle(540, 560, 260, { fill: '#fff6c8', stroke: 'none', op: 0.5 * glow });
-  s += at({ x: 540, y: 560 }, openaiBadge(150, { fill: '#ffffff' }));
+  if (glow > 0) s += circle(540, 450, 240, { fill: '#fff6c8', stroke: 'none', op: 0.5 * glow });
+  s += at({ x: 540, y: 450 }, openaiBadge(140, { fill: '#ffffff' }));
   s += at({ x: 120, y: floorY, s: 0.9 }, plant({ h: 520, sway: wob(t, 0.5, 1) })) + at({ x: 980, y: floorY, s: 0.8 }, plant({ h: 480, sway: wob(t, 0.5, 3) }));
   return s;
 }
@@ -127,15 +127,15 @@ export default function (n) {
         let s = rect(X0, -300, XW, H + 600, { fill: '#1f2438', stroke: 'none' });
         s += rays(540, 700, 120, 1300, 18, 'rgba(255,255,255,0.05)', t * 0.2);
         const p = ramp(t, tC, tC + 1.2, ease.linear);
-        s += at({ x: 540, y: 700, s: 0.85 + 0.15 * ramp(t, tC - 0.1, tC + 0.3, ease.back) }, chatWindow({ w: 640, h: 540, p, msgs: 4 }));
+        s += at({ x: 540, y: 600, s: 0.8 + 0.12 * ramp(t, tC - 0.1, tC + 0.3, ease.back) }, chatWindow({ w: 640, h: 540, p, msgs: 4 }));
         // people with glowing phones
-        const spots = [[110, 1640, 0, -1], [360, 1700, 1, -1], [720, 1700, 2, 1], [970, 1640, 3, 1]];
+        const spots = [[120, 1450, 0, -1], [360, 1490, 1, -1], [720, 1490, 2, 1], [960, 1450, 3, 1]];
         spots.forEach(([x, y, i, side]) => {
           const on = t > tC + 0.15 * i;
           const scr = on ? '#ffffff' : '#2f3a4a';
           const content = on ? at({ y: -10 }, openaiBlossom(26, { bg: '#ffffff' })) : '';
-          s += at({ x, y, s: 1.35 }, person(users[i], { ...idle(t, i + 1), legs: false, face: side * -0.3, lookX: side * -0.4, lookY: -0.4, mood: on ? 'happy' : 'neutral', mouth: on ? 'grin' : 'flat',
-            armL: side < 0 ? 'down' : [-130, -420], armR: side < 0 ? [130, -420] : 'down', holdR: side < 0 ? at({ y: -70 }, phone({ w: 80, screen: scr, content })) : '', holdL: side > 0 ? at({ y: -70 }, phone({ w: 80, screen: scr, content })) : '' }));
+          s += at({ x, y, s: 1.12 }, person(users[i], { ...idle(t, i + 1), legs: false, face: side * -0.3, lookX: side * -0.4, lookY: -0.4, mood: on ? 'happy' : 'neutral', mouth: on ? 'grin' : 'flat',
+            armL: side < 0 ? 'down' : [-120, -480], armR: side < 0 ? [120, -480] : 'down', holdR: side < 0 ? at({ y: -70 }, phone({ w: 80, screen: scr, content })) : '', holdL: side > 0 ? at({ y: -70 }, phone({ w: 80, screen: scr, content })) : '' }));
         });
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.06), fx: 540, fy: 900 }, s);
       },
@@ -190,15 +190,15 @@ export default function (n) {
       sfx: [[0.2, 'swish', 0.4], [t30, 'cash', 0.9], [tO, 'sparkle', 0.5]],
       render(t, ctx) {
         let s = openaiOffice(t, { glow: ramp(t, tO, tO + 0.4) });
-        const x = keys(t, [[0, -160], [t30 - 0.2, 380]], ease.out);
+        const x = keys(t, [[0, -60], [t30 - 0.2, 480]], ease.out);
         let bags = '';
         for (const [bx, by, sz] of [[-120, 0, 1], [0, 0, 1.1], [120, 0, 1], [-60, -110, 0.95], [60, -110, 0.95], [0, -210, 0.9]]) bags += at({ x: bx, y: by }, moneyBag({ size: sz }));
         s += at({ x, y: 1560 }, trolley({ w: 420, ht: 150, hh: 300, load: bags, roll: x / 24 }));
-        s += at({ x: x - 290, y: 1580, s: 1.5 }, person(jensenNow, { ...idle(t, 1), face: 0.45, lookX: 0.6, mood: 'happy', mouth: 'grin', armR: [110, -300], bendR: 0.3, armL: 'down', stride: t < t30 - 0.2 ? Math.sin(t * 9) : 0 }));
+        s += at({ x: x - 300, y: 1580, s: 1.5 }, person(jensenNow, { ...idle(t, 1), face: 0.45, lookX: 0.6, mood: 'happy', mouth: 'grin', armR: [110, -300], bendR: 0.3, armL: 'down', stride: t < t30 - 0.2 ? Math.sin(t * 9) : 0 }));
         const happy = t > t30;
-        s += at({ x: 900, y: 1580, s: 1.5 }, person(exec, { ...idle(t, 6), face: -0.45, lookX: -0.6, mood: happy ? 'happy' : 'neutral', mouth: happy ? 'grin' : 'smile', armL: happy ? 'cheer' : 'down', armR: 'down' }));
+        s += at({ x: 940, y: 1580, s: 1.5 }, person(exec, { ...idle(t, 6), face: -0.45, lookX: -0.6, mood: happy ? 'happy' : 'neutral', mouth: happy ? 'grin' : 'smile', armL: happy ? 'cheer' : 'down', armR: 'down' }));
         const c = pop(t, t30, 0.4);
-        if (c > 0) s += at({ x: 540, y: 880, s: c * 0.95, r: -4 }, cheque({ w: 760, h: 340, amount: '$30,000,000,000', payTo: 'OpenAI', from: 'NVIDIA', words: 'thirty billion dollars', num: '0001' }));
+        if (c > 0) s += at({ x: 560, y: 735, s: c * 0.74, r: -3 }, cheque({ w: 760, h: 340, amount: '$30,000,000,000', payTo: 'OpenAI', from: 'NVIDIA', words: 'thirty billion dollars', num: '0001' }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.05), fx: 540, fy: 950 }, s);
       },
     });

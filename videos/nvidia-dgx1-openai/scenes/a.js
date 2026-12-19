@@ -18,14 +18,14 @@ const BUY = 'Can OpenAI buy one of the early units?';
 // holds up money, Jensen (right) has his hand on the cart. offer 0..1 raises the money, tag = price card scale,
 // rip 0..1 tears the card (then it is drawn by the shot), gift 0..1 drops a bow on the machine.
 // Used by the first shot and the loop, so the last frame equals the first.
-export function posterScene(t, { offer = 1, tag = 1, rip = 0, gift = 0, muskMood = 'happy', jMood = 'smug' } = {}) {
-  let s = startupRoom({ t, sign: 1, doorX: 900, boardX: 560, winX: 150 });
+export function posterScene(t, { offer = 1, tag = 1, rip = 0, gift = 0, muskMood = 'happy', jMood = 'smug', sign = 1 } = {}) {
+  let s = startupRoom({ t, sign, doorX: 900, boardX: 560, winX: 150 });
   const cx = 540, fy = 1660;
   const load = dgx1(440, { glow: 0.5 + 0.5 * Math.abs(Math.sin(t * 2)) }) + (gift > 0 ? at({ x: 40, y: -150, s: pop(gift, 0, 1) * 0.85 }, bow({})) : '') +
     (rip <= 0 ? at({ x: -20, y: -160, s: tag }, priceCard('$129,000', { w: 340, h: 150, size: 70 })) : '');
   s += at({ x: cx, y: fy }, trolley({ w: 470, ht: 500, hh: 140, load }));
   // Musk on the left, holding up a fan of money
-  const mArm = [lerp(70, 85, offer), lerp(-360, -440, offer)];
+  const mArm = [lerp(120, 140, offer), lerp(-400, -470, offer)];
   s += at({ x: 130, y: fy, s: 2.0 }, person(musk, { ...idle(t, 2), face: 0.45, lookX: 0.7, lookY: 0.1, mood: muskMood, mouth: muskMood === 'surprised' ? 'o' : 'smile',
     armL: 'down', armR: mArm, holdR: at({ r: -14, s: 0.62 }, billStack({ w: 170, h: 56 }) + at({ y: -36, r: 6 }, billStack({ w: 170, h: 56 }))) }));
   // Jensen on the right, one arm on the cart handle
@@ -63,7 +63,7 @@ export default function (n) {
       sfx: [[tGave, 'swish', 0.7], [tAway, 'pop', 0.8], [tAway + 0.15, 'sparkle', 0.5]],
       render(t, ctx) {
         const rip = ramp(t, tGave, tAway, ease.inOut);
-        let s = posterScene(t, { offer: 1, rip: 1, gift: ramp(t, tAway, tAway + 0.35), muskMood: t > tAway ? 'surprised' : 'happy', jMood: t > tAway ? 'happy' : 'smug' });
+        let s = posterScene(t, { offer: 1, rip: 1, sign: 0, gift: ramp(t, tAway, tAway + 0.35), muskMood: t > tAway ? 'surprised' : 'happy', jMood: t > tAway ? 'happy' : 'smug' });
         // the card: tearing, then the halves fly up and away
         const k = Math.max(0, t - tAway);
         s += at({ x: 520, y: 1000 - 900 * k + 900 * k * k * 0.6, r: 0 }, at({ s: 1 + k * 0.3 }, priceCard('$129,000', { w: 340, h: 150, size: 70, rip: Math.max(0.02, rip) + k * 3 })));
@@ -231,6 +231,7 @@ export default function (n) {
       sfx: [[tS, 'scribble', 0.7], [tFu, 'scribble', 0.6], [tHu, 'scribble', 0.6]],
       render(t, ctx) {
         let s = startupRoom({ t, sign: 1, doorX: 1180, boardX: 560, winX: 140, couch: false });
+        const MW = 640, MX = 440;
         const total = INSCRIPTION.join('').length, l0 = INSCRIPTION[0].length, l1 = INSCRIPTION[1].length;
         const chars = keys(t, [[tS - 0.1, 0], [tFu - 0.05, l0], [tHu - 0.05, l0 + l1], [tHu + 0.6, total]], ease.linear);
         // watchers and Jensen, all behind the machine
@@ -239,18 +240,18 @@ export default function (n) {
         s += at({ x: 1000, y: 1100, s: 1.2 }, person(team[0], { ...idle(t, 7), legs: false, face: -0.4, lookX: -0.6, lookY: 0.5, mood: 'happy', mouth: 'smile' }));
         // the table and the machine, big
         s += rect(X0, 1150, XW, 60, { fill: '#d8c7a6' }) + rect(X0, 1210, XW, H, { fill: '#b8a586', stroke: 'none' });
-        s += at({ x: 470, y: 1180 }, dgx1(840, { d: 0.55, sign: chars / total, lines: INSCRIPTION, glow: 0.7 }));
+        s += at({ x: MX, y: 1180 }, dgx1(MW, { d: 0.55, sign: chars / total, lines: INSCRIPTION, glow: 0.7 }));
         // Jensen in front at the right, leaning over the lid; his arm reaches up to the marker's tip from below right,
         // so it never covers what is already written
         const line_i = chars < l0 ? 0 : chars < l0 + l1 ? 1 : 2;
         const len = INSCRIPTION[line_i].length, done = line_i === 0 ? chars : line_i === 1 ? chars - l0 : chars - l0 - l1;
         const writing = t > tS - 0.1 && t < tHu + 0.7;
-        const f = 1 - (line_i + 0.75) / 3.3, dy = -840 * 0.55 * 0.55, dx = 840 * 0.16;
-        const tipX = 470 - 420 + dx * f + 840 * 0.08 + clamp(done / len) * len * 21, tipY = 1180 - 252 + dy * f + 8 + wob(t, 6, 1) * 3;
-        const jx = 860, jy = 1530, js = 1.5;
-        const hand = writing ? [(tipX - jx) / js, (tipY - jy) / js] : [-130, -330];
+        const f = 1 - (line_i + 0.75) / 3.3, dy = -MW * 0.55 * 0.55, dx = MW * 0.16;
+        const tipX = MX - MW / 2 + dx * f + MW * 0.08 + clamp(done / len) * len * 16, tipY = 1180 - MW * 0.3 + dy * f + 8 + wob(t, 6, 1) * 3;
+        const jx = 870, jy = 1450, js = 1.6;
+        const hand = writing ? [(tipX - jx) / js, (tipY - jy) / js] : [-110, -280];
         s += at({ x: jx, y: jy, s: js }, person(jensen, { ...idle(t, 5), legs: false, face: -0.5, lookX: -0.8, lookY: -0.3, mood: 'happy', mouth: 'smile', armL: hand, bendL: 0.1, holdL: writing ? at({ s: 1 / js }, marker({ rot: 35 })) : '', armR: 'down' }));
-        return zoomAt({ zoom: push(t, ctx.dur, 1.22, 1.3), fx: 420, fy: 930 }, s);
+        return zoomAt({ zoom: push(t, ctx.dur, 1.08, 1.13), fx: 480, fy: 930 }, s);
       },
     });
   }

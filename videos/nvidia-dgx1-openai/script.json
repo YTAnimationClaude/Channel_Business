@@ -1,5 +1,5 @@
 {
- "title": "Why Nvidia Gave OpenAI a $129K Computer",
+ "title": "Musk Asked to Buy. Nvidia Gave It Away",
  "voice": "am_michael",
  "speed": 1.25,
  "lines": [
@@ -17,8 +17,8 @@
   },
   {
    "id": "L3",
-   "text": "One machine with the power of *250 servers.*",
-   "say": "One machine with the power of two hundred fifty servers.",
+   "text": "Nvidia said it had the power of *250 servers.*",
+   "say": "In-vidia said it had the power of two hundred fifty servers.",
    "gap": 0.2
   },
   {

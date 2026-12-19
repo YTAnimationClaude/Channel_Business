@@ -1,0 +1,24 @@
+{
+ "title": "Trump Tried to Buy Spirit Airlines",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  { "id": "L1", "text": "Trump's team offered Spirit Airlines *$500 million.*", "say": "Trump's team offered Spirit Airlines five hundred million dollars.", "gap": 0.2 },
+  { "id": "L2", "text": "The price: up to *90 percent* of the *airline.*", "say": "The price: up to ninety percent of the airline.", "gap": 0.26 },
+  { "id": "L3", "text": "Spirit flew bright *yellow* planes, famous for cheap fares and *fees.*", "gap": 0.16 },
+  { "id": "L4", "text": "But in November 2024, it went *bankrupt.*", "say": "But in November twenty twenty-four, it went bankrupt.", "gap": 0.14 },
+  { "id": "L5", "text": "Months after it got out, it filed *again.*", "gap": 0.16 },
+  { "id": "L6", "text": "Then fuel prices *shot up.*", "gap": 0.18 },
+  { "id": "L7", "text": "Trump said: \"I think we just *buy* it.\"", "gap": 0.2 },
+  { "id": "L8", "text": "His team's money would be paid back *first,* ahead of Spirit's *lenders.*", "gap": 0.14 },
+  { "id": "L9", "text": "But those lenders had to agree, and they *refused.*", "gap": 0.14 },
+  { "id": "L10", "text": "The rescue fell *apart.*", "gap": 0.24 },
+  { "id": "L11", "text": "At *3 a.m.* on May 2nd, Spirit stopped *flying.*", "say": "At three A M on May second, Spirit stopped flying.", "gap": 0.14 },
+  { "id": "L12", "text": "After *34 years,* every flight was *cancelled.*", "say": "After thirty-four years, every flight was cancelled.", "gap": 0.12 },
+  { "id": "L13", "text": "About *17,000* jobs were gone.", "say": "About seventeen thousand jobs were gone.", "gap": 0.22 },
+  { "id": "L14", "text": "Trump's transport chief called it a *creditor* issue.", "gap": 0.12 },
+  { "id": "L15", "text": "Spirit blamed *fuel.* He said it was failing *long before.*", "gap": 0.22 },
+  { "id": "L16", "text": "Months later, its last jets were *sold,* and *Google* bought its data.", "gap": 0.28 },
+  { "id": "L17", "text": "It all came down to the week...", "gap": 0.0 }
+ ]
+}

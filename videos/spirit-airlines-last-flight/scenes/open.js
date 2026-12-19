@@ -31,7 +31,7 @@ export function posterScene(t, { k = 1, glow = 0, talkT = 0 } = {}) {
     armL: [(cx + 60 - 700) / 1.4, -40], armR: [100, -150] }));
   s += at({ x: 690, y: 1160 }, execDesk(760, 420));
   // the yellow model plane on the desk, right
-  s += at({ x: 790, y: 1125 }, modelPlane(0.31, { lit: 0 }));
+  s += at({ x: 745, y: 1022 }, modelPlane(0.31, { lit: 0 }));
   // the cheque on the desk, sliding left toward the boss
   if (glow > 0) for (const [x, y, r] of [[-230, -110, 30], [230, -130, 24], [250, 100, 20]]) s += at({ x: cx + x, y: 1060 + y, s: glow }, sparkle(r));
   s += at({ x: cx, y: 1070, r: lerp(4, -6, k), s: 0.44 }, bigCheque());

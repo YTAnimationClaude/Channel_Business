@@ -202,9 +202,9 @@ export default function (n) {
         }
         // close: two crew members with a box and a roller bag, walking left
         const walk = Math.sin(t * 7);
-        s += at({ x: 640 - t * 40, y: 1560, s: 1.55 }, person(crew[0], { ...idle(t, 1), face: -0.6, lookX: -0.8, lookY: 0.2, mood: 'sad', mouth: 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -6, armL: [-95, -140], armR: [95, -140],
+        s += at({ x: 575 - t * 40, y: 1560, s: 1.55 }, person(crew[0], { ...idle(t, 1), face: -0.6, lookX: -0.8, lookY: 0.2, mood: 'sad', mouth: 'frown', stride: walk * 0.6, bob: Math.abs(walk) * -6, armL: [-95, -140], armR: [95, -140],
           holdL: at({ x: 95, y: 62 }, deskBox()) }));
-        s += at({ x: 930 - t * 40, y: 1620, s: 1.6 }, person(crew[1], { ...idle(t, 2), face: -0.6, lookX: -0.8, lookY: 0.4, mood: 'sad', mouth: 'frown', stride: -walk * 0.6, bob: Math.abs(walk) * -6, armL: 'down', armR: [130, -150],
+        s += at({ x: 875 - t * 40, y: 1620, s: 1.6 }, person(crew[1], { ...idle(t, 2), face: -0.6, lookX: -0.8, lookY: 0.4, mood: 'sad', mouth: 'frown', stride: -walk * 0.6, bob: Math.abs(walk) * -6, armL: 'down', armR: [130, -150],
           holdR: line(0, 0, 40, 120, { sw: 7 }) + rect(10, 110, 110, 150, { fill: '#2a2932', r: 14 }) + circle(30, 270, 12, { fill: '#5b5a60', sw: 4 }) + circle(100, 270, 12, { fill: '#5b5a60', sw: 4 }) }));
         return zoomAt({ zoom: push(t, ctx.dur, 1.0, 1.05), fx: 600, fy: 1000 }, s);
       },

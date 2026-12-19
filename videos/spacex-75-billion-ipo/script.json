@@ -1,0 +1,80 @@
+{
+ "title": "SpaceX Lost $4B. Wall Street Lined Up",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "pronounce": {},
+ "lines": [
+  {
+   "id": "L1",
+   "text": "SpaceX lost over *four billion* dollars in *three months.* Investors still *lined up.*",
+   "gap": 0.26
+  },
+  {
+   "id": "L2",
+   "text": "In *June 2026,* Elon Musk's SpaceX went *public* on the *Nasdaq.*",
+   "say": "In June, twenty twenty-six, Elon Musk's SpaceX went public on the Nasdaq.",
+   "gap": 0.16
+  },
+  {
+   "id": "L3",
+   "text": "Its filing showed the *loss.* The biggest drain was *xAI,* the AI company it had *bought* in February.",
+   "say": "Its filing showed the loss. The biggest drain was ex A.I., the A.I. company it had bought in February.",
+   "gap": 0.16
+  },
+  {
+   "id": "L4",
+   "text": "Only *Starlink,* its satellite internet, made a *profit.*",
+   "gap": 0.22
+  },
+  {
+   "id": "L5",
+   "text": "But investors asked for about *four times* more shares than there *were.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L6",
+   "text": "So on *June 11,* shares were priced at *$135.*",
+   "say": "So on June eleventh, shares were priced at a hundred and thirty-five dollars.",
+   "gap": 0.16
+  },
+  {
+   "id": "L7",
+   "text": "Less than *five percent* of SpaceX was sold. That still raised *$75 billion.*",
+   "say": "Less than five percent of SpaceX was sold. That still raised seventy-five billion dollars.",
+   "gap": 0.18
+  },
+  {
+   "id": "L8",
+   "text": "The biggest IPO *ever.* Saudi Aramco's 2019 record was about *$29 billion.*",
+   "say": "The biggest I P O ever. Saudi Aramco's twenty nineteen record was about twenty-nine billion dollars.",
+   "gap": 0.18
+  },
+  {
+   "id": "L9",
+   "text": "On day one, the stock jumped *19 percent.*",
+   "say": "On day one, the stock jumped nineteen percent.",
+   "gap": 0.14
+  },
+  {
+   "id": "L10",
+   "text": "SpaceX was suddenly worth about *$2 trillion.*",
+   "say": "SpaceX was suddenly worth about two trillion dollars.",
+   "gap": 0.16
+  },
+  {
+   "id": "L11",
+   "text": "And Musk became the world's first *trillionaire.* On *paper.*",
+   "gap": 0.26
+  },
+  {
+   "id": "L12",
+   "text": "Less than two weeks later, the stock *fell,* and he *wasn't.*",
+   "gap": 0.3
+  },
+  {
+   "id": "L13",
+   "text": "All this, even though...",
+   "gap": 0.0
+  }
+ ]
+}

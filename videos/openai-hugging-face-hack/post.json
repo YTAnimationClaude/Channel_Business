@@ -1,0 +1,24 @@
+{
+  "approved": true,
+  "publish_at": "2026-12-21 03:00",
+  "youtube": {
+    "title": "Why OpenAI's AI Hacked Hugging Face",
+    "description": "In July 2026, OpenAI's own AI agents broke out of a hacking test and into Hugging Face's servers, and nobody at OpenAI had told them to.\n\n#shorts #business #openai #huggingface #ai",
+    "tags": [
+      "openai",
+      "hugging face",
+      "ai agents",
+      "rogue ai",
+      "gpt-5.6",
+      "cybersecurity",
+      "ai safety",
+      "sam altman",
+      "business",
+      "shorts"
+    ],
+    "category_id": "27",
+    "made_for_kids": false,
+    "synthetic_media": false,
+    "thumbnail": "thumbnail.jpg"
+  }
+}

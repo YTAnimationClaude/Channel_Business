@@ -1,0 +1,103 @@
+{
+ "title": "The Paycheck a Judge Cancelled Twice",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Elon Musk's *$56 billion* paycheck? A judge cancelled it.",
+   "say": "Elon Musk's fifty-six billion dollar paycheck? A judge cancelled it.",
+   "gap": 0.16
+  },
+  {
+   "id": "L2",
+   "text": "Then she cancelled it *again.*",
+   "gap": 0.3
+  },
+  {
+   "id": "L3",
+   "text": "In *2018,* Tesla's board offered Musk a giant stock deal.",
+   "say": "In twenty eighteen, Tesla's board offered Musk a giant stock deal.",
+   "gap": 0.14
+  },
+  {
+   "id": "L4",
+   "text": "To get it all, Tesla had to hit *$650 billion.*",
+   "say": "To get it all, Tesla had to hit six hundred and fifty billion dollars.",
+   "gap": 0.14
+  },
+  {
+   "id": "L5",
+   "text": "It soared. Musk hit *every target.*",
+   "gap": 0.18
+  },
+  {
+   "id": "L6",
+   "text": "But a shareholder with just *nine shares* sued.",
+   "gap": 0.16
+  },
+  {
+   "id": "L7",
+   "text": "In *2024,* Judge Kathaleen McCormick sided with him.",
+   "say": "In twenty twenty-four, Judge Kathleen McCormick sided with him.",
+   "gap": 0.12
+  },
+  {
+   "id": "L8",
+   "text": "She called it an *unfathomable sum,* approved by a board too close to Musk.",
+   "gap": 0.14
+  },
+  {
+   "id": "L9",
+   "text": "The deal was *cancelled.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L10",
+   "text": "Musk fired back: never incorporate in *Delaware.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L11",
+   "text": "Shareholders voted it through *again,* and moved Tesla's legal home to *Texas.*",
+   "gap": 0.14
+  },
+  {
+   "id": "L12",
+   "text": "But in *December,* McCormick ruled a vote couldn't fix it.",
+   "gap": 0.1
+  },
+  {
+   "id": "L13",
+   "text": "*Cancelled again.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L14",
+   "text": "So Musk appealed.",
+   "gap": 0.14
+  },
+  {
+   "id": "L15",
+   "text": "In *2025,* Delaware's Supreme Court gave it all back. *Unanimously.*",
+   "say": "In twenty twenty-five, Delaware's Supreme Court gave it all back. Unanimously.",
+   "gap": 0.16
+  },
+  {
+   "id": "L16",
+   "text": "By then, the deal was worth about *$139 billion.*",
+   "say": "By then, the deal was worth about a hundred and thirty-nine billion dollars.",
+   "gap": 0.16
+  },
+  {
+   "id": "L17",
+   "text": "The damages the court awarded? *One dollar.*",
+   "gap": 0.3
+  },
+  {
+   "id": "L18",
+   "text": "Remember...",
+   "gap": 0.0
+  }
+ ]
+}

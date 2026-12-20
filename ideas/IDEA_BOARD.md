@@ -74,6 +74,13 @@ first and state it as a clash or a reversal ("OpenAI fired its CEO. Five days la
 quit."). No gentle scene-setting ("In 1993, three engineers..."), no flat facts without tension. The shock comes
 from the fact itself, never from exaggeration, and an accusation stays an accusation.
 
+**Famous name first, never a date first (review 2026-12-20).** The company or the famous person is in the first
+three words of the hook; a hook never opens on a date or a year ("In 1995, Samsung's boss ...", "In November 2026,
+Nvidia's board ..."): the year goes later in the line or into the setup. The two hooks that opened on a date sat in
+the bottom third of their age group (Samsung 1,443 views at plateau, Nvidia CEO 1,223 at 30 hours), against 2,090-2,692
+for "Anthropic could have ...", "Google lost half ..." and "An Nvidia engineer ...". A hypothesis on few videos,
+judged again at the next review.
+
 ## Rules for every session
 
 - **Writes need the version.** Read an idea first and pass its `version` as `if_version` on every `update`.

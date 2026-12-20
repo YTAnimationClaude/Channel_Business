@@ -1,0 +1,27 @@
+{
+ "title": "Saudi Arabia and Kushner Bought EA",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  { "id": "L1", "text": "*EA* sold itself for *$55 billion.* One buyer was *Trump's son-in-law.*",
+    "say": "EA sold itself for fifty-five billion dollars. One buyer was Trump's son-in-law.", "gap": 0.26 },
+  { "id": "L2", "text": "In *September 2025,* the maker of *Madden* and *The Sims* agreed to go *private.*",
+    "say": "In September twenty twenty-five, the maker of Madden and The Sims agreed to go private.", "gap": 0.16 },
+  { "id": "L3", "text": "Its sales had been *stuck* for three years.", "gap": 0.18 },
+  { "id": "L4", "text": "The buyers: Saudi Arabia's *wealth fund,* *Silver Lake,* and *Jared Kushner's* firm, Affinity.", "gap": 0.2 },
+  { "id": "L5", "text": "They offered *$210* a share, a *quarter* above the market.",
+    "say": "They offered two hundred and ten dollars a share, a quarter above the market.", "gap": 0.2 },
+  { "id": "L6", "text": "But *$20 billion* of it was *borrowed.* And *EA* would carry the *debt.*",
+    "say": "But twenty billion dollars of it was borrowed. And EA would carry the debt.", "gap": 0.22 },
+  { "id": "L7", "text": "Two senators warned of *foreign influence* and *national security* risks.", "gap": 0.16 },
+  { "id": "L8", "text": "*Shareholders* voted yes *anyway.*", "gap": 0.2 },
+  { "id": "L9", "text": "In *August 2026,* EA *left* the stock market. A *record* buyout.",
+    "say": "In August twenty twenty-six, EA left the stock market. A record buyout.", "gap": 0.24 },
+  { "id": "L10", "text": "A filing showed the *Saudi* fund would own about *93 percent.* Kushner's firm, about *one.*",
+    "say": "A filing showed the Saudi fund would own about ninety-three percent. Kushner's firm, about one.", "gap": 0.26 },
+  { "id": "L11", "text": "Eleven weeks later, EA cut *400 jobs* and shut down *BioWare.*",
+    "say": "Eleven weeks later, EA cut four hundred jobs and shut down BioWare.", "gap": 0.22 },
+  { "id": "L12", "text": "All because, one Monday in *2025...*",
+    "say": "All because, one Monday in twenty twenty-five...", "gap": 0.0 }
+ ]
+}

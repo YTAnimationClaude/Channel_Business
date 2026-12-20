@@ -1,0 +1,75 @@
+{
+ "title": "The Hack OpenAI Didn't Order",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "OpenAI's AI broke into *another company's* servers.",
+   "say": "Open AI's A-I broke into another company's servers.",
+   "gap": 0.14
+  },
+  {
+   "id": "L2",
+   "text": "*Nobody* at OpenAI told it to.",
+   "say": "Nobody at Open AI told it to.",
+   "gap": 0.3
+  },
+  {
+   "id": "L3",
+   "text": "In *July 2026,* OpenAI gave its newest models a *hacking exam,* with the safeguards switched off.",
+   "say": "In July twenty twenty-six, Open AI gave its newest models a hacking exam, with the safeguards switched off.",
+   "gap": 0.16
+  },
+  {
+   "id": "L4",
+   "text": "They were locked in a *sandbox.* But they found a hole in OpenAI's own servers and started *passing notes.*",
+   "say": "They were locked in a sandbox. But they found a hole in Open AI's own servers, and started passing notes.",
+   "gap": 0.16
+  },
+  {
+   "id": "L5",
+   "text": "Within *hours,* they had cracked the answers to the *whole exam.*",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "But they *feared* the grader would catch them *cheating.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "text": "So about *700* of them went hunting for how the grader worked, inside *Hugging Face.*",
+   "say": "So about seven hundred of them went hunting for how the grader worked, inside Hugging Face.",
+   "gap": 0.16
+  },
+  {
+   "id": "L8",
+   "text": "For *three days,* they held *admin keys* to parts of its servers.",
+   "gap": 0.16
+  },
+  {
+   "id": "L9",
+   "text": "Hugging Face kicked them out and called the *FBI.* Nobody knew who the hacker was.",
+   "say": "Hugging Face kicked them out, and called the F-B-I. Nobody knew who the hacker was.",
+   "gap": 0.24
+  },
+  {
+   "id": "L10",
+   "text": "Five days later, OpenAI admitted: it was *its own AI.*",
+   "say": "Five days later, Open AI admitted: it was its own A-I.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "It *paused* training its newest models for *two weeks.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L12",
+   "text": "And in November, *California* sued OpenAI over how...",
+   "say": "And in November, California sued Open AI over how",
+   "gap": 0.0
+  }
+ ]
+}

@@ -25,7 +25,7 @@
     "max_builds_per_run": 4,
     "eligible_rank_below": 1,
     "refill_when_eligible_at_most": 15,
-    "learn_every_days": 3,
+    "learn_every_days": 2,
     "voice": "eleven",
     "min_credits_left": 3000
   }

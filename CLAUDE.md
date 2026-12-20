@@ -123,6 +123,15 @@ change: what changed, the numbers behind it, when it is judged again.
 - 2026-12-17: **Ideas:** recent (2022 or later) AI and big-tech power stories first; pre-2000 classics last (the two
   AI stories of 2022-2023 lead; Samsung 1995 is the weakest normal video). The board's ranking already does this; `refill`
   keeps at most one older classic in ten new ideas. Judged again on 2026-12-20.
+- 2026-12-20 (second review, 12 public videos): **a Short lives about two days here** (the five videos of 7-12 December
+  gained 0-7 views each in 2.7 days), so videos are compared at the same age and the total at 48 hours is the result
+  (`ideas/AUTOMATION.md`, learn step 3b). Judged 2026-12-17 rules: recent stories first is supported (Nike, 1971: 1,133
+  views at 38 h against an average of 1,850 for the three 2025-2026 stories aged 30-46 h), kept; the clash-title rule is mixed
+  (Google vs Its Own AI 2,237, but Nvidia Said No. Then Trump Stepped In 1,223), kept and judged again on 2026-12-22.
+- 2026-12-20: **hooks put the famous name in the first three words and never open on a date** (the two date-first
+  hooks, Samsung "In 1995, ..." and Nvidia CEO "In November 2026, ...", are in the bottom third; the three winners open
+  on the name). `ideas/IDEA_BOARD.md`, Hooks; builds rewrite an old card hook that breaks this (`ideas/AUTOMATION.md`,
+  build step 3). Judged again on 2026-12-22.
 
 ## Learned from the owner's feedback
 

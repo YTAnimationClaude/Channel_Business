@@ -62,3 +62,7 @@ One entry per run, newest last: date, slug, the owner's words, the lesson, where
 
 ## 2026-12-17 (revise: nike-35-dollar-swoosh, feedback 2026-12-17T16:10Z)
 - "make the nike logo look like the real thing and put it on the shoes too" (the owner's note of 2026-12-12, moved to this card): the rough grey tick became the real Swoosh silhouette, redrawn by hand (pencil in Carolyn's 1971 sketches, the finished filled mark from "It grew" on: red on the shoe, black on the shirt and banner, white on the 1983 cake, gold on the ring); a white shoe with the red Swoosh added to the thumbnail. Lesson sharpened in `docs/STYLE.md` (Lettering) and `CLAUDE.md`: place the logo on the product as the real one sits; logo-origin stories show drafts in the real silhouette; old "no real logo" cautions on idea cards are outdated.
+
+## 2026-12-20 (learn job: all board feedback and notes up to 2026-12-17T16:10Z)
+- Checked: the one feedback entry since the last run (nike-35-dollar-swoosh, 2026-12-17T16:10Z, the owner's Nike-logo note of 2026-12-12 moved to its card) has its lesson on `main` (commit de8a8f1) and in the idea's `lessons`; `CLAUDE.md` and `docs/STYLE.md` (Lettering) agree. No new notes and no drop reasons from the owner (the one drop, spacex-75-billion-ipo, was the round's after a failed fact gate, not a taste signal).
+- Rules re-read for duplicates and contradictions: none found. The owner's newest standing word (2026-12-19, no subagents) is reflected in every job.

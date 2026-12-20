@@ -183,14 +183,21 @@ Steps 3-6 are for jobs about one idea. `learn`, `refill` and `round` claim their
    the same story is already on the channel: closing update with `error` ("already published as …"), status
    `kept`, `job` removed. Stop. Under autopilot also stop the same way, with `error` ("news: …"), when later news
    has overtaken the story (this judgement was the pilot's; since 2026-12-17 it is made here, on Opus, not in the
-   Sonnet round).
+   Sonnet round). Before any drawing, search today's news for the hook's and the summary's key fact, above all every
+   record or superlative ("biggest", "first", "only", "record"): if a newer event has broken the record, the story
+   goes on only if it still works with the record dated ("then the biggest ever"), never as a present record;
+   otherwise it stops here with `error` ("news: …"). (Learn
+   2026-12-20: spacex-75-billion-ipo was drawn in full and then failed the gate twice because Anthropic's November
+   2026 IPO had become the biggest ever; a check at this step costs minutes, a failed draft a whole session.)
 2. **Branch** `short-<slug>` from the latest `main` (`git fetch origin main`). Read "Learned from the owner's
    feedback" in `CLAUDE.md` and `ideas/FEEDBACK_LOG.md`: every lesson applies. The idea's `summary`, `hook`,
    `reveal`, `caution`, `source_url` and the owner's `note` are the brief.
 3. **Make the video** in `videos/<slug>/` exactly as `docs/PIPELINE.md` says, steps 1-5, all in this session (no subagents, standing rule 2): research →
    `SOURCES.md` (every claim verified; if the key fact does not hold, closing update with `error` saying what
    failed, status `kept`, `job` removed, and stop); `script.json` by `docs/SCRIPTING.md` (the first line is the
-   idea's hook; 45-52 s; loop line); free voice with `tools/tts.py`; `cast.js`, `scenes/`, `video.js` by
+   idea's hook, unless it breaks "Hooks" in `ideas/IDEA_BOARD.md` as it stands today, e.g. it opens on a date or
+   holds the famous name back: then rewrite it by those rules, true and without the payoff, and `update` the card's
+   `hook` with the new line (learn 2026-12-20: two cards' old date-first hooks went out unchanged); 45-52 s; loop line); free voice with `tools/tts.py`; `cast.js`, `scenes/`, `video.js` by
    `docs/STYLE.md`, `docs/ENGINE.md` and `docs/SCENE-BRIEF.md`; the review loop with stills, previews and the
    gate's own check; `tools/build.sh videos/<slug>`. New props and sets for this video go in
    `videos/<slug>/props/`, not in `engine/`: a video branch never changes `engine/`, `tools/`, `docs/` or
@@ -348,9 +355,10 @@ the catch-all and the look at the numbers.
 
 Started by the round (round step 5), title `Sketchy Business · learn`, when `last_learn` (the latest of
 `meta/learn.last_started`, which the round writes when it STARTS a learn session, `meta/learn.last_run` and
-`meta/autopilot.last_review`, the old review's mark) is 47 hours 30 minutes old or more
-(three days, `autopilot.learn_every_days` in `channel.json`, less half an hour so the daily round never slips a
-day). State in `meta/learn`: `last_at` (newest
+`meta/autopilot.last_review`, the old review's mark) is 40 hours old or more
+(two days, `autopilot.learn_every_days` in `channel.json`; 40 hours, not 47.5, because the round runs once a day:
+with 47.5 hours a learner due in the afternoon waited for the next morning's round, and the run of 2026-12-20 came
+three days after the one before). State in `meta/learn`: `last_at` (newest
 feedback handled), `last_started` (written by the round when it starts this session, so the rhythm is counted from
 start to start and never slips to every 3 days), `last_run`, `running_since`, `worker`, `worker_started`,
 `last_summary` (shown on the board for a week). The table of numbers and the reasoning go to `ideas/PERFORMANCE.md`.
@@ -370,7 +378,11 @@ start to start and never slips to every 3 days), `last_run`, `running_since`, `w
       `ideas/PERFORMANCE.md` (slug, title, company, hook, slot, age in hours, views, likes, comments, and views
       gained since the last table), so growth between reviews can be computed.
    b. Compare only public videos at least 24 hours old, like with like (similar age, or views gained over the same
-      window). Rank them; name the top and bottom third.
+      window). Rank them; name the top and bottom third. On this channel a Short gets nearly all its views in its
+      first two days (review 2026-12-20: the five videos of 7-12 December gained 0-7 views each in the 2.7 days
+      after the first review), so lifetime views per hour say only how old a video is: compare views at the same
+      age, and a video's total once it is 48 hours old is its result. Keep each video's views at about 24 and 48
+      hours in the table (from the review nearest those ages).
    c. Say what the winners share and the losers lack: company and topic, how recent the story is, the hook's shape
       and its first three words, title pattern, thumbnail, slot, length, voice. With few videos this is a guess:
       write it as a hypothesis and test it, do not treat it as proven.
@@ -522,7 +534,7 @@ not `true`; the rest always run.
    `jobs/job-refill-count-50` `queued` (title `Sketchy Business · new ideas`); step 6 writes `last_started` when it
    starts the session.
 5. **Learner** every 2 days: when `last_learn` (the latest of `meta/learn.last_started`, `meta/learn.last_run` and
-   `meta/autopilot.last_review`) is 47 hours 30 minutes old or more, or missing, and no learn session is running (the `job-learn` document is not
+   `meta/autopilot.last_review`) is 40 hours old or more, or missing, and no learn session is running (the `job-learn` document is not
    `started` with a session still running; the page's `running_since` alone does not count): set
    `meta/learn.running_since` and `jobs/job-learn` `queued` (title `Sketchy Business · learn`); when step 6 starts
    it, it writes `meta/learn.last_started` = now (with `if_version`), so the next learner is due 2 days after this

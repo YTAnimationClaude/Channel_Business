@@ -23,7 +23,8 @@ minute as a hand-drawn cartoon. *Every giant started as a sketch.*
   **Name the famous company first and, where the story has one, the famous rival or product a stranger already
   knows (ChatGPT, iPhone, Musk), as a clash or a choice** (review 2026-12-17: the two titles built that way, "Why
   Anthropic Let ChatGPT Go First" and "The Week OpenAI Almost Broke", drew about 14 views an hour against 7-10 for
-  the others; a hypothesis, judged again at the next review). No "Why X Started as a Y" origin titles.
+  the others; a hypothesis. Review 2026-12-20: mixed, "Google vs Its Own AI" led with 2,237 views at 46 hours but
+  "Nvidia Said No. Then Trump Stepped In" had 1,223 at 30; kept, judged again on 2026-12-22). No "Why X Started as a Y" origin titles.
 - Description: one sentence of story, then the hashtags. No source list and no "Not affiliated / Dialogue is
   dramatised" line (the owner's feedback, 2026-12-06); the sources stay in the video's `SOURCES.md`.
 - 3-5 hashtags: `#shorts #business` plus the company.

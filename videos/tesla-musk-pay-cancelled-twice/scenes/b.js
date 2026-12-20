@@ -253,7 +253,7 @@ export default function (n) {
     });
   }
 
-  // 20. loop: "Just two years earlier..." back to the poster, settling exactly on the first frame.
+  // 20. loop: "Remember..." back to the poster, settling exactly on the first frame.
   {
     const from = n.start('L18') - 0.15, w = W_(from);
     out.push({

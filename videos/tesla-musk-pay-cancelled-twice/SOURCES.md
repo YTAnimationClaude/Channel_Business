@@ -1,4 +1,4 @@
-# SOURCES: Tesla, "A judge cancelled Elon Musk's $56 billion paycheck. Then she cancelled it again."
+# SOURCES: Tesla, "Elon Musk's $56 billion paycheck? A judge cancelled it. Then she cancelled it again."
 
 Fact-check by the build session itself (no subagents on this channel since 2026-12-19) on 2026-12-20. This container
 could not open the outlets' pages (techcrunch.com, courts.delaware.gov and the law-firm sites are blocked by its network
@@ -9,7 +9,7 @@ from several law-firm client memos as well.
 
 | Line | Claim | Items |
 |---|---|---|
-| L1 | A judge cancelled Elon Musk's $56 billion paycheck. | 1, 2 |
+| L1 | Elon Musk's $56 billion paycheck? A judge cancelled it. | 1, 2 |
 | L2 | Then she cancelled it again. | 5 |
 | L3 | In 2018, Tesla's board offered Musk a giant stock deal. | 3 |
 | L4 | To get it all, Tesla had to hit $650 billion. | 3 |
@@ -25,7 +25,7 @@ from several law-firm client memos as well.
 | L15 | In 2025, Delaware's Supreme Court gave it all back. Unanimously. | 7 |
 | L16 | By then, the deal was worth about $139 billion. | 7 |
 | L17 | The damages the court awarded? One dollar. | 7 |
-| L18 | Just two years earlier... (loop into L1: January 2024 to December 2025 is about two years) | 1, 7 |
+| L18 | Remember... (loop into L1) | - |
 
 On screen: the cheque with "$56,000,000,000" once (the key amount), the "$650B" top of the target chart once, the "$139B"
 cheque once, a one-dollar bill, the Tesla "T" logo on the factory and the cheque, the courthouse, a Texas flag. No date tags.

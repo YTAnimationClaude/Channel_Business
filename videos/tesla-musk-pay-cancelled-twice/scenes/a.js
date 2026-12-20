@@ -34,7 +34,7 @@ export default function (n) {
   //    the amount on the left half glows.
   {
     const from = 0, w = W_(from);
-    const tCa = w('L1', 'cancelled') + 0.12, tAm = w('L1', '$56'), tPa = w('L1', 'paycheck.');
+    const tCa = w('L1', 'cancelled') + 0.12, tAm = w('L1', '$56'), tPa = w('L1', 'paycheck');
     out.push({
       id: 'hook', from,
       sfx: [[tCa - 0.3, 'whoosh', 0.4], [tCa, 'stamp', 1.0], [tCa + 0.04, 'swish', 0.7], [tAm, 'cash', 0.6], [tPa, 'pop', 0.3]],

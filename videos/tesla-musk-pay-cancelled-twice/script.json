@@ -5,8 +5,8 @@
  "lines": [
   {
    "id": "L1",
-   "text": "A judge cancelled Elon Musk's *$56 billion* paycheck.",
-   "say": "A judge cancelled Elon Musk's fifty-six billion dollar paycheck.",
+   "text": "Elon Musk's *$56 billion* paycheck? A judge cancelled it.",
+   "say": "Elon Musk's fifty-six billion dollar paycheck? A judge cancelled it.",
    "gap": 0.16
   },
   {
@@ -96,7 +96,7 @@
   },
   {
    "id": "L18",
-   "text": "Just two years earlier...",
+   "text": "Remember...",
    "gap": 0.0
   }
  ]

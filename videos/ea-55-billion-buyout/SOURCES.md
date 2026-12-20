@@ -37,3 +37,7 @@ pages were read through web search extracts (EA's newsroom, SEC and Senate pages
 
 After the close, reports describe PIF folding EA into its games group (relaunched as Savvy Entertainment, Andrew
 Wilson to lead it; still needs regulatory approval). Nothing overturns the story told here.
+
+Record check (build step 1, learn 2026-12-20), searched 2026-12-20: no larger leveraged buyout since; coverage of the close
+(The Next Web, Aug 2026: "The biggest leveraged buyout in history just took EA private"; dealroom.net) still lists EA
+as the record, ahead of TXU (2007). "A record buyout" in L9 is said of the deal when it closed.

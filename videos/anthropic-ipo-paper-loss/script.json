@@ -1,0 +1,83 @@
+{
+ "title": "How Anthropic Lost $80 Billion",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "pronounce": {
+  "Amodei": "ˌɑːmoʊdˈeɪ"
+ },
+ "lines": [
+  {
+   "id": "L1",
+   "text": "Anthropic lost *$80 billion* in six months. Then Wall Street bought *$81 billion* of its stock.",
+   "say": "Anthropic lost eighty billion dollars in six months. Then Wall Street bought eighty-one billion dollars of its stock.",
+   "gap": 0.3
+  },
+  {
+   "id": "L2",
+   "text": "In *October 2026,* Anthropic opened its books to go *public.*",
+   "say": "In October twenty twenty-six, Anthropic opened its books to go public.",
+   "gap": 0.14
+  },
+  {
+   "id": "L3",
+   "text": "Sales had exploded: *$16 billion* in half a year, up from about *one billion.*",
+   "say": "Sales had exploded: sixteen billion dollars in half a year, up from about one billion.",
+   "gap": 0.2
+  },
+  {
+   "id": "L4",
+   "text": "Then the bottom line: a *loss* of *$80.7 billion.*",
+   "say": "Then the bottom line: a loss of eighty point seven billion dollars.",
+   "gap": 0.3
+  },
+  {
+   "id": "L5",
+   "text": "How do you lose *five times* your sales?",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "Mostly, by getting *too valuable.*",
+   "gap": 0.3
+  },
+  {
+   "id": "L7",
+   "text": "Years earlier, *Amazon* had put in billions as *notes* that turn into shares.",
+   "gap": 0.14
+  },
+  {
+   "id": "L8",
+   "text": "As Anthropic's value *soared,* those notes grew to about *$109 billion.*",
+   "say": "As Anthropic's value soared, those notes grew to about a hundred and nine billion dollars.",
+   "gap": 0.14
+  },
+  {
+   "id": "L9",
+   "text": "Accounting rules count that jump as Anthropic's *loss.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L10",
+   "text": "*$72 billion* of it. Not one dollar *spent.*",
+   "say": "Seventy-two billion dollars of it. Not one dollar spent.",
+   "gap": 0.3
+  },
+  {
+   "id": "L11",
+   "text": "Running the business lost just *$693 million.*",
+   "say": "Running the business lost just six hundred ninety-three million.",
+   "gap": 0.25
+  },
+  {
+   "id": "L12",
+   "text": "So investors paid *$83* a share. On *November 19,* it opened at *$111.50.*",
+   "say": "So investors paid eighty-three dollars a share. On November nineteenth, it opened at a hundred and eleven dollars fifty.",
+   "gap": 0.25
+  },
+  {
+   "id": "L13",
+   "text": "It got so valuable that...",
+   "gap": 0.0
+  }
+ ]
+}

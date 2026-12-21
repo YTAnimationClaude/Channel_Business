@@ -1,0 +1,81 @@
+{
+ "title": "Why Rockstar Delayed GTA 6 Twice",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  {
+   "id": "L1",
+   "text": "*Rockstar* delayed *GTA 6* *twice.* Fans had already waited *twelve years.*",
+   "say": "Rockstar delayed G T A six twice. Fans had already waited twelve years.",
+   "gap": 0.26
+  },
+  {
+   "id": "L2",
+   "text": "*GTA 5* came out in *2013.* It made *$800 million* on day one.",
+   "say": "G T A five came out in twenty thirteen. It made eight hundred million dollars on day one.",
+   "gap": 0.18
+  },
+  {
+   "id": "L3",
+   "text": "Then fans waited *ten years* for even a *trailer.*",
+   "gap": 0.16
+  },
+  {
+   "id": "L4",
+   "text": "It finally came in *December 2023,* promising *2025.*",
+   "say": "It finally came in December twenty twenty-three, promising twenty twenty-five.",
+   "gap": 0.2
+  },
+  {
+   "id": "L5",
+   "text": "But in *May 2025,* Rockstar pushed it to *May 2026.*",
+   "say": "But in May twenty twenty-five, Rockstar pushed it to May twenty twenty-six.",
+   "gap": 0.14
+  },
+  {
+   "id": "L6",
+   "text": "Its owner, *Take-Two,* watched its stock *drop.*",
+   "say": "Its owner, Take-Two, watched its stock drop.",
+   "gap": 0.2
+  },
+  {
+   "id": "L7",
+   "text": "Six months later, it slipped *again,* to *November.* The stock *fell* again.",
+   "gap": 0.2
+  },
+  {
+   "id": "L8",
+   "text": "Rockstar said it needed time for the *polish* fans *deserve.*",
+   "gap": 0.2
+  },
+  {
+   "id": "L8b",
+   "text": "Fans still bought *32.5 million* copies before launch.",
+   "say": "Fans still bought thirty-two and a half million copies before launch.",
+   "gap": 0.24
+  },
+  {
+   "id": "L9",
+   "text": "On *November 19th, 2026,* it finally *launched.*",
+   "say": "On November nineteenth, twenty twenty-six, it finally launched.",
+   "gap": 0.2
+  },
+  {
+   "id": "L10",
+   "text": "*Take-Two* says it sold *$3.79 billion* in a *single day.*",
+   "say": "Take-Two says it sold three point seven nine billion dollars in a single day.",
+   "gap": 0.2
+  },
+  {
+   "id": "L11",
+   "text": "Nearly *five times* GTA 5's first day. By its count, the biggest *launch* in *entertainment history.*",
+   "say": "Nearly five times G T A five's first day. By its count, the biggest launch in entertainment history.",
+   "gap": 0.24
+  },
+  {
+   "id": "L12",
+   "text": "Not bad for a game where...",
+   "gap": 0.0
+  }
+ ]
+}

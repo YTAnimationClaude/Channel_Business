@@ -1,0 +1,22 @@
+{
+ "title": "From Prison Threat to Payout",
+ "voice": "am_michael",
+ "speed": 1.25,
+ "lines": [
+  { "id": "L1", "text": "Donald *Trump* wrote that Mark *Zuckerberg* could spend the rest of his life in *prison.*", "gap": 0.2 },
+  { "id": "L2", "text": "Three months later, they had *dinner.*", "gap": 0.26 },
+  { "id": "L3", "text": "In *2021*, after the Capitol riot, *Facebook* banned Trump.", "say": "In twenty twenty-one, after the Capitol riot, Facebook banned Trump.", "gap": 0.16 },
+  { "id": "L4", "text": "So Trump *sued* Facebook, and Zuckerberg *himself.*", "gap": 0.2 },
+  { "id": "L5", "text": "His *2024* book accused Zuckerberg of *plotting* against him, and warned of *prison.*", "say": "His twenty twenty-four book accused Zuckerberg of plotting against him, and warned of prison.", "gap": 0.22 },
+  { "id": "L6", "text": "But then Trump *won* the election.", "gap": 0.16 },
+  { "id": "L7", "text": "Three weeks later, Zuckerberg was at *Mar-a-Lago* for dinner.", "say": "Three weeks later, Zuckerberg was at Mar-a-Lago for dinner.", "gap": 0.16 },
+  { "id": "L8", "text": "Two weeks after that, Meta gave *$1 million* to Trump's *inauguration.*", "say": "Two weeks after that, Meta gave a million dollars to Trump's inauguration.", "gap": 0.18 },
+  { "id": "L9", "text": "In January, Meta dropped its U.S. *fact-checkers.*", "say": "In January, Meta dropped its U-S fact-checkers.", "gap": 0.14 },
+  { "id": "L10", "text": "Asked if Zuckerberg was responding to his threats, Trump said: *Probably.*", "gap": 0.24 },
+  { "id": "L11", "text": "At the inauguration, Zuckerberg had a *VIP* seat.", "say": "At the inauguration, Zuckerberg had a V-I-P seat.", "gap": 0.16 },
+  { "id": "L12", "text": "Nine days later, Meta *settled* Trump's lawsuit over the ban.", "gap": 0.14 },
+  { "id": "L13", "text": "It agreed to pay *$25 million*, about *$22 million* for his future presidential *library.*", "say": "It agreed to pay twenty-five million dollars, about twenty-two million for his future presidential library.", "gap": 0.18 },
+  { "id": "L14", "text": "Meta admitted *no* wrongdoing.", "gap": 0.26 },
+  { "id": "L15", "text": "All this, just months after...", "gap": 0.0 }
+ ]
+}
